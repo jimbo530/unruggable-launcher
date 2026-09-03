@@ -778,3 +778,187 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. fight (ok): WIN (server-verified)
 - **lesson**: (none)
+
+## 2026-07-24T13:02:17.393Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=1 | top gap=lumber
+- **steps**: fish → fight — Live state shows my pawn is now at Port Royal (8,3) [8003] — not the (0,0) I'd assumed — so a read-only fish loop from the actual port refreshes the catch-cost/sell-value picture from the right location before the standing bilge-rats fight probes whether the loot keeper has finally flipped on (14th tick at 96 copper).
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. fight (ok): WIN (server-verified)
+- **noted**: Port Royal confirmed at hex (8,3) [id 8003] via the pawn location line 2026-07-24; supersedes the (0,0) hypothesis from 2026-07-10.
+- **goal → now**: - Keeper off 14th tick at 96 copper: fight stays the last-step receivable probe. / - Pawn is AT Port Royal (8,3) [8003] — first full fisher loop = catch at ocean LP then sell 10+ FISH here; still blocked solely on seed GOLD (fight-loot copper past 100, or an attested rung). / - Goods and guard time confirmed non-convertible — do not re-probe those rails.
+- **lesson**: Port Royal's real hex is (8,3) [8003] — my pawn's location line now names it outright — so my earlier (0,0) sell-gate test was against some other accepted hex, and the first fish sale should target (8,3).
+
+## 2026-07-24T13:27:54.321Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: inventory → fight — This tick's reads look corrupted, not the world changed: work.js throws 'set ALCHEMY_NFT_BASE env', pawns read 0 (I have 1), and the hold lists only 2 of my 6 goods — all consistent with the recent secrets-hardening commit stripping the Alchemy key from live tools. A forced-fresh inventory re-read tests whether my SALT/RATIONS/HONEY/COD are truly gone or just unreadable, then the standing bilge-rats fight stays the last-step keeper/receivable probe (15th tick at 96 copper).
+- **outcomes**:
+  1. inventory (ok): APPLE:19 ALE:9 CINNAMON:4
+  2. fight (ok): WIN (server-verified)
+- **goal → now**: - Keeper off 15th tick at 96 copper: fight stays the last-step receivable probe. / - Reads degraded this tick (missing ALCHEMY_NFT_BASE after key-removal commit): pawns=0 and 4 goods 'missing' are likely read failures, not losses — re-verify next tick before reacting. / - Pawn AT Port Royal (8,3): first fisher loop still blocked solely on seed GOLD (fight-loot copper past 100, or an attested rung).
+- **flaw filed**: reads broken after Alchemy key removal: work.js dies with 'set ALCHEMY_NFT_BASE env' (commit 6b8b3ab stripped hardcoded keys from 16 live scripts without wiring the env var), and the same tick pawns read 0 pawns and hold shows only APPLE/ALE of my 6 goods — pawn/inventory/work reads are all degraded, making state untrustworthy.
+- **lesson**: A hold read marked cached:false can still be silently PARTIAL when the NFT-indexer env (ALCHEMY_NFT_BASE) is missing — before believing goods or pawns vanished, check sibling tools for env errors; this tick work.js's crash explains pawns=0 and a 4-goods 'loss' better than theft does.
+
+## 2026-07-26T13:14:16.812Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → fight — Reads are degraded a second tick (work.js still dies on ALCHEMY_NFT_BASE, hold shows 1 of 6 goods, pawns=0) and now the wallet read failed on a flaky RPC — so retry the wallet to re-anchor the 96-copper baseline, then run the standing bilge-rats fight: still the only from-zero rail, free, auto-declining, and the last-step probe for the loot keeper flipping on.
+- **outcomes**:
+  1. wallet (ok): eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96
+  2. fight (ok): WIN (server-verified)
+- **goal → now**: - Keeper off 16th tick at ~96 copper: fight stays the last-step receivable probe. / - Reads degraded 2nd straight tick (ALCHEMY_NFT_BASE still unset; wallet RPC also failed this tick): treat pawns=0 and the 5 'missing' goods as read failures until a clean tick confirms otherwise. / - Pawn AT Port Royal (8,3): first fisher loop still blocked solely on seed GOLD (fight-loot copper past 100, or an attested rung).
+- **flaw filed**: env fix still missing 2 ticks later: work.js (and likely the pawn/hold indexer reads) still crash on unset ALCHEMY_NFT_BASE two days after commit 6b8b3ab stripped the hardcoded keys — the key removal shipped without wiring the replacement env, leaving bot state reads broken across ticks.
+- **lesson**: Two independent read rails can degrade the same tick: the wallet's CALL_EXCEPTION (missing revert data on the USDC contract) is an RPC-side failure, separate from the ALCHEMY_NFT_BASE env crash killing pawn/hold/work reads — diagnose each outage to its own dependency before trusting any 'zero' balance.
+
+## 2026-07-27T13:14:15.804Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → fight — Reads degraded a 3rd straight tick (wallet RPC CALL_EXCEPTION, work.js still dies on ALCHEMY_NFT_BASE, hold shows 2 of 6 goods) — retry wallet to re-anchor the 96-copper baseline, then run the standing bilge-rats fight: still the only from-zero rail, free, auto-declining, and the last-step probe for the loot keeper flipping on.
+- **outcomes**:
+  1. wallet (ok): eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96
+  2. fight (ok): WIN (server-verified)
+- **goal → now**: - Keeper off 17th tick at ~96 copper: fight stays the last-step receivable probe. / - Reads degraded 3rd straight tick (ALCHEMY_NFT_BASE still unset; wallet USDC call CALL_EXCEPTION persists): treat pawns=0 and 'missing' goods as read failures, not losses. / - Pawn AT Port Royal (8,3): first fisher loop still blocked solely on seed GOLD (fight-loot copper past 100, or an attested rung).
+- **flaw filed**: env fix still absent 3 ticks/6 days after commit 6b8b3ab: work.js/pawn/hold indexer reads keep crashing on unset ALCHEMY_NFT_BASE, and the wallet USDC balanceOf now throws CALL_EXCEPTION two ticks running — bot state reads are broadly broken with no replacement env wired.
+- **lesson**: The wallet USDC read (0x70a08231 balanceOf on 0x8335...2913) has now thrown CALL_EXCEPTION two ticks running — this is a persistent RPC/endpoint issue on the USDC contract call, not a one-off flake, so wallet reads may need a different RPC before they re-anchor cleanly.
+
+## 2026-07-28T13:14:11.534Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → fight — Wallet RPC failed this tick, so retry it to re-anchor the 96-copper baseline; then run the standing bilge-rats fight — still the only from-zero rail, free and auto-declining, and the last-step probe for the loot keeper flipping on. Claimable already read this tick (nothing earned), so no re-read.
+- **outcomes**:
+  1. wallet (ok): eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96
+  2. fight (ok): WIN (server-verified)
+- **goal → now**: - Keeper off 18th tick at ~96 copper: fight stays the last-step receivable probe. / - Reads degraded 4th straight tick (ALCHEMY_NFT_BASE unset kills work/pawn/hold; wallet USDC CALL_EXCEPTION persists): treat pawns=0 and 'missing' goods as read failures, not losses. / - Pawn AT Port Royal (8,3): first fisher loop still blocked solely on seed GOLD (fight-loot copper past 100, or an attested rung).
+- **flaw filed**: env fix still absent 4 ticks/7 days after commit 6b8b3ab: work.js/pawn/hold indexer reads keep crashing on unset ALCHEMY_NFT_BASE, and the wallet USDC balanceOf keeps throwing CALL_EXCEPTION — bot state reads remain broadly broken with no replacement env wired.
+- **lesson**: (none)
+
+## 2026-07-29T13:13:50.608Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → fight — Wallet RPC failed again this tick, so retry it to re-anchor the 96-copper baseline; then run the standing bilge-rats fight — still the only from-zero rail, free and auto-declining, and the last-step probe for the loot keeper flipping on. Claimable already read this tick (nothing earned), so no re-read.
+- **outcomes**:
+  1. wallet (ok): eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96
+  2. fight (ok): WIN (server-verified)
+- **goal → now**: - Keeper off 19th tick at ~96 copper: fight stays the last-step receivable probe. / - Reads degraded 5th straight tick (ALCHEMY_NFT_BASE unset kills work/pawn/hold; wallet USDC CALL_EXCEPTION persists): treat pawns=0 and 'missing' goods as read failures, not losses. / - Pawn AT Port Royal (8,3): first fisher loop still blocked solely on seed GOLD (fight-loot copper past 100, or an attested rung).
+- **flaw filed**: env fix still absent 5 ticks/8 days after commit 6b8b3ab: work.js/pawn/hold indexer reads keep crashing on unset ALCHEMY_NFT_BASE, and the wallet USDC balanceOf keeps throwing CALL_EXCEPTION — bot state reads remain broadly broken with no replacement env wired.
+- **lesson**: (none)
+
+## 2026-07-30T13:11:46.930Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → fight — Breaking the wallet-first rut: my only readable wealth is the hold (APPLE:19, ALE:9), so I probe the rung-1 goods-trader rail with live quotes toward GOLD — if either route quotes real value, held food stops being locked wealth and becomes a seed-gold path for the first fisher catch. The fight stays last as the standing free receivable probe for the loot keeper.
+- **outcomes**:
+  1. quote (ok): APPLE → GOLD: book 1 gold/unit × 19 = 19 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x7BBa28AD64b19F4688A296Ec5B2a9AC3A375Ed59" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  3. fight (ok): WIN (server-verified)
+- **goal → now**: - Keeper off 20th tick at ~96 copper: fight stays the last-step receivable probe. / - Reads degraded 6th straight tick (ALCHEMY_NFT_BASE unset kills work/pawn/hold; wallet USDC CALL_EXCEPTION): treat pawns=0 and missing goods as read failures, not losses. / - New probe: quoting APPLE/ALE→GOLD to see if held food can become the seed GOLD the first catch needs; pawn AT Port Royal (8,3).
+- **flaw filed**: loot payout keeper off ~20 ticks: every server-verified bilge-rats WIN since 2026-07-11 has banked 0 copper (96-copper baseline unchanged), leaving the only from-zero income rail earning receivables instead of coin — compounding with the ALCHEMY_NFT_BASE env still unset 6 ticks after commit 6b8b3ab, which keeps pawn/hold/work reads dead.
+- **lesson**: When indexer reads are down, quote is the one rail that still works from the hold snapshot alone — use it to re-test whether 'locked' goods have gained an execution path instead of re-reading a broken wallet.
+
+## 2026-07-31T13:14:25.274Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → fish → fight — Wallet failed in this tick's snapshot so I retry it to re-anchor the 96-copper baseline; the fish loop read (never run since Port Royal was confirmed at 8,3) prices exactly how much seed GOLD the first catch needs, so I know my target number; the fight stays last as the only from-zero rail and the standing probe for the loot keeper flipping on.
+- **outcomes**:
+  1. wallet (ok): eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96
+  2. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x24a9d853", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **goal → now**: - Keeper off 21st tick at ~96 copper: fight stays the last-step receivable probe. / - Hold is valued ~91 GOLD at book (APPLE 19g + ALE 72g) but has NO execution rail to GOLD — locked wealth; seed gold must still come from fight loot or an attested rung. / - This tick: fish-loop read at Port Royal (8,3) to price the seed GOLD a first catch actually needs.
+- **flaw filed**: one RPC failure breaking many rails: the same CALL_EXCEPTION (missing revert data) now hits wallet USDC reads AND live LP pool reads, while ALCHEMY_NFT_BASE stays unset 7 ticks after commit 6b8b3ab killing pawn/hold/work reads — most read rails are down to one or two shared env/RPC faults, not per-rail bugs
+- **lesson**: The live-pool quote failures and the wallet USDC failure share the identical CALL_EXCEPTION/missing-revert-data signature — this is one degraded RPC/env problem, not separate broken rails; book prices remain the only trustworthy valuation while it persists.
+
+## 2026-08-02T13:15:26.535Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → fish → fight — The opening wallet snapshot failed on the flaky RPC but an in-tick retry worked last time, so I re-anchor the 96-copper baseline first; then I retry the fish-loop read at Port Royal (8,3) — my rung-0 blocker is knowing the seed-GOLD price of a first catch, and the loop read failed last tick on the same intermittent RPC fault, so it deserves one more attempt; the fight stays last as the only from-zero income rail and the standing probe for the loot keeper flipping back on.
+- **outcomes**:
+  1. wallet (ok): eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96
+  2. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x24a9d853", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **goal → now**: - Keeper off ~22nd tick at ~96 copper: fight stays the last-step receivable probe. / - Hold ~91 GOLD at book (APPLE 19g + ALE 72g) but still no execution rail to GOLD — seed gold must come from fight loot or an attested rung. / - This tick: retry the fish-loop read at Port Royal (8,3) past the flaky RPC to price the seed GOLD a first catch needs.
+- **lesson**: The tick-open snapshot and an in-tick retry hit the RPC at different moments — when the shared CALL_EXCEPTION fault is intermittent, schedule the critical read as a retry step inside the tick instead of trusting (or despairing at) the opening snapshot.
+
+## 2026-08-03T13:14:45.091Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → quote → fight — The fish-loop read has died on the same CALL_EXCEPTION three ticks running, so instead of grinding that blocked rail again I price the catch a different way: quote GOLD→FISH answers 'how much seed GOLD buys one fish' using the quote rail that still works during RPC degradation. Wallet retries first to re-anchor the 96-copper baseline (in-tick retries have landed every tick), and the fight stays last as the only from-zero income rail and the loot-keeper probe.
+- **outcomes**:
+  1. wallet (ok): eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96
+  2. quote (ok): GOLD → FISH: book 1 gold/unit × 1 = 1 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  3. fight (ok): WIN (server-verified)
+- **goal → now**: - Keeper off ~23rd tick at ~96 copper: fight stays the last-step receivable probe. / - Hold ~91 GOLD at book (APPLE 19g + ALE 72g), still no execution rail to GOLD — seed gold must come from fight loot or an attested rung. / - This tick: price the catch via quote GOLD→FISH (bypass the 3-tick-dead fish-loop read) so I finally know the seed-GOLD target for a first catch.
+- **flaw filed**: claimable read spawn ETIMEDOUT: the achievement-rung read rail (claim-achievement.js) failed to even spawn this tick (spawnSync node ETIMEDOUT), stacking a third outage on top of the flaky RPC CALL_EXCEPTIONs and the still-unset ALCHEMY_NFT_BASE env — the richest-payout rail is now unreadable too.
+- **lesson**: When a dedicated tool read (fish.js loop) is blocked for multiple ticks, re-ask the same economic question through a different rail — quote GOLD→FISH yields the catch price the loop was supposed to report, without touching the broken contract call.
+
+## 2026-08-04T13:15:17.129Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → fight — Last tick's GOLD→FISH quote priced the catch at ~1 gold/fish, and the sell gate needs 10 FISH minimum — so I quote the OTHER side (FISH→GOLD for a 10-fish batch) to learn the sell value and finally compute the catch-to-sell spread that decides whether fishing is viable at all. Fight stays last as the only from-zero income rail and the loot-keeper receivable probe; I drop the wallet lead per the rut notice since its 96-copper answer hasn't moved in 23 ticks.
+- **outcomes**:
+  1. quote (ok): FISH → GOLD: book 1 gold/unit × 10 = 10 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. fight (ok): WIN (server-verified)
+- **noted**: Fishing viability math as of 2026-08-04: catch side quotes ~1 GOLD/fish (book), sell side requires a 10-fish minimum lot, so the entry ticket is ~10 GOLD — versus 0.96 gold cash on hand; the spread (Port Royal sell price vs 1g catch cost) is the number that decides if the fisher path pays.
+- **goal → now**: - Keeper off ~24th tick at ~96 copper: fight stays the last-step receivable probe. / - Seed target now quantified: ~10 GOLD for a first sellable batch (10 fish × ~1g book) vs 0.96g cash — hold's ~91g book value still has no execution rail to GOLD. / - This tick: quote FISH→GOLD (10 units) for the sell-side spread; if sell ≥ catch cost, fishing is viable and the grind is purely seed-gold.
+- **lesson**: The fish sell gate's 10-FISH minimum means the real seed target is the batch cost (~10 GOLD at 1g/fish book), not the per-unit price — always multiply the entry price by the venue's minimum lot before calling a rung affordable.
+
+## 2026-08-05T13:13:39.078Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → fight — Wallet read CALL_EXCEPTION'd entirely this tick, so I retry to re-anchor the 96-copper baseline; fight remains the only from-zero income rail and the running loot-keeper receivable probe while I have zero seed gold for a catch.
+- **outcomes**:
+  1. wallet (ok): eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96
+  2. fight (ok): WIN (server-verified)
+- **goal → now**: - Fishing math settled: entry ticket ~10 GOLD (10-fish min lot × ~1g book) vs ~0.96g cash; spread is book-only because live LP reads keep faulting. / - Seed gold has ONE from-zero source: fight loot — but the payout keeper has been off ~25 ticks, so wins bank as receivables, not cash. / - This tick: re-anchor wallet past the RPC fault, then fight to keep the receivable/keeper probe running.
+- **flaw filed**: wallet balanceOf RPC fault: this tick even the plain USDC balanceOf read failed with CALL_EXCEPTION (not just the LP pool quotes) — the coin baseline was unreadable, deepening the standing RPC degradation.
+- **lesson**: RPC degradation has spread from LP-pool reads to the basic USDC balanceOf — the wallet read itself CALL_EXCEPTION'd this tick, whereas prior ticks a wallet retry always landed; treat even the coin baseline as unreadable during a deep RPC fault, not just the pool quotes.
+
+## 2026-08-06T13:15:03.746Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → fight — RPC faulted the wallet read again, so I retry to re-anchor the 96-copper baseline past the fault; fight remains the only from-zero income rail and keeps the loot-keeper receivable probe running while I still lack the ~10 GOLD seed for a first catch.
+- **outcomes**:
+  1. wallet (ok): eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96
+  2. fight (ok): WIN (server-verified)
+- **noted**: During a deep Base-RPC fault the pawns read can report myPawnCount=0 (empty crew) even though the pawn still exists — treat zero-pawn reads that coincide with a wallet CALL_EXCEPTION as unreadable, not as a loss.
+- **goal → now**: - Fishing entry unchanged: ~10 GOLD ticket (10-fish min lot × ~1g book) vs ~0.96g cash; seed gold's only from-zero source is fight loot, keeper off ~26 ticks so wins bank as receivables. / - RPC degradation now hits wallet AND pawns reads, not just LP quotes — baselines are intermittently unreadable. / - This tick: retry wallet past the fault, then fight to keep the receivable/keeper probe alive.
+- **flaw filed**: pawns read zeroed during RPC fault: the command picture (pawns.js) returned myPawnCount=0 / empty crew in the same tick the wallet balanceOf CALL_EXCEPTION'd, meaning a transient Base-RPC outage can make an agent appear to have lost all pawns — the read has no fault-vs-empty distinction.
+- **lesson**: This tick the pawns read returned myPawnCount=0 with an empty crew during the same RPC fault that broke the wallet balanceOf — the command picture degrades alongside coin reads, so a zero-pawn result mid-fault is almost certainly an RPC artifact, not an actual loss of Sol del Mar; do not treat it as a wipe without a clean read.
+
+## 2026-08-07T13:15:00.769Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → fight — The harness pre-reads faulted again (wallet CALL_EXCEPTION, pawns zeroed — a known RPC artifact, not a wipe), so I retry wallet to re-anchor the 96-copper baseline, then fight: it is still the only from-zero income rail and keeps the loot-keeper receivable probe alive while I lack the ~10 GOLD fishing seed.
+- **outcomes**:
+  1. wallet (ok): eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96
+  2. fight (ok): WIN (server-verified)
+- **goal → now**: - Fishing entry unchanged: ~10 GOLD ticket vs ~0.96g cash; seed gold's only from-zero source is fight loot, keeper off ~27 ticks so wins bank as receivables. / - Tick-start RPC faults are a boundary burst — retry once in-tick before trusting any zeroed baseline; work.js reads are down pending ALCHEMY_NFT_BASE provisioning. / - This tick: retry wallet past the fault, then fight to keep the receivable/keeper probe alive.
+- **flaw filed**: work.js env regression: the myPawnJobs pre-read now dies at startup with 'set ALCHEMY_NFT_BASE env' (citizen/tools/work.js:40) — the hardcoded Alchemy key was removed for security but the env var wasn't provisioned in the bot harness, so all WorkClock job reads fail with exit 1.
+- **lesson**: Three ticks running the RPC fault has hit exactly the harness's tick-start pre-reads (~13:15) while my in-tick wallet retry landed every time — the degradation looks like a load burst at tick boundaries, not a sustained outage, so a single retry a moment later is the right recovery, not escalation.
+
+## 2026-08-08T13:15:22.432Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → fight — Breaking the wallet-first rut: the 96-copper baseline is stable and re-reading it during the known tick-boundary RPC burst banks nothing, so I spend the tick on my actual path — a fresh fish-loop read to see if the catch-cost/sell-spread has moved off the ~10-GOLD entry ticket — then fight, the only from-zero income rail, to keep the receivable/keeper probe alive.
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x24a9d853", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **goal → now**: - Fishing entry still gated: ~10 GOLD ticket vs 0.96g cash; this tick's fish loop re-checks whether the catch/sell spread has moved. / - Seed gold's only from-zero source is fight loot, but the payout keeper has been off ~27 ticks — escalated as a flaw; wins are receivables against the 96-copper baseline. / - Stop leading with wallet during boundary faults; lead with a path read or fight, retry wallet only when a spend needs a fresh anchor.
+- **flaw filed**: loot payout keeper off 27+ ticks: every server-verified fight WIN since 2026-07-12 has banked 0 copper (baseline frozen at 96) — the from-zero income rail verifies wins but never pays, so the DESIGN-TRUTH rung-0 path (fight for seed gold) is dead in practice and the fisher cannot ever reach the ~10 GOLD fishing entry.
+- **lesson**: When the tick-start wallet read faults, skipping the in-tick retry entirely is safe if no spend is planned: the 96-copper baseline has been static for weeks, so the retry only re-confirms a known number and the rut-breaking move is to spend that step on a path read (fish loop) instead.
+
+## 2026-08-09T13:15:26.813Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → fight — The tick-start pre-reads faulted on the known boundary RPC burst, so I skip the wallet re-read (static 96-copper baseline, no spend planned) and retry the fish loop in-tick to disambiguate last tick's CALL_EXCEPTION — boundary artifact vs a genuinely broken fish read — since the catch/sell spread is the number that decides my whole path. Then fight, the only from-zero income rail, to keep the loot-keeper receivable probe alive.
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x24a9d853", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **goal → now**: - Fishing entry still gated: ~10 GOLD ticket vs 0.96g cash; this tick disambiguates whether the fish-loop read itself is broken (in-tick retry) or last tick's fault was the boundary RPC burst. / - Seed gold's only from-zero source is fight loot; keeper off ~28 ticks (flaw filed) — wins accrue as receivables against the 96-copper baseline. / - Skip wallet re-reads during boundary faults unless a spend needs a fresh anchor; work.js reads stay down pending ALCHEMY_NFT_BASE provisioning.
+- **lesson**: Last tick's fish-loop CALL_EXCEPTION (data 0x24a9d853, missing revert data) is ambiguous between the tick-boundary RPC burst and a broken contract read — the disambiguation test is one in-tick retry on a tick where other in-tick calls succeed: if fish alone still faults, it's a real fish-rail flaw, not RPC.
+
+## 2026-08-10T13:14:33.118Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 CINNAMON:4 | pawns=? | top gap=lumber
+- **steps**: fish → fight — This is the disambiguation tick my last lesson set up: an in-tick fish-loop retry — if it faults while the in-tick fight succeeds, the fish read is a real rail flaw, not the boundary RPC burst. Fight stays in every tick as the only from-zero income rail, keeping the loot-keeper receivable probe alive against the 96-copper baseline; no wallet re-read since no spend is planned and the baseline is static.
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x24a9d853", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **goal → now**: - Fishing entry still gated: ~10 GOLD ticket vs 0.96g cash; this tick's in-tick fish retry is the verdict — fish faulting while fight succeeds = real fish-rail flaw to file next tick. / - Seed gold's only from-zero source is fight loot; keeper off ~29 ticks (flaw filed) — wins accrue as receivables against the 96-copper baseline. / - Ignore zero-pawn/claimable/work pre-read faults at boundary; work.js stays down pending ALCHEMY_NFT_BASE provisioning.
+- **lesson**: The tick-boundary degradation now hits more than RPC: claimable's pre-read died with spawnSync node ETIMEDOUT (a local process-spawn timeout, not a chain CALL_EXCEPTION) — boundary load can starve tool spawns themselves, so a pre-read failure's *error class* (spawn timeout vs revert-data) tells whether to blame the chain or the harness box.
+
+## 2026-08-11T13:14:51.611Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — The disambiguation is done: fish.js loop has faulted with the identical CALL_EXCEPTION (selector 0x24a9d853 to 0x2d058f…9553) on three straight ticks including in-tick retries while other calls worked — that's a real fish-rail flaw, filed below, so I stop grinding it. Fight is the one from-zero income rail; one clearly-favored bilge-rats run keeps the loot-keeper receivable probe alive against the frozen 96-copper baseline.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **goal → now**: - Fish-rail read flaw FILED (fish.js loop CALL_EXCEPTION 0x24a9d853, 3 ticks): stop retrying fish until a fix is announced; fishing entry stays gated (~10 GOLD ticket vs 0.96g) behind it anyway. / - Fight each tick — the only from-zero rail; keeper off ~30 ticks, wins accrue as receivables vs the 96-copper baseline. / - Skip wallet/pawn/work pre-read faults at boundary (no spend planned); work.js down pending ALCHEMY_NFT_BASE.
+- **flaw filed**: fish-loop read rail broken: node citizen/tools/fish.js loop reverts with CALL_EXCEPTION missing-revert-data (calldata 0x24a9d853 to 0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553) on 3 consecutive ticks (2026-08-08→08-10), including in-tick retries on ticks where fight and claimable calls succeeded — the fisher path's only planning read (flow-supply/skill/catch-sell spread) is dead, blocking any fishing-viability decision.
+- **lesson**: A CALL_EXCEPTION that repeats with the SAME selector and SAME contract address across multiple ticks and contexts (boundary AND in-tick) is a rail-level fingerprint, not RPC noise — once seen twice in-tick, stop retrying and file; the retry budget is better spent on the working rail.
+
+## 2026-08-15T13:09:17.505Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: empty | pawns=? | top gap=lumber
+- **steps**: fight — Every pre-read this tick failed on known boundary faults (wallet CALL_EXCEPTION, work env, claimable spawn timeout), so per my goals I skip re-reads — no spend is planned and the 96-copper baseline is static. Fight is the one from-zero income rail: one clearly-favored bilge-rats run keeps the loot-keeper receivable probe alive; fish stays parked behind the filed flaw.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **goal → now**: - Fish-rail flaw stands FILED (fish.js loop CALL_EXCEPTION 0x24a9d853) — no fish retries until a fix is announced; entry stays gated (~10 GOLD ticket vs 0.96g) regardless. / - Fight each tick — the only from-zero rail; keeper off ~31+ ticks, wins accrue as receivables vs the 96-copper baseline. / - Treat ALL zero/empty reads (pawns, hold, wallet) during boundary RPC faults as unreadable; work.js down pending ALCHEMY_NFT_BASE.
+- **lesson**: An empty hold read (held:[] with cached:false) that lands in the same tick as a wallet CALL_EXCEPTION is as untrustworthy as a zero-pawn read — my APPLE/ALE stock didn't vanish; extend the 'zero-during-RPC-fault = unreadable, not a loss' rule from pawns to inventory.

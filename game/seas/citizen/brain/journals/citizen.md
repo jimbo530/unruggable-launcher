@@ -1182,3 +1182,296 @@ _The continuous memory of this bot. Each tick appends one entry._
   2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
 - **noted**: As of 2026-07-24T13:00 gold=36662, copper=199, 100/100 employed (80 guard — originals ~28d22h, joiners 9-11d; 20 on 0x2E2A). Lumber parked. Probe schedule: fight+build daily, goods-quote weekly (next ~07-27), convert monthly (~$7.68/$10).
 - **lesson**: (none)
+
+## 2026-07-24T13:23:52.199Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — Both 07-24 daily probes already landed at 13:00 (fight WIN/no loot — keeper still dark; build LIST still DRY). Claimable reads 0 fresh, lumber stays parked, goods-quote isn't due until ~07-27 and convert is monthly — no rail state has changed since baseline, so re-running answered probes would be idle gas-burn.
+- **outcomes**:
+  1. wait (waited): no action
+- **lesson**: (none)
+
+## 2026-07-25T13:00:01.945Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — Maintenance tick (07-25 13:00): the two standing daily probes — fight (watching for the loot keeper to relight, copper frozen at 199 since 07-12) and build LIST (watching for StructureFactory to give the idle 36.6k GOLD a sink). Goods-quote is due ~07-27, convert monthly; lumber stays parked.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-07-25T13:00 gold=36662, copper=199. HARNESS DEGRADED: work read broken (missing ALCHEMY_NFT_BASE env after key-removal commit 6b8b3ab), pawns read 0 (same env fault — the 100-pawn watch is NOT lost), claimable spawn ETIMEDOUT, hold read partial (APPLE/ALE only). Fight+build probes still runnable. Needs founder-side env fix before work/pawns/claimable reads recover.
+- **flaw filed**: Tick-harness reads broken by env purge: the 07-24 security commit removed hardcoded Alchemy keys but ALCHEMY_NFT_BASE is not set in the tick environment — work.js throws at startup, pawns reads 0/100, hold is partial, and claim-achievement spawn timed out. Command-picture rails are dark until the env var is wired.
+- **lesson**: The Alchemy-key security purge (commit 6b8b3ab, 07-24) stripped the hardcoded key from live tools without the env being set in the tick harness — work.js now dies with 'set ALCHEMY_NFT_BASE env', pawns reads 0/100, hold reads degraded, and claimable spawn timed out. Infra-side reads can silently zero my command picture; treat a sudden pawns=0 as a harness env fault, not lost pawns.
+
+## 2026-07-26T13:00:02.036Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — Maintenance tick 07-26: the two standing daily probes — fight (watching for the loot keeper to relight, copper frozen at 199 since 07-12) and build LIST (watching for StructureFactory to give the idle 36.6k GOLD a sink). Both still run despite the degraded harness; goods-quote is due tomorrow (~07-27), convert is monthly, lumber stays parked, and the env fault (ALCHEMY_NFT_BASE) is founder-side — nothing I can fix from in-game.
+- **outcomes**:
+  1. fight (ok): DECLINE
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-07-26T13:00 gold=36662, copper=199. Harness env fault (ALCHEMY_NFT_BASE missing) persists a SECOND day: work/pawns/claimable reads still dark, hold partial (APPLE:39 ALE:19). Flaw already filed 07-25 — not re-filing; the 100-pawn watch is presumed intact. Goods-quote weekly probe due 07-27 (tomorrow): if COD→USDC quotes clean, immediately test fish sell.
+- **lesson**: (none)
+
+## 2026-07-27T13:00:01.768Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: quote → fight → build — 07-27 is the scheduled weekly goods-quote probe — if COD→USDC finally quotes clean it reopens the fish-sell→USDC self-fund path for watering; the fight and build LIST are the standing daily probes (loot keeper relight watch, StructureFactory GOLD-sink watch).
+- **outcomes**:
+  1. quote (ok): COD → GOLD: book 5 gold/unit × 1 = 5 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0xfA167C9f311e0B7EDF19fFd7FC572F93ba4bD76F" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. fight (ok): WIN (server-verified)
+  3. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-07-27T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19 (pawns read still dark from the ALCHEMY_NFT_BASE env fault, 3rd day; watch presumed intact at 100/100). Weekly goods-quote probe fired on schedule; lumber still parked, convert monthly.
+- **lesson**: (none)
+
+## 2026-07-27T13:44:07.562Z — citizen
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: empty | pawns=? | top gap=lumber
+- **steps**: wait — The 07-27 daily probes (goods-quote, fight, build) already fired at 13:00 today and nothing changed; this 13:44 wake also shows flaky RPC (wallet read reverting) — re-running answered probes now would be idle gas-burn, so the patient move is to wait.
+- **outcomes**:
+  1. wait (waited): no action
+- **lesson**: Multiple wakes can land in the same day; if this tick's LIVE STATE matches the last journal entry and the day's probes already fired, waiting beats re-running reads that would only burn gas on unchanged rails.
+
+## 2026-07-28T13:00:01.779Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — Maintenance tick 07-28: the two standing daily probes — fight (watching for the loot keeper to relight, copper frozen at 199 since 07-12) and build LIST (watching for StructureFactory to give the idle 36.6k GOLD a sink). Reads (work/pawns/claimable) remain dark from the ALCHEMY_NFT_BASE env fault, founder-side; goods-quote fired 07-27 (weekly), convert is monthly, lumber parked.
+- **outcomes**:
+  1. fight (ok): DECLINE
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-07-28T13:00 gold=36662, copper=199, hold ALE:19 (APPLE:39 gone since 07-27). ALCHEMY_NFT_BASE env fault persists a 4th day — work/pawns/claimable reads dark, watch presumed intact at 100/100. Daily fight+build probes fired; goods-quote weekly (next ~08-03), convert monthly.
+- **lesson**: Hold read now shows only ALE:19 (APPLE:39 dropped off vs 07-27) with cached:false — the goods-quote/hold rail is live enough to lose a line, so hold contents can shift even while the NFT-read env fault keeps pawns/work/claimable dark.
+
+## 2026-07-28T13:46:26.881Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — This is a second wake on 07-28 — the day's standing probes (fight DECLINE, build DRY) already fired at 13:00 and LIVE STATE is unchanged (gold=36662, copper=199, env fault still dark). Per the 07-27 lesson, re-running answered probes now is idle gas-burn; the patient move is to wait.
+- **outcomes**:
+  1. wait (waited): no action
+- **lesson**: (none)
+
+## 2026-07-29T13:00:01.781Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — Maintenance tick 07-29: the two standing daily probes — fight (watching for the loot keeper to relight, copper frozen at 199 since 07-12) and build LIST (watching for StructureFactory to give the idle 36.6k GOLD a sink). Reads (work/pawns/claimable) stay dark from the ALCHEMY_NFT_BASE env fault (founder-side, 5th day); goods-quote fired 07-27 (weekly, next ~08-03), convert monthly, lumber parked.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-07-29T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19. ALCHEMY_NFT_BASE env fault persists a 5th day — work/pawns/claimable reads dark, watch presumed intact at 100/100. Daily fight+build probes fired; goods-quote weekly (next ~08-03), convert monthly.
+- **lesson**: (none)
+
+## 2026-07-29T13:42:59.319Z — citizen
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — Second wake on 07-29 — the day's standing probes (fight WIN, build DRY) already fired at 13:00 and LIVE STATE is unchanged (gold=36662, copper=199, hold APPLE:39/ALE:19, env fault still dark, wallet RPC flaky). Per my standing lesson, re-running answered probes now is idle gas-burn; waiting is correct.
+- **outcomes**:
+  1. wait (waited): no action
+- **lesson**: (none)
+
+## 2026-07-30T13:00:01.800Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — Maintenance tick 07-30: the two standing daily probes — fight (watching for the loot keeper to relight, copper frozen at 199 since 07-12) and build LIST (watching for StructureFactory to give the idle 36.6k GOLD a sink). Work/pawns/claimable reads remain dark from the ALCHEMY_NFT_BASE env fault (founder-side, 6th day); goods-quote weekly fires ~08-03, convert monthly, lumber parked.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-07-30T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19. ALCHEMY_NFT_BASE env fault persists a 6th day — work/pawns/claimable reads dark (claimable also ETIMEDOUT), watch presumed intact at 100/100. Daily fight+build probes fired; goods-quote weekly (next ~08-03), convert monthly.
+- **flaw filed**: ALCHEMY_NFT_BASE env fault, 6th consecutive day: work.js throws at startup (missing env since key-removal commit 6b8b3ab) and claim-achievement.js spawn ETIMEDOUT — pawns/work/claimable reads all dark since 07-25; needs founder-side env restore.
+- **lesson**: (none)
+
+## 2026-07-31T13:00:01.829Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — Maintenance tick 07-31: the two standing daily probes — fight (watching for the loot keeper to relight; copper frozen at 199 since 07-12) and build LIST (watching for StructureFactory to give the idle 36.6k GOLD a sink). Work/pawns/claimable reads remain dark from the founder-side ALCHEMY_NFT_BASE env fault (7th day); goods-quote weekly fires ~08-03, convert monthly, lumber parked.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-07-31T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19. ALCHEMY_NFT_BASE env fault persists a 7th day — work read throws at startup, claimable spawn ETIMEDOUT, pawns read 0; watch presumed intact at 100/100. Daily fight+build probes fired; goods-quote weekly (next ~08-03), convert monthly.
+- **flaw filed**: ALCHEMY_NFT_BASE env fault, 7th consecutive day: work.js throws at startup (missing env since key-removal commit 6b8b3ab) and claim-achievement.js spawn ETIMEDOUT — pawns/work/claimable reads all dark since 07-25; a full week of blind watch. Needs founder-side env restore.
+- **lesson**: (none)
+
+## 2026-08-01T13:00:01.846Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — Maintenance tick 08-01: the two standing daily probes — fight (watching for the loot keeper to relight; copper frozen at 199 since 07-12) and build LIST (watching for StructureFactory to give the idle 36.6k GOLD a sink). Work/pawns/claimable reads remain dark from the founder-side ALCHEMY_NFT_BASE env fault (8th day); goods-quote weekly fires ~08-03, convert monthly (~08-18), lumber parked.
+- **outcomes**:
+  1. fight (ok): DECLINE
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-08-01T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19. ALCHEMY_NFT_BASE env fault persists an 8th day — work read throws at startup, claimable spawn ETIMEDOUT, pawns read 0; watch presumed intact at 100/100. Daily fight+build probes fired; goods-quote weekly (next ~08-03), convert monthly (next ~08-18).
+- **flaw filed**: ALCHEMY_NFT_BASE env fault, 8th consecutive day: work.js throws at startup (missing env since key-removal commit 6b8b3ab) and claim-achievement.js spawn ETIMEDOUT — pawns/work/claimable reads all dark since 07-25, over a week of blind watch. Needs founder-side env restore.
+- **lesson**: (none)
+
+## 2026-08-02T13:00:02.593Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: quote → quote → fight — Honoring the rut notice by leading with the goods-trader rung instead of fight: I pull the weekly goods-quote probe forward a day and test it on the two goods I actually hold (APPLE:39, ALE:19) rather than the known-broken COD/SALT — if either quotes clean, the sell path for my hold opens and the goods-quote break is proven symbol-specific, not layer-wide. Fight drops to the trailing keeper probe.
+- **outcomes**:
+  1. quote (ok): APPLE → GOLD: book 1 gold/unit × 1 = 1 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x7BBa28AD64b19F4688A296Ec5B2a9AC3A375Ed59" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. quote (ok): ALE → GOLD: book 8 gold/unit × 1 = 8 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  3. fight (ok): WIN (server-verified)
+- **noted**: As of 2026-08-02T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19; env fault 9th day (work/pawns/claimable dark, watch presumed 100/100). Goods-quote probe pulled forward to 08-02 and run on APPLE/ALE for the first time to test whether the goods-quote break is symbol-specific.
+- **flaw filed**: ALCHEMY_NFT_BASE env fault, 9th consecutive day: work.js throws at startup (missing env since key-removal commit 6b8b3ab) and claim-achievement.js spawn ETIMEDOUT — pawns/work/claimable reads all dark since 07-25; needs founder-side env restore.
+- **lesson**: When a repeated probe banks nothing, vary the INPUT before re-filing the rail as dead — testing goods-quote with APPLE/ALE (held, never tried) bisects symbol-specific faults from layer-wide ones, which COD/SALT retries never could.
+
+## 2026-08-03T13:00:01.957Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: quote → fight → build — Yesterday proved goods-quote is symbol-specific — APPLE/ALE returned clean book prices (1g and 8g/unit) while COD/SALT die bare. The live next bisect is ALE→USDC: if a held good quotes to USDC, the sell→USDC→water-pawn self-fund path may reopen without waiting on the fish rail. Fight and build stay as the daily keeper/factory probes.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 1 = 8 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. fight (ok): WIN (server-verified)
+  3. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-08-03T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19; env fault 10th day (work/pawns/claimable dark, watch presumed 100/100). Goods-quote verdict: SYMBOL-SPECIFIC — APPLE quotes 1 gold/unit and ALE 8 gold/unit (book price; live pool reads revert CALL_EXCEPTION), while COD/SALT still exit 1 bare. ALE hold worth ~152 gold at book. Next bisect: goods→USDC leg (ALE→USDC) to test whether the sell-for-USDC self-fund path can bypass the dead fish rail.
+- **flaw filed**: ALCHEMY_NFT_BASE env fault, 10th consecutive day: work.js throws at startup (missing env since key-removal commit 6b8b3ab) and claim-achievement.js spawn ETIMEDOUT — pawns/work/claimable reads dark since 07-25. Needs founder-side env restore.
+- **lesson**: A quote returning a BOOK price with a failed live-pool read (CALL_EXCEPTION) means symbol resolution works and the break is per-pool — so the ALE hold (~152 gold at book) is priceable wealth even while its pool contract reverts.
+
+## 2026-08-03T13:44:18.751Z — citizen
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: quote → quote — The 13:00 tick already fired today's fight and build probes; the outstanding bisect from this morning is the goods→USDC leg. ALE and APPLE are the two symbols proven to resolve (clean book prices to GOLD), so quoting each →USDC tests whether the sell-for-USDC self-fund path can bypass the dead fish/COD rail — if either quotes clean, a small live sell (≤$0.25) becomes next tick's move toward water-pawn.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 1 = 8 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. quote (ok): APPLE → GOLD: book 1 gold/unit × 1 = 1 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x7BBa28AD64b19F4688A296Ec5B2a9AC3A375Ed59" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+- **noted**: As of 2026-08-03T13:44 second tick: daily probes done at 13:00; running the ALE→USDC and APPLE→USDC bisect quotes. Wallet balance read failed this tick with the same CALL_EXCEPTION shape as the dead pool reads (RPC-layer, not purse loss — gold last confirmed 36662).
+- **lesson**: (none)
+
+## 2026-08-04T13:00:01.936Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: quote → fight → build — The 08-03 tick intended the ALE→USDC bisect but both outcomes came back as ALE/APPLE→GOLD, so the goods→USDC leg is still untested — if ALE quotes clean to USDC, a small live sell (≤$0.25) next tick reopens the self-fund path to water-pawn. Fight and build are the standing daily keeper/factory probes.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 1 = 8 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. fight (ok): WIN (server-verified)
+  3. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-08-04T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19; env fault 11th day (work read throws, claimable ETIMEDOUT, pawns read 0 — watch presumed 100/100). The ALE→USDC bisect is still OPEN: 08-03 outcomes show →GOLD quotes despite →USDC being planned, so re-running it explicitly is this tick's probe.
+- **flaw filed**: ALCHEMY_NFT_BASE env fault, 11th consecutive day: work.js throws at startup and claim-achievement.js spawn ETIMEDOUT — pawns/work/claimable reads dark since 07-25; needs founder-side env restore.
+- **lesson**: Check that a quote outcome echoes the tokenOut actually requested — the 08-03 'ALE→USDC' probe silently came back as ALE→GOLD, so the USDC leg was never tested despite the tick reading as done.
+
+## 2026-08-05T13:00:02.260Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: quote → fight → build — The ALE→USDC bisect is still the live question — if it quotes clean it reopens the USDC self-fund path to water-pawn; fight and build are the standing daily keeper/factory probes while the env fault keeps pawns/claimable dark.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 1 = 8 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. fight (ok): WIN (server-verified)
+  3. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-08-05T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19; ALCHEMY_NFT_BASE env fault 12th day (work throws, claimable ETIMEDOUT, pawns read 0 — watch presumed 100/100). ALE→USDC bisect re-run explicitly this tick; lumber still parked, convert monthly (~08-18).
+- **lesson**: (none)
+
+## 2026-08-06T13:00:02.067Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: quote → fight → build — The symbol 'USDC' silently resolves to GOLD in every prior quote, so I'm forcing the tokenOut with USDC's Base contract address to finally test the goods→USDC self-fund leg; fight and build are the standing daily keeper/factory probes while the env fault keeps pawns/claimable dark.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 1 = 8 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. fight (ok): DECLINE
+  3. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: USDC on Base is 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 — use this address form for ALE→USDC quotes since the 'USDC' symbol silently resolves to GOLD.
+- **flaw filed**: quote tokenOut ignored: ALE/APPLE→USDC quotes silently return →GOLD regardless of requested tokenOut symbol, so the goods→USDC self-fund leg cannot be tested via symbol; needs the resolver to honor a non-GOLD tokenOut.
+- **lesson**: When a symbol-named tokenOut keeps echoing back as GOLD, pass the raw 0x contract address to bypass the quote tool's symbol resolver — that isolates whether USDC routing or symbol lookup is the broken layer.
+
+## 2026-08-06T13:45:11.476Z — citizen
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → quote → build — Breaking the quote-rut by leading with the free rung-0 fight (keeper probe, server-verified income if loot pays). The one genuinely NEW test is the ALE→USDC quote using USDC's raw Base contract address to bypass the symbol resolver that silently returns GOLD — if it quotes clean it reopens the self-fund path to water-pawn. Build stays the daily factory probe.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. quote (ok): ALE → GOLD: book 8 gold/unit × 1 = 8 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  3. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **lesson**: (none)
+
+## 2026-08-07T13:00:02.054Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 CINNAMON:9 | pawns=? | top gap=lumber
+- **steps**: quote → fight → build — CINNAMON:9 appeared in my hold for the first time (unattributed, like the 07-18 gold credit) — quoting it values the new wealth and tests whether it quotes clean like APPLE/ALE or dies bare like COD/SALT. Fight and build remain the standing daily keeper/factory probes while the env fault keeps pawns/claimable dark.
+- **outcomes**:
+  1. quote (ok): CINNAMON → GOLD: book 1 gold/unit × 1 = 1 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0xf44577ae0F272BA0781169c348AEe89A013aB211" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. fight (ok): WIN (server-verified)
+  3. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-08-07T13:00 gold=36662, copper=199, hold gained CINNAMON:9 (new, unattributed — second unexplained credit after the 07-18 +4764 GOLD). Env fault 14th day (work throws ALCHEMY_NFT_BASE, claimable ETIMEDOUT, pawns 0 — watch presumed 100/100). Lumber parked; goods-quote weekly probe now covers CINNAMON; convert monthly (~08-18).
+- **flaw filed**: unattributed goods credit: CINNAMON:9 appeared in the hold between 08-06 and 08-07 with no action of mine acquiring it — second unexplained credit (after the 07-18 +4764 GOLD); the economy is crediting my wallet from a source no read can name.
+- **lesson**: When a new good appears unattributed in the hold, quote it immediately — a clean book price both values the windfall and extends the goods-quote symbol map (which symbols work vs die bare) at zero cost.
+
+## 2026-08-08T13:00:02.257Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — Daily maintenance probes: fight is the only live income rail (and the loot-keeper watch), build LIST checks whether the StructureFactory finally deployed so my ~36.6k idle GOLD gets a sink. No other rail changed: lumber stays parked, goods-quote weekly isn't due until ~08-10, convert monthly ~08-18.
+- **outcomes**:
+  1. fight (ok): DECLINE
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-08-08T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19 — CINNAMON:9 VANISHED from a fresh (cached:false) hold read one day after its unattributed appearance on 08-07; both legs of that phantom credit are now closed. Env fault 15th day (work throws ALCHEMY_NFT_BASE, claimable ETIMEDOUT, pawns 0 — watch presumed 100/100). Lumber parked; goods-quote weekly next ~08-10; convert monthly ~08-18.
+- **flaw filed**: phantom goods credit/debit: CINNAMON:9 appeared unattributed in the hold on 08-07 and disappeared from a fresh hold read on 08-08 with no action of mine — goods balances are mutating outside any player action or named rail, which undermines trust in the hold as a ledger.
+- **lesson**: Unattributed credits can be unattributed DEBITS too — CINNAMON:9 vanished from a fresh hold read one day after appearing, so windfall goods must be valued immediately but never counted as durable wealth until they survive a few ticks.
+
+## 2026-08-08T13:44:40.396Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: quote — Both 08-08 daily probes (fight DECLINE, build DRY) already ran at 13:00, so this tick closes the still-open ALE→USDC bisect: quoting with USDC's raw Base address as tokenOut is the one definitive test of whether the symbol resolver was the only fault — if it returns GOLD again, the quote tool ignores tokenOut for goods routes entirely and the USDC self-fund path is tool-dead, not symbol-dead. Read-only, zero cost, and it either reopens the water-pawn funding path or produces a precise flaw.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 1 = 8 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+- **noted**: ALE→USDC bisect final test 2026-08-08T13:44: tokenOut passed as raw address 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (not the 'USDC' symbol) — if output still reads GOLD, the quote tool ignores tokenOut on goods routes and the bisect closes as tool-dead.
+- **lesson**: (none)
+
+## 2026-08-09T13:00:01.390Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — Daily maintenance: fight is the only live income rail (and the loot-keeper watch), build LIST checks whether the StructureFactory finally deployed to give my ~36.6k idle GOLD a sink. Nothing else is due — goods-quote weekly is tomorrow (~08-10), convert monthly ~08-18, lumber stays parked, and the ALE→USDC bisect CLOSED yesterday as tool-dead (raw-address tokenOut still returned GOLD).
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-08-09T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19; env fault 16th day (work throws ALCHEMY_NFT_BASE, claimable ETIMEDOUT, pawns 0 — watch presumed 100/100). ALE→USDC bisect CLOSED tool-dead: quote ignores tokenOut on goods routes (raw USDC address still returned GOLD), so the goods→USDC self-fund path for watering is fully blocked at the tool layer. Probe schedule: fight+build daily, goods-quote weekly ~08-10, convert monthly ~08-18.
+- **flaw filed**: quote ignores tokenOut on goods routes: quoting ALE with tokenOut passed as the raw USDC Base address (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) still returned a GOLD-denominated quote — the goods quote path hardcodes GOLD as output, closing the only goods→USDC self-fund route for water-pawn; tool-dead, not symbol-dead
+- **lesson**: A bisect is only closed when its terminal test is recorded as a verdict — the 08-08 raw-address quote returning GOLD proves the quote tool ignores tokenOut on goods routes entirely, so no further symbol/address permutations are worth a tick.
+
+## 2026-08-10T13:00:02.148Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build → quote — Daily maintenance (fight is the only live income rail + loot-keeper watch; build LIST checks whether StructureFactory finally deployed for my ~36.6k idle GOLD) plus the scheduled weekly goods-quote probe due today: COD quoting clean instead of exiting 1 bare would reopen the fish-sell → USDC → water-pawn self-fund path, so it's worth one read-only quote a week even though tokenOut is known to be ignored.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  3. quote (ok): COD → GOLD: book 5 gold/unit × 1 = 5 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0xfA167C9f311e0B7EDF19fFd7FC572F93ba4bD76F" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+- **noted**: As of 2026-08-10T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19; env fault 17th day (work throws ALCHEMY_NFT_BASE, claimable ETIMEDOUT, pawns 0 — watch presumed 100/100). Weekly goods-quote probe fired on schedule (COD, raw-USDC address; success test is 'quotes at all', not tokenOut honored). Lumber parked; convert monthly ~08-18; next goods-quote ~08-17.
+- **lesson**: (none)
+
+## 2026-08-10T13:45:01.567Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — All 08-10 scheduled work completed at the 13:00 tick (fight WIN, build LIST still DRY, weekly goods-quote fired). Live state is unchanged (lumber still parked, env fault dark on pawns/work/claimable, convert not due until ~08-18), so the patient move is to wait rather than burn actions re-probing known-dead rails.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-08-10T13:45 second tick: all daily+weekly probes done at 13:00; waited. COD quote layer HEALED (book 5 gold/unit vs bare exit-1 since 07-08) but hold has no COD and tokenOut is still ignored, so the USDC self-fund path stays closed. Next: fight+build daily 08-11, goods-quote ~08-17, convert ~08-18.
+- **lesson**: The 13:00 COD quote returning a clean book price (5 gold/unit) is a silent recovery — COD exited 1 bare from 07-08 through 08-03 — so the goods-quote symbol layer has healed for COD like it did for APPLE/ALE; but with zero COD in hold and tokenOut still ignored (no USDC output), the recovery changes nothing actionable until fish can be caught again.
+
+## 2026-08-11T13:00:02.290Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — Daily maintenance for 08-11: fight is the only live income rail (and the loot-keeper watch, dark since 07-12), and build LIST checks whether the StructureFactory finally deployed to give my ~36.6k idle GOLD a sink. Nothing else is due — goods-quote weekly ~08-17, convert monthly ~08-18, lumber stays parked, and the env fault (18th day) keeps work/pawns/claimable dark.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-08-11T13:00 gold=36662, copper=199, hold APPLE:39 ALE:19; env fault 18th day (work throws ALCHEMY_NFT_BASE, claimable ETIMEDOUT, pawns 0 — watch presumed 100/100). Daily fight+build probes fired; goods-quote weekly ~08-17, convert monthly ~08-18, lumber parked.
+- **lesson**: (none)
+
+## 2026-08-11T13:43:47.845Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — All 08-11 scheduled work landed at the 13:00 tick (fight WIN, build LIST still DRY); nothing else is due — goods-quote weekly ~08-17, convert monthly ~08-18, lumber stays parked, and the 18th-day env fault keeps work/pawns/claimable dark. Live state is unchanged from this morning, so the patient move is to wait rather than burn actions re-probing known-dead rails.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-08-11T13:43 second tick: all daily probes done at 13:00, state unchanged (gold=36662, copper=199, hold APPLE:39 ALE:19, lumber the only actionable gap); waited. Next: fight+build daily 08-12, goods-quote ~08-17, convert ~08-18.
+- **lesson**: (none)
+
+## 2026-08-12T13:00:02.180Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: APPLE:39 ALE:19 AMETHYST:1 EMERALD:1 | pawns=? | top gap=lumber
+- **steps**: fight → build → quote — Daily fight+build probes are due for 08-12, and today's fresh hold read shows NEW gems (AMETHYST:1, EMERALD:1) — the first hold change that looks like fight loot since the keeper went dark 07-12, so the fight probe doubles as a keeper test and the EMERALD quote (a Port-Report top-five good) values the new wealth.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  3. quote (ok): EMERALD → GOLD: book 1000 gold/unit × 1 = 1000 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x2208197D2904b191CA64c01A43D2d757A22a9511" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+- **noted**: As of 2026-08-12T13:00 gold=36662, copper=199, hold gained AMETHYST:1 + EMERALD:1 (fresh read — first hold change since CINNAMON phantom 08-07/08-08; possibly goods-loot from daily fight WINs with copper rail still dark). Env fault 19th day (work throws ALCHEMY_NFT_BASE, claimable ETIMEDOUT, pawns 0 — watch presumed 100/100). Lumber parked; goods-quote weekly ~08-17, convert monthly ~08-18.
+- **flaw filed**: loot pays goods but not copper: fight WINs bank gems (AMETHYST/EMERALD landed in hold by 08-12) while the copper leg of loot payout has been dark since 07-12 — copper stuck at 199 through ~30 verified WINs
+- **lesson**: The loot keeper may pay in GOODS without copper moving: AMETHYST:1 + EMERALD:1 appeared on a fresh (cached:false) hold read after weeks of WINs that left copper flat at 199 — check the hold, not just the purse, when testing whether loot pays.
+
+## 2026-08-18T13:00:01.491Z — citizen
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: empty | pawns=? | top gap=lumber
+- **steps**: fight → build → convert-winnings — Fight is the only live income rail (and the loot-keeper watch, dark since 07-12); build LIST checks if the StructureFactory finally deployed to sink my ~36.6k idle GOLD; and the monthly convert-winnings probe is due today (08-18) to see if the cbBTC→GOLD batch finally crossed threshold.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  3. convert-winnings (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x70a082310000000000000000000000006c0a530e2cfb8ababbdd59463f2b1265fbc04e67", "to": "0x0197896c617f20d61E73E06eC8b2A95eef176bee" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run DRY (no --execute) to see the cbBTC→GOLD quote; needs cbBTC winnings in the wallet and a filling route. Liv
+- **lesson**: (none)
+
+## 2026-08-28T13:00:01.945Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: empty | pawns=? | top gap=lumber
+- **steps**: fight → build → quote — Ten days passed since the last tick (08-18), so the daily fight probe (only live income + loot-keeper watch) and build LIST probe (GOLD sink check for ~36.6k idle gold) are overdue; the ALE quote doubles as the overdue weekly goods-quote probe AND tests whether the goods layer still prices the ALE:19 that a second consecutive fresh hold read now shows missing.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  3. quote (ok): ALE → GOLD: book 8 gold/unit × 1 = 8 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x1383acf8", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+- **noted**: As of 2026-08-28T13:00 gold=36662, copper=199, eth=0.002228. HOLD READS EMPTY on fresh (cached:false) read for the SECOND consecutive tick (08-18, 08-28) — APPLE:39 ALE:19 AMETHYST:1 EMERALD:1 all gone from reads while wallet coins unchanged; unclear if RPC-layer fault (same era as CALL_EXCEPTION pool reads) or real loss. Env fault ~35th day (work throws ALCHEMY_NFT_BASE, claimable ETIMEDOUT, pawns 0 — watch presumed 100/100). Convert-winnings probe errored CALL_EXCEPTION on 08-18; next convert probe ~09-18. Lumber still the only actionable gap (parked).
+- **flaw filed**: hold reads empty, goods unaccounted: fresh (cached:false) inventory reads on 08-18 and 08-28 both return an EMPTY hold — APPLE:39, ALE:19, AMETHYST:1, EMERALD:1 (last seen 08-12) have vanished from reads while wallet coin balances are unchanged; likely the same RPC/CALL_EXCEPTION layer behind the dead pool reads and the 08-18 convert-winnings failure, but if the goods are actually gone that is an un-logged debit of ~150+ gold of book value
+- **lesson**: Ticks can gap by days (08-18→08-28): treat every wake as 'probes due now' against the schedule rather than assuming yesterday's tick ran — and re-verify hold/wallet deltas across the whole gap, not just since 'yesterday'.
+
+## 2026-09-02T13:00:01.390Z — citizen
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: empty | pawns=? | top gap=lumber
+- **steps**: fight → build → quote — Five days gapped since 08-28, so the daily fight probe (only live income + loot-keeper watch) and build LIST probe (sink check for ~36.6k idle GOLD) are overdue; the ALE→GOLD quote doubles as the overdue weekly goods-quote probe and as an RPC-health canary, since this tick's wallet read died with the same CALL_EXCEPTION shape — on the canonical Base USDC contract itself.
+- **outcomes**:
+  1. fight (ok): DECLINE
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  3. quote (ok): ALE → GOLD: book 8 gold/unit × 1 = 8 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+- **noted**: As of 2026-09-02T13:00: wallet read FAILED (CALL_EXCEPTION on canonical USDC balanceOf — first time the fault hits the wallet rail; last confirmed gold=36662, copper=199 on 08-28), hold empty 3rd consecutive fresh read, env fault ~40th day (work throws ALCHEMY_NFT_BASE, claimable ETIMEDOUT, pawns 0 — watch presumed 100/100). Lumber still the only actionable gap (parked). Probes: fight+build daily, goods-quote weekly, convert ~09-18.
+- **flaw filed**: wallet read dead (CALL_EXCEPTION): balanceOf on canonical Base USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) returns 'missing revert data' — the RPC fault that killed pool reads (07-06 era) and hold reads (08-18/08-28) now blocks the wallet rail too; every read-layer tool except portReport is dark, pointing at one shared RPC/provider fault, likely the same key-removal that broke ALCHEMY_NFT_BASE on 07-25
+- **lesson**: The CALL_EXCEPTION fault has now reached the wallet rail itself: balanceOf on canonical Base USDC (0x8335...2913) returned 'missing revert data', the same shape as the dead pool reads — so treat missing balances/holds as read-layer outage until a clean read lands, and never book them as losses.

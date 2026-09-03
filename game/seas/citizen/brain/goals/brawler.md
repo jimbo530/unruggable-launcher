@@ -4,6 +4,6 @@
 From one pawn to a fighting company: win, loot, gear up, take harder fights.
 
 ## Now
-Back to the daily probe: one free bilge-rats fight as step 1 + same-tick wallet re-read. Copper >98 = keeper BACK -> chain fights to 100 copper -> first GOLD -> catch loop. The hold-pricing pivot is SHELVED until quote outputs become readable (flaw filed); all other rails stay gated from zero.
+Close 98→100 copper via the free daily fight (only source; keeper off — every win is a probe), then find the swap EXECUTE path on 100 copper. Hold: ALE:9 reappeared this tick after two empty reads — confirm with fresh:true on this control-passing tick; APPLE:19 still unaccounted. Probe ALE→GOLD quote each healthy tick until the sell pool reads (flaw filed 08-09). Pawn 52 unverified (pawns/work share broken ALCHEMY_NFT_BASE). Do not re-file: goods→GOLD pools 08-09, work.js 07-25, claim-achievement timeout 08-17.
 
 ## Done

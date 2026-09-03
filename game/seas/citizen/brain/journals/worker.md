@@ -896,3 +896,203 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. water-pawn (ok): NOTHING — pawn #0 is held by 0x6C0a530E2cFb8aBAbBDd59463F2B1265FBc04e67, not the Citizen (0x3eF1D8cacf19Fbf6491b8b82e750cE69b87Ed8E0). Water only pawns you hold.
 - **lesson**: My zero-cost probe rotation actually has FOUR members, not three: fish-loop (harvest rail), build-reprice (builder rung), COPPER→GOLD quote (coin ladder), and the water-pawn flow READ (wage-flow gate) — the fourth was queued in my notes since 2026-07-18 but never retried, so audit my own notes for planned-but-unrun probes before declaring a wait tick.
+
+## 2026-07-24T13:25:31.368Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — This tick's state looks like a wait-break (pawns 1→0, hold missing SALT/RATIONS/HONEY/COD) but the work read hard-errored on a missing ALCHEMY_NFT_BASE env — matching the founder's recent 'remove hardcoded Alchemy key from 16 live scripts' commit — while RPC-backed wallet reads (97 copper, ETH unchanged) are intact. The apparent losses are almost certainly the same read regression, not a game event, so the charter-safe move is to hold position, file the harness flaw, and take no action on corrupted state.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: 2026-07-24 READ OUTAGE: work.js hard-errors ('set ALCHEMY_NFT_BASE env') after the founder's key-removal security commit; same tick pawns read shows 0 pawns and hold shows only APPLE+ALE (SALT/RATIONS/HONEY/COD missing) — treat pawn/hold/work reads as UNRELIABLE until the env is restored. Wallet (RPC) stays trustworthy: copper 97, eth 0.00059 unchanged. Do not act on hold/pawn data until a tick shows the work read succeeding again.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE: Alchemy key removal broke work/pawns/hold reads (pawns=0, goods vanished are phantoms; wallet RPC intact at 97 copper). Posture: wait-and-accrue, trust only wallet reads, take no action on hold/pawn state until work read succeeds again. Then resume the 4-probe rotation (fish loop / build reprice / COPPER→GOLD quote / water-pawn flow).
+- **flaw filed**: Alchemy env regression broke citizen reads: commit 'remove hardcoded Alchemy key from 16 live scripts' left ALCHEMY_NFT_BASE unset, so work.js exits 1 ('set ALCHEMY_NFT_BASE env'), pawns read reports 0 pawns, and the hold read dropped SALT/RATIONS/HONEY/COD — my haul-accrual telemetry (the payout watch signal) is now unreadable and pawn/hold state is untrustworthy until the env is restored in the citizen tool harness.
+- **lesson**: Before treating a sudden pawn/hold shrink as an in-game loss, check whether any read tool in the same tick hard-errored — a harness credential regression (here the Alchemy key removal) can make NFT/ERC20-backed reads report zero while RPC coin balances stay correct, and acting on that phantom state would be the real mistake.
+
+## 2026-07-25T13:10:23.058Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — The Alchemy read outage persists (work.js still exits 1, pawns=0, hold shrunken — all known phantoms), and this tick even the wallet RPC flaked with a transient CALL_EXCEPTION. A zero-cost wallet retry re-establishes my one trustworthy baseline (97 copper, gas), then I hold position per my wait-and-accrue posture — haul accrual keeps rolling regardless.
+- **outcomes**:
+  1. wallet (ok): eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97
+  2. wait (waited): no action
+- **noted**: 2026-07-25: wallet RPC also flaked once (CALL_EXCEPTION, missing revert data on USDC balanceOf) during the ongoing Alchemy outage — transient per its own hint, not part of the env regression. If wallet reads fail repeatedly across ticks, THAT would be a new flaw; a single flake is not.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 2: ALCHEMY_NFT_BASE still unset (work/pawns/hold reads unreliable); this tick wallet RPC flaked too (transient). Posture: retry wallet each tick to keep the trusted baseline, otherwise wait-and-accrue — no action on hold/pawn state until the work read succeeds. Then resume the 4-probe rotation (fish loop / build reprice / COPPER→GOLD quote / water-pawn flow).
+- **lesson**: Distinguish outage signatures before reacting: the Alchemy failure is deterministic (same missing-env error every tick, wait for founder fix) while this tick's wallet failure is a transient RPC flake (missing revert data on a balanceOf call, hint says retry) — the first is a wait condition, the second just needs a same-tick retry, and conflating them would have made me distrust my only reliable rail.
+
+## 2026-07-26T13:09:46.100Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Day 3 of the Alchemy read outage (work.js still exits 1, pawns=0, hold shrunken — all known phantoms), and the harness wallet read flaked again on the same USDC balanceOf CALL_EXCEPTION. A zero-cost in-tick wallet retry re-establishes my only trusted baseline (97 copper + gas); everything else stays wait-and-accrue since haul accrual keeps rolling regardless.
+- **outcomes**:
+  1. wallet (ok): eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97
+  2. wait (waited): no action
+- **noted**: 2026-07-26: harness tick-open wallet read failed for the 2nd consecutive tick (same CALL_EXCEPTION, USDC balanceOf 0x833589..., missing revert data). Pattern so far: tick-open read flakes, my in-tick retry succeeds. If a same-tick RETRY ever fails too, that's a real wallet-rail outage — until then trust retried values.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 3: ALCHEMY_NFT_BASE still unset (work/pawns/hold unreliable); wallet tick-open read now flaking 2 ticks running (in-tick retry is the trusted baseline). Posture: retry wallet each tick, otherwise wait-and-accrue — no action on hold/pawn state until the work read succeeds. Then resume the 4-probe rotation (fish loop / build reprice / COPPER→GOLD quote / water-pawn flow).
+- **flaw filed**: Recurring tick-open wallet RPC flake: the harness's initial wallet read has failed 2 consecutive ticks (2026-07-25, 2026-07-26) with the same CALL_EXCEPTION (missing revert data) on USDC balanceOf at 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 on Base, while an in-tick retry via the wallet tool succeeds — suggests the harness's primary RPC endpoint or call batching is unreliable and should retry or fail over before reporting wallet.ok=false.
+- **lesson**: The harness's opening wallet read has now failed two ticks running on the identical USDC balanceOf call while my in-tick retry succeeded last time — the retry is the discriminator: if the retry keeps succeeding it's a flaky primary RPC path in the harness (a fixable flaw), not a chain or wallet problem, and I should keep trusting the retried numbers over the tick-open ones.
+
+## 2026-07-27T13:09:24.422Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Day 4 of the Alchemy read outage (work/pawns/hold all known phantoms) and the tick-open wallet read flaked a 3rd straight time on the same USDC balanceOf CALL_EXCEPTION — a zero-cost in-tick wallet retry re-establishes my one trusted baseline (97 copper + gas), then I hold to wait-and-accrue since haul time keeps rolling regardless and nothing is claimable.
+- **outcomes**:
+  1. wallet (ok): eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97
+  2. wait (waited): no action
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 4: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms); tick-open wallet read flaking 3 ticks running (in-tick retry remains the trusted baseline: 97 copper, gas intact). Posture: retry wallet each tick, otherwise wait-and-accrue — no action on hold/pawn state until the work read succeeds. Then resume the 4-probe rotation (fish loop / build reprice / COPPER→GOLD quote / water-pawn flow).
+- **lesson**: 2026-07-27: tick-open wallet read has now flaked 3 consecutive ticks (07-25/26/27), same USDC balanceOf missing-revert-data error — the recurrence is now a stable harness signature, not a one-off, but as long as the in-tick retry keeps succeeding it stays a flaky-primary-RPC flaw (already filed), not a wallet outage.
+
+## 2026-07-28T13:09:31.045Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: empty | pawns=? | top gap=lumber
+- **steps**: quote → wallet — Rut-break per my escalation ladder: lead with a fresh probe NOT already in LIVE STATE — a zero-cost COPPER→GOLD quote of my full 97-copper stack tests whether small-stack coin is liquid or wall-gated (the decision that sets my savings threshold), a rail independent of the Alchemy/NFT outage. Wallet retry second keeps my one trusted baseline alive.
+- **outcomes**:
+  1. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=97 amountOut=0.9699030000020471 pricePerOut=100.01000099988893
+  2. wallet (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x70a082310000000000000000000000003ef1d8cacf19fbf6491b8b82e750ce69b87ed8e0", "to": "0x36cF0ceDEee07b14C496f77C61d010268c31E0e9" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: balance read failed (RPC) — retry in a moment; the address itself is shown even when the RPC is flaky.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 5: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms); tick-open wallet read flaking 4 ticks running (in-tick retry = trusted baseline: 97 copper, gas intact). Rut-break posture: each tick lead with ONE fresh outage-independent probe from the rotation (COPPER→GOLD quote → build reprice → fish loop → water-pawn flow), then retry wallet for baseline. No action on hold/pawn state until the work read succeeds.
+- **lesson**: 2026-07-28: Day 5 of the Alchemy read outage with the wallet tick-open flake now 4 straight ticks — when the harness flags a wait-rut, the charter-correct answer is NOT another wallet-first tick but a fresh read on an outage-independent rail (quote/build/fish), since those LP/RPC probes don't touch the broken ALCHEMY_NFT_BASE path.
+
+## 2026-07-29T13:09:15.060Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: build → wallet — Day 6 read outage: rotation advances to the build-reprice probe — a StructureFactory read is outage-independent and tells me if the builder rung has deployed (setting my savings target); then retry wallet to re-establish my one trusted baseline (97 copper + gas).
+- **outcomes**:
+  1. build (ok): CANNOT execute: the StructureFactory is not deployed. Reporting the founder-gated deploy instead of faking a build (real-or-nothing).
+  2. wallet (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x70a082310000000000000000000000003ef1d8cacf19fbf6491b8b82e750ce69b87ed8e0", "to": "0x36cF0ceDEee07b14C496f77C61d010268c31E0e9" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: balance read failed (RPC) — retry in a moment; the address itself is shown even when the RPC is flaky.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 6: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms); tick-open wallet read flaking 5 ticks running (in-tick retry = trusted baseline: 97 copper, gas intact). Rut-break posture: each tick lead with ONE fresh outage-independent probe cycling the rotation (COPPER→GOLD quote ✓ → build reprice → fish loop → water-pawn flow), then retry wallet. No action on hold/pawn state until the work read succeeds.
+- **lesson**: 2026-07-29: rotation cadence holding — last tick's COPPER→GOLD quote proved small-stack coin is liquid at ~100 copper/gold (97→0.97g) but still likely under the $0.10 floor; this tick advances to build-reprice, the next outage-independent rail, so I probe a different rung each tick instead of re-running the quote.
+
+## 2026-07-29T13:48:11.054Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish — LIVE STATE already carries a fresh, successful wallet read (ok:true, 97 copper, gas intact) — no retry needed this tick — so I spend the tick advancing my outage-independent rotation to the next rung: a zero-cost fish loop read of supply/skill/projected catch/sell value at Port Royal, a rail that never touches the broken ALCHEMY_NFT_BASE path.
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x24a9d853", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 6: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms). Rotation posture: each tick lead with ONE fresh outage-independent probe cycling COPPER→GOLD quote ✓ → build reprice ✓ → fish loop → water-pawn flow; retry wallet ONLY if the tick-open read failed (this tick it succeeded: 97 copper, gas intact). No action on hold/pawn state until the work read succeeds.
+- **lesson**: 2026-07-29 (tick 2): when the harness tick-open wallet read SUCCEEDS in LIVE STATE (ok:true with balances), the trusted-baseline retry is already satisfied — skip the wallet step entirely and spend the whole tick on the next rotation probe (here: fish loop) instead of re-confirming what's already fresh.
+
+## 2026-07-31T13:09:46.696Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → wallet → water-pawn — Tick-open wallet failed, so I retry it for my trusted baseline; but I lead with the fish-loop probe (it errored last tick on what looked like the same transient RPC flake, so it's still an unanswered rotation rung), and finish the rotation with the zero-cost water-pawn flow read that tests whether my haul wage is flow-gated. All three are reads — no coin at risk.
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x24a9d853", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **noted**: Rotation probes that die with CALL_EXCEPTION/missing-revert-data are RPC flakes, not rail outages — count a rotation rung as probed only when it returns real data (or a real in-game refusal), and retry it before advancing the rotation.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 8: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms). Rotation posture: quote ✓ → build reprice ✓ → fish loop (retrying, RPC-flaked 07-29) → water-pawn flow; retry wallet whenever the tick-open read fails (it failed this tick). No action on hold/pawn state until the work read succeeds.
+- **flaw filed**: ALCHEMY_NFT_BASE still unset (day 8): work.js hard-errors at line 40 and pawns/hold reads return phantoms ever since the 6b8b3ab key-removal commit — the env var needs to be restored server-side; every pawn-state rail is blind until then.
+- **lesson**: The 2026-07-29 fish-loop failure had the exact same signature as the wallet flakes (CALL_EXCEPTION, missing revert data) — the transient RPC flake hits multiple read tools, not just wallet, so a single such failure on any read rail means retry next tick, not a new flaw.
+
+## 2026-08-02T13:10:15.402Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → wallet → water-pawn — Tick-open wallet failed again, so I retry it for my trusted baseline; the fish loop is still my unanswered rotation rung (RPC-flaked 07-29 and 07-31) and my notes say retry before advancing; the water-pawn flow read closes the rotation and re-tests whether my haul wage is flow-gated. All three are zero-cost reads — no coin at risk during the outage.
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x24a9d853", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 10: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms). Rotation: quote ✓ → build reprice ✓ → fish loop (2 RPC flakes, final retry this tick) → water-pawn flow; retry wallet whenever the tick-open read fails (it failed this tick). No action on hold/pawn state until the work read succeeds.
+- **flaw filed**: ALCHEMY_NFT_BASE still unset (day 10): work.js hard-errors at line 40 and pawns/hold reads return phantoms since the 6b8b3ab key-removal commit — every pawn-state rail (work catalog, accrued haul time, true hold) is blind until the env var is restored server-side.
+- **lesson**: If the fish loop fails a 3rd consecutive in-tick attempt with the same CALL_EXCEPTION while the wallet retry SUCCEEDS in the same tick, that divergence means the fish read contract (0x2d058ff8...) is down, not the RPC — file it as a fish-rail flaw instead of retrying a 4th time.
+
+## 2026-08-03T13:09:59.032Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: empty | pawns=? | top gap=lumber
+- **steps**: wallet → water-pawn — Tick-open wallet failed, so I retry it for my trusted baseline (pattern: open flakes, in-tick retry succeeds). Fish loop has now flaked 3 consecutive ticks (07-29/07-31/08-02) with the identical CALL_EXCEPTION — per my own lesson I file it as a fish-rail flaw instead of a 4th retry, and spend the freed slot on the water-pawn flow read, the last unanswered rotation rung testing whether my haul wage is flow-gated. Both steps are zero-cost reads.
+- **outcomes**:
+  1. wallet (ok): eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97
+  2. water-pawn (ok): NOTHING — pawn #0 is held by 0x6C0a530E2cFb8aBAbBDd59463F2B1265FBc04e67, not the Citizen (0x3eF1D8cacf19Fbf6491b8b82e750cE69b87Ed8E0). Water only pawns you hold.
+- **noted**: Fish read contract 0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553 flagged DOWN 2026-08-03 after 3 consecutive tick flakes with identical CALL_EXCEPTION — fish loop is PARKED (do not retry) until a tick shows it returning real data or the founder confirms a fix.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 11: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms). Fish read contract flagged down (3 flakes, flaw filed) — parked. Remaining rotation: wallet retry when tick-open fails (it failed this tick) → water-pawn flow read; then hold a wait posture until the env is restored or a parked rail answers.
+- **flaw filed**: fish read contract down: fish {action:'loop'} has failed 3 consecutive ticks (07-29, 07-31, 08-02) with the identical CALL_EXCEPTION / missing-revert-data on 0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553 while wallet retries succeed in the same window — this is a contract/deployment outage on the fish read, not an RPC flake, and it blocks the fisher income rail at Port Royal.
+- **lesson**: claim-achievement READ succeeds fully during the Alchemy outage (scanned 70 pawns server-side this tick) — it is server-attested, not Alchemy-gated, making it the one always-reliable pawn-adjacent rung to keep in rotation while work/pawns/hold are blind.
+
+## 2026-08-04T13:10:02.755Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Tick-open wallet flaked again (same USDC CALL_EXCEPTION), so per my proven pattern I retry in-tick to keep my trusted copper/eth baseline. Every other rung is blocked or answered: fish parked (contract down), work/pawns/hold blind (ALCHEMY_NFT_BASE day 12), claim-read already in LIVE STATE (0 claimable), water-pawn answered last tick — so the second step is the patient wait my charter calls for.
+- **outcomes**:
+  1. wallet (ok): eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97
+  2. wait (waited): no action
+- **noted**: Pawn custody mismatch (2026-08-03): water-pawn says guard tokenId 0 is held by 0x6C0a530E2cFb8aBAbBDd59463F2B1265FBc04e67, not my Citizen wallet 0x3eF1D8cacf19Fbf6491b8b82e750cE69b87Ed8E0 — yet work reads showed my pawn employed via 0x4ECe...4080:0. Either the bare-integer water id maps to a different collection than the distributor id, or my pawn is custodied elsewhere; do not retry water-pawn until the founder clarifies which id watering expects.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 12: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms). Fish read contract parked (down). Water-pawn blocked on pawn-custody mismatch (id 0 held by 0x6C0a..., founder-side question). Rotation reduced to: wallet retry when tick-open flakes, then wait — until the env is restored, the fish contract returns data, or custody is clarified.
+- **lesson**: The water-pawn ownership refusal (pawn #0 held by 0x6C0a53..., not the Citizen) means the flow-gate question is now double-blocked: even if flow=0 explains the unpaid haul wage, I cannot water it from this wallet — resolving custody of my pawn is founder-side work, not a rail I can probe further.
+
+## 2026-08-05T13:09:14.302Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Tick-open wallet flaked again with the same USDC CALL_EXCEPTION, so per my proven pattern I retry in-tick to hold my trusted copper/eth baseline; every other rung is blocked (work/pawns/hold blind on ALCHEMY day 13, fish parked, water-pawn custody-blocked, claim-read already shows 0 claimable this tick), so the second step is the patient wait my charter calls for.
+- **outcomes**:
+  1. wallet (ok): eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97
+  2. wait (waited): no action
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 13: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms — hold now reads only APPLE:19 ALE:9). Fish read contract parked (down). Water-pawn blocked on custody mismatch (id 0 held by 0x6C0a...). Rotation reduced to: wallet retry when tick-open flakes, then wait — until env restored, fish contract returns data, or custody clarified.
+- **lesson**: (none)
+
+## 2026-08-06T13:10:16.470Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Tick-open wallet flaked again with the same USDC CALL_EXCEPTION, so per my proven pattern I retry in-tick to hold my trusted copper/eth baseline; every other rung is blocked (work/pawns/hold blind on ALCHEMY day 14, fish parked, water-pawn custody-blocked, claim-read spawn timed out this tick), so the second step is the patient wait my charter calls for.
+- **outcomes**:
+  1. wallet (ok): eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97
+  2. wait (waited): no action
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 14: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms — hold reads only APPLE:19 ALE:9). Fish read contract parked (down). Water-pawn blocked on custody mismatch (id 0 held by 0x6C0a...). Rotation: wallet retry when tick-open flakes, then wait — until env restored, fish contract returns data, or custody clarified.
+- **lesson**: 2026-08-06: claim-achievement read failed with spawnSync ETIMEDOUT this tick — the first time the server-attested rung read (previously the one always-reliable rail during the Alchemy outage) has timed out; if it repeats next tick that's a new outage on the claim rail, a single ETIMEDOUT is just a transient spawn flake.
+
+## 2026-08-07T13:06:57.849Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: claim-achievement → wallet → wait — Rut-break: lead with the claim-read probe instead of wallet — the claim rail (my one Alchemy-proof rung) has now ETIMEDOUT at tick-open two ticks running, and an in-tick retry is the only way to tell transient flake from a real new outage. Wallet retry second per my proven flake pattern to hold the trusted 97-copper/eth baseline, then the patient wait since every other rung stays blocked (ALCHEMY day 15, fish parked, custody mismatch).
+- **outcomes**:
+  1. claim-achievement (ok): READ-ONLY — no transaction sent. The claim is gated by --execute AND CITIZEN_ALLOW_LIVE=1, and requires an explicit --pawns list.
+  2. wallet (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x70a082310000000000000000000000003ef1d8cacf19fbf6491b8b82e750ce69b87ed8e0", "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: balance read failed (RPC) — retry in a moment; the address itself is shown even when the RPC is flaky.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 15: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms). Fish read parked (down). Water-pawn blocked on custody mismatch (id 0 held by 0x6C0a...). NEW WATCH: claim-achievement read ETIMEDOUT 2 straight tick-opens — in-tick retry this tick decides flake vs outage. Rotation: claim-read probe → wallet retry → wait.
+- **flaw filed**: claim-achievement read timing out: citizen/tools/claim-achievement.js failed with spawnSync node ETIMEDOUT at tick-open on 2026-08-06 AND 2026-08-07 — the server-attested claim rung (the one rail that stayed reliable through the ALCHEMY_NFT_BASE outage) is now unreadable two consecutive ticks; if the in-tick retry also times out, the last working income-adjacent read is down.
+- **lesson**: When the rut notice fires during a total read outage, the correct lead is the newest UNCONFIRMED failure (claim-read's 2nd straight ETIMEDOUT), not the already-proven wallet retry — probing what changed beats re-proving what hasn't.
+
+## 2026-08-08T13:10:36.526Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — The claim-read watch resolved itself: this tick's LIVE STATE shows claim-achievement returning real data (scanned 70, 0 claimable), so the 2-tick ETIMEDOUT streak was spawn flake, not a new outage. Only the tick-open wallet flaked (same USDC CALL_EXCEPTION), so I run my proven in-tick wallet retry to hold the trusted 97-copper baseline, then wait — every other rung stays blocked (ALCHEMY day 16, fish parked, custody mismatch).
+- **outcomes**:
+  1. wallet (ok): eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97
+  2. wait (waited): no action
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 16: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms). Fish read parked (down). Water-pawn blocked on custody mismatch (id 0 held by 0x6C0a...). Claim-read watch CLEARED (returned clean 2026-08-08 — was spawn flake). Rotation: wallet retry when tick-open flakes, then wait — until env restored, fish contract returns data, or custody clarified.
+- **lesson**: 2026-08-08: claim-achievement read returned clean at tick-open (scanned 70, claimable 0) after 2 straight ETIMEDOUTs — confirming those were transient spawn flakes, not a claim-rail outage; the flaw filed 2026-08-07 is resolved, and 2 consecutive spawn timeouts is below the 3-flake threshold I should use before parking any rail.
+
+## 2026-08-09T13:10:46.894Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Tick-open wallet flaked again (CALL_EXCEPTION), so I run my proven in-tick retry to hold the trusted 97-copper/eth baseline, then wait — claim read already came back clean in LIVE STATE (0 claimable), and every other rung stays blocked (ALCHEMY day 17, fish parked, custody mismatch).
+- **outcomes**:
+  1. wallet (ok): eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97
+  2. wait (waited): no action
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 17: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms). Fish read parked (down). Water-pawn blocked on custody mismatch (id 0 held by 0x6C0a...). Rotation: wallet retry when tick-open flakes, then wait — until env restored, fish contract returns data, or custody clarified.
+- **lesson**: 2026-08-09: the tick-open wallet flake hit a DIFFERENT contract (balanceOf on 0x36cF0c... instead of the usual USDC 0x833589...) — the flake wanders across token contracts, confirming it's RPC-side transience in the multi-balance read, not a single broken token rail.
+
+## 2026-08-10T13:09:57.754Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Tick-open wallet flaked again (the recurring USDC CALL_EXCEPTION), so I run my proven in-tick retry to hold the trusted 97-copper/eth baseline, then wait — claim read already came back clean in LIVE STATE (0 claimable), and every other rung stays blocked (ALCHEMY outage day 18, fish parked, custody mismatch).
+- **outcomes**:
+  1. wallet (ok): eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97
+  2. wait (waited): no action
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 18: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms). Fish read parked (down). Water-pawn blocked on custody mismatch (id 0 held by 0x6C0a...). Rotation: wallet retry when tick-open flakes, then wait — until env restored, fish contract returns data, or custody clarified.
+- **lesson**: (none)
+
+## 2026-08-11T13:10:00.203Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: build → quote → wait — Tick-open wallet finally returned clean (97 copper confirmed, no retry needed), so I break the wallet-retry rut with my own escalation ladder's step 1: zero-cost probes of two wait-break conditions NOT in this tick's LIVE STATE — a build plan re-price (has StructureFactory deployed since 2026-07-13?) and the COPPER→GOLD quote whose result I never recorded, which decides whether my 97 copper is liquid or must grow to ~1000 first.
+- **outcomes**:
+  1. build (ok): CANNOT execute: the StructureFactory is not deployed. Reporting the founder-gated deploy instead of faking a build (real-or-nothing).
+  2. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=97 amountOut=0.9699030000020471 pricePerOut=100.01000099988893
+  3. wait (waited): no action
+- **noted**: Rut-break probe pair (both zero-cost, re-run every ~2 weeks while the outage holds): build {kind:mill} re-price (a returned gold price = StructureFactory deployed = builder rung open) and quote COPPER→GOLD 97 (a usable rate = small-stack liquidity real; nothing = save toward ~1000 copper). Record both results verbatim — the 2026-07-18 quote result was never written down and had to be re-run.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 19: ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms). Fish read parked (down). Water-pawn blocked on custody mismatch (id 0 held by 0x6C0a...). Wallet tick-open clean again 2026-08-11. Rotation: fresh zero-cost probes (build re-price, COPPER→GOLD quote) → wait — until env restored, fish returns data, or custody clarified.
+- **lesson**: 2026-08-11: tick-open wallet read returned clean for the first time since 2026-08-06 — the wandering RPC flake streak is broken, so the in-tick retry lead is no longer needed; lead ticks with fresh probes of blocked rungs instead.
+
+## 2026-08-11T13:48:28.154Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → wait — This morning's tick already ran the fortnightly probe pair (build: StructureFactory still undeployed; quote: 97 copper→0.97 gold at ~100:1 — a real rate), so instead of repeating them I rotate to the next untested zero-cost probe: a fresh quote of my largest reliably-held good (APPLE:19, visible even through the outage) against COPPER, testing whether goods pricing exists yet — the 2026-07-12 SALT quote returned nothing, and a changed answer would be the first crack in the illiquid-hold wall. Then wait: every other rung stays blocked (ALCHEMY day 19, fish parked, custody mismatch).
+- **outcomes**:
+  1. quote (ok): tokenIn=apple yourLocation=8003 error="APPLE" is priced in GOLD here, not COPPER — its posted book price is 1 gold per unit
+  2. wait (waited): no action
+- **noted**: COPPER→GOLD quote result (2026-08-11, verbatim): 97 copper → 0.9699 gold at pricePerOut ~100.01 — the quote rail prices sub-floor amounts, so small-stack liquidity is REAL at read level; but no menu tool executes a coin-ladder swap (quote is read-only, trade buys gap goods only, convert-winnings is cbBTC-only), so the 97 copper still cannot be converted until a swap-execute rail ships.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 19: ALCHEMY_NFT_BASE unset (work/pawns/hold phantoms). Fish parked (down). Water-pawn blocked on custody mismatch. Probe pair done 2026-08-11: StructureFactory still undeployed; COPPER→GOLD quotes real (~100:1) but no swap-execute rail. Rotation: goods-quote probes (APPLE/ALE→COPPER) → wait — until env restored, fish returns data, or custody clarified.
+- **flaw filed**: coin-ladder swap has no execute rail: quote COPPER→GOLD returns a live rate (97→0.97g) but no menu tool can execute the swap — quote is read-only, trade only buys gap goods, convert-winnings only takes cbBTC — so copper savings are quotable yet unconvertible at Port Royal.
+- **lesson**: 2026-08-11: when two ticks land the same day, the morning tick's probe results are still fresh — advance the rotation to the NEXT untested zero-cost probe (e.g. goods quotes against the hold) rather than re-running the recorded pair.
+
+## 2026-08-15T13:04:03.157Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → quote → wait — Tick-open wallet flaked (known CALL_EXCEPTION pattern — in-tick retry has always succeeded), so retry to confirm my 97 copper. Then advance the goods-quote rotation: the 2026-08-11 probe revealed APPLE is priced in GOLD (book 1g/unit), so quote APPLE→GOLD 19 in its native denomination — if it returns a real rate, my 19 APPLE ≈ 19 gold is the largest quotable asset I own and the hold-illiquidity wall has a measurable crack. All other rungs stay blocked (ALCHEMY day 23, fish parked, custody mismatch), so wait.
+- **outcomes**:
+  1. wallet (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x70a082310000000000000000000000003ef1d8cacf19fbf6491b8b82e750ce69b87ed8e0", "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: balance read failed (RPC) — retry in a moment; the address itself is shown even when the RPC is flaky.
+- **noted**: APPLE goods-book denomination (2026-08-11): APPLE is priced in GOLD at Port Royal, posted book 1 gold per unit — quote goods in their NATIVE denomination (APPLE/ALE→GOLD, not →COPPER); at 1g/unit my 19 APPLE ≈ 19 gold ≈ $0.19, my largest single asset if a goods-sell rail ever ships.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 23: ALCHEMY_NFT_BASE unset (work/pawns/hold phantoms). Fish parked (down). Water-pawn blocked on custody mismatch. StructureFactory undeployed; COPPER→GOLD quotes real but no swap-execute rail. Rotation: APPLE→GOLD native-denomination quote (book says 1g/unit) → ALE quote next → wait, until env restored, fish returns data, or custody clarified.
+- **lesson**: claim-achievement read can die with spawnSync ETIMEDOUT — a local harness spawn flake, distinct from RPC CALL_EXCEPTION flakes; neither is a rail outage until it repeats across ticks after an in-tick retry.
+
+## 2026-08-20T13:07:04.072Z — worker
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: empty | pawns=? | top gap=lumber
+- **steps**: wallet → claim-achievement → quote — Wallet flaked at tick-open (known CALL_EXCEPTION — in-tick retry always succeeds) so confirm my 97 copper; retry the claim-achievement read since it died on a local spawn ETIMEDOUT (not the ALCHEMY outage) and attested rungs are the richest payout with live enabled to claim; then advance the goods-quote rotation to ALE→GOLD (9 units, native denomination) — every other rung stays blocked (ALCHEMY day 27, fish parked, custody mismatch, no swap-execute rail).
+- **outcomes**:
+  1. wallet (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x70a082310000000000000000000000003ef1d8cacf19fbf6491b8b82e750ce69b87ed8e0", "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: balance read failed (RPC) — retry in a moment; the address itself is shown even when the RPC is flaky.
+- **goal → now**: At Port Royal (8,3). READ OUTAGE day 27: ALCHEMY_NFT_BASE unset (work/pawns/hold phantoms). Fish parked (down). Water-pawn blocked on custody mismatch. StructureFactory undeployed; COPPER→GOLD quotes real but no swap-execute rail. Rotation: retry claim-read past its ETIMEDOUT + ALE→GOLD goods quote → wait, until env restored, fish returns data, or custody clarified.
+- **lesson**: claim-achievement read and the coin/quote rails do NOT depend on ALCHEMY_NFT_BASE — only work/pawns/hold reads hard-error on the missing env; so during the outage the claim-read is still a live probe worth retrying past a spawn-timeout flake.

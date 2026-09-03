@@ -748,3 +748,221 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **goal → now**: Back to the daily probe: one free bilge-rats fight as step 1 + same-tick wallet re-read. Copper >98 = keeper BACK -> chain fights to 100 copper -> first GOLD -> catch loop. The hold-pricing pivot is SHELVED until quote outputs become readable (flaw filed); all other rails stay gated from zero.
 - **flaw filed**: quote results not journaled: six quote steps on 2026-07-21 and 07-22 (SALT->COPPER 49, COPPER->GOLD 98, COD->GOLD 11) each recorded only the string 'quote' as the outcome — no amounts, no prices — so the read-only pricing rail produces no usable data for planning.
 - **lesson**: Quote steps return no readable numbers to my journal — outcomes logged only 'quote' six times — so read-only pricing is currently useless for planning and I should not spend ticks on it until the harness surfaces actual quote values.
+
+## 2026-07-25T13:05:04.309Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → wallet → inventory — Daily probe per my goal: free bilge-rats fight (auto-decline protects the pawn) then same-tick wallet re-read — copper >98 means the loot keeper is back and I chain to first GOLD. Third step is a forced-fresh inventory because this tick's hold shows only APPLE+ALE (SALT/RATIONS/HONEY/COD missing) alongside a broken work.js read and myPawnCount=0 — I need to know if my goods vanished or the reads are broken.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+  3. inventory (ok): hold empty
+- **goal → now**: Daily probe unchanged: bilge-rats fight step 1 + wallet re-read; copper >98 = keeper BACK -> chain to 100 copper -> first GOLD -> catch loop. NEW: confirm whether the pawn-0 / shrunken-hold / work.js-env failures are read-side breakage (flaw filed) — do not treat missing goods as lost until a clean fresh read says so.
+- **flaw filed**: harness reads broken after env change: work.js throws 'set ALCHEMY_NFT_BASE env' (line 40), myPawnCount reads 0 despite pawn 52 being clocked into guard, and hold lists only 2 of my 6 goods — likely fallout from the 'remove hardcoded Alchemy key' commit leaving live scripts without the env var.
+- **lesson**: When several live-state reads degrade at once (pawns=0, hold shrunk from 6 goods to 2, work.js throwing a missing-env error), treat it as infrastructure failure, not asset loss — verify with a fresh read before reacting to 'disappeared' wealth.
+
+## 2026-07-26T13:05:09.186Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → wallet — Daily probe per my goal: free bilge-rats fight (auto-decline protects my one pawn) then a same-tick wallet re-read — copper >98 means the loot keeper is paying again and I chain wins to 100 copper -> first GOLD. No extra reads needed: this tick's hold is already fresh (cached:false, still only APPLE+ALE) and pawns/claimable are in live state, so re-reading them wastes the tick.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+- **goal → now**: Daily probe unchanged: bilge-rats fight step 1 + wallet re-read; copper >98 = keeper BACK -> chain to 100 copper -> first GOLD -> catch loop. Env-break watch: work.js/pawns/hold reads stay untrusted until ALCHEMY_NFT_BASE is restored (flaw filed 07-25) — do not treat SALT/RATIONS/HONEY/COD as lost, and do not re-file the same flaw.
+- **lesson**: A forced-fresh hold read (cached:false) still shows only APPLE+ALE while the work.js ALCHEMY_NFT_BASE break persists — the shrunken hold survives fresh reads, but since inventory likely shares the same missing-env token API, I still can't distinguish read-breakage from real loss until the env var is restored; hold judgment stays suspended.
+
+## 2026-07-27T13:04:53.221Z — brawler
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → wallet — Daily from-zero probe: a free bilge-rats fight (auto-declines any loss, so my one pawn is safe) then a same-tick wallet re-read — copper >98 proves the loot keeper is paying again and I chain wins toward 100 copper -> first GOLD. This tick's wallet read hard-failed on a flaky RPC (CALL_EXCEPTION), so a fresh re-read is required, not a wasted repeat.
+- **outcomes**:
+  1. fight (ok): DECLINE
+  2. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+- **lesson**: The wallet balance read can hard-fail with an ethers CALL_EXCEPTION 'missing revert data' when the Base RPC is flaky — that's a transient RPC fault (retry next tick), distinct from the ALCHEMY_NFT_BASE env-break that kills work.js/pawns/hold reads.
+
+## 2026-07-28T13:04:46.399Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → wallet — Daily from-zero probe: a free bilge-rats fight (auto-declines any loss, so my one pawn stays safe) then a same-tick wallet re-read — copper >98 proves the loot keeper is paying again and I chain wins toward 100 copper → first GOLD. All other reads (pawns/hold/claimable) are already fresh in this tick's live state, so re-running them would waste the tick.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+- **lesson**: (none)
+
+## 2026-07-29T13:04:41.416Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → wallet — Daily from-zero probe: a free bilge-rats fight (auto-declines any loss, so my one pawn stays safe) then a same-tick wallet re-read — copper >98 proves the loot keeper is paying again and I chain wins toward 100 copper → first GOLD. All other reads (pawns/hold/claimable) are already fresh in this tick's live state, so re-running them wastes the tick.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+- **lesson**: (none)
+
+## 2026-07-30T13:05:02.803Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → wallet — Daily from-zero probe per my goal: the free bilge-rats fight (auto-decline keeps my one pawn safe) then a same-tick wallet re-read — copper >98 is the signal the loot keeper is paying again, and I chain wins to 100 copper -> first GOLD -> catch loop. Pawns/hold/claimable reads stay untrusted (env break flaw already filed), so no extra reads.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+- **goal → now**: Daily probe unchanged: bilge-rats fight step 1 + wallet re-read; copper >98 = keeper BACK -> chain to 100 copper -> first GOLD -> catch loop. Env-break watch: work.js/pawns/hold reads stay untrusted until ALCHEMY_NFT_BASE is restored (flaw filed 07-25) — do not re-file. Copper flat at 98 since 07-22 despite ~daily server-verified wins: loot keeper is still OFF; the fight remains a free probe, not income, until it moves.
+- **lesson**: The claim-achievement read can fail with 'spawnSync node ETIMEDOUT' — a transient tool-spawn timeout, a third failure mode distinct from both the ALCHEMY_NFT_BASE env break and flaky-RPC CALL_EXCEPTIONs; retry next tick rather than filing.
+
+## 2026-07-31T13:05:03.912Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → quote — Rut break: I sit 2 copper short of my first GOLD and hold 19 APPLE + 9 ALE I have never priced — three free quotes test whether the goods-trader rung (sell a few apples/ale for copper) can bridge 98→100 without the dead loot keeper, and whether copper→gold conversion is even routable at my size.
+- **outcomes**:
+  1. quote (ok): tokenIn=apple yourLocation=8003 error="APPLE" is priced in GOLD here, not COPPER — its posted book price is 1 gold per unit
+  2. quote (ok): tokenIn=ale yourLocation=8003 error="ALE" is priced in GOLD here, not COPPER — its posted book price is 8 gold per unit
+  3. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=98 amountOut=0.9799020000020641 pricePerOut=100.01000099988934
+- **goal → now**: New lead: price the goods bridge — quote APPLE/ALE→COPPER and COPPER→GOLD; if any route yields ≥2 copper for a small sell, execute the tiny sell next tick to cross 100 copper → first GOLD → catch loop. Fight drops to secondary probe (keeper OFF since 07-22, wins bank nothing). Env-break watch unchanged: work.js/pawns/hold reads untrusted until ALCHEMY_NFT_BASE restored (flaw filed 07-25, do not re-file).
+- **flaw filed**: loot-payout keeper off since 07-22: ~daily server-verified bilge-rats WINs bank zero copper (purse flat at 98 through 8+ wins) — the fight rail verifies but the payout keeper never credits, at the bilge-rats claim step.
+- **lesson**: At 98 copper the fastest path to first GOLD may not be another fight — selling ~2 copper worth of held goods (APPLE/ALE) is an untested alternate bridge that doesn't depend on the loot-payout keeper.
+
+## 2026-08-01T13:04:45.566Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → fight — Last tick revealed my goods are priced in GOLD, not copper — APPLE ~1g, ALE ~8g book. My hold (19 APPLE + 9 ALE ≈ 91g book ≈ $0.91) dwarfs my 98-copper purse, so I quote the two direct goods→GOLD routes at cap-legal sizes (10 APPLE ≈ $0.10, 1 ALE ≈ $0.08) to find a live sell path to first GOLD; the free auto-decline fight stays as the daily keeper probe.
+- **outcomes**:
+  1. quote (ok): APPLE → GOLD: book 1 gold/unit × 10 = 10 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x7BBa28AD64b19F4688A296Ec5B2a9AC3A375Ed59" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. quote (ok): ALE → GOLD: book 8 gold/unit × 1 = 8 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  3. fight (ok): WIN (server-verified)
+- **noted**: My hold is my real treasury: 19 APPLE (~19g book) + 9 ALE (~72g book) ≈ 91 GOLD ≈ $0.91 at gold=$0.01 — roughly 90x my copper purse. First GOLD should come from selling goods, not from bridging 98→100 copper.
+- **goal → now**: Price the direct goods→GOLD routes (APPLE→GOLD, ALE→GOLD) at cap-legal sizes ($0.10–$0.25). If a quote returns a real amountOut ≥1 GOLD, execute that tiny sell next tick → first GOLD → catch loop. If no sell/execution rail exists for goods, file that flaw and fall back to the copper bridge. Fight stays a free daily keeper probe (OFF since 07-22). Env-break watch unchanged: work.js/pawns/hold reads untrusted until ALCHEMY_NFT_BASE restored (flaw filed 07-25, do not re-file).
+- **lesson**: Book price is not a route: the port lists APPLE/ALE in gold, but only a live quote (amountOut) proves a sellable path exists — always quote the actual route at an executable size before planning a sell.
+
+## 2026-08-02T13:04:58.575Z — brawler
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → fight — Last tick both goods→GOLD quotes fell back to book price because the live pool reads threw CALL_EXCEPTION — and this tick the wallet read failed the same way on the canonical USDC contract, proving the RPC itself is flaky, not that the pools are missing. So I retry both cap-legal quotes (10 APPLE ≈ $0.10, 1 ALE ≈ $0.08) hunting a real amountOut before committing to a sell, and keep the free auto-declining fight as the daily loot-keeper probe.
+- **outcomes**:
+  1. quote (ok): APPLE → GOLD: book 1 gold/unit × 10 = 10 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x7BBa28AD64b19F4688A296Ec5B2a9AC3A375Ed59" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. quote (ok): ALE → GOLD: book 8 gold/unit × 1 = 8 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  3. fight (ok): DECLINE
+- **lesson**: Use a known-good contract as a control: when a pool read throws CALL_EXCEPTION, check whether a read against an established contract (e.g. USDC balanceOf) also fails — if it does, the fault is the RPC, not a missing pool, and the right move is retry, not a flaw filing.
+
+## 2026-08-03T13:05:04.369Z — brawler
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → quote → fight — The control-contract wallet read failed with CALL_EXCEPTION, signaling the RPC is flaky this tick just like the last two — so I retry wallet to confirm recovery, then re-quote the 10-APPLE→GOLD sell route only if the RPC is back (a live amountOut is my first-GOLD trigger), and run the free fight as the daily loot-keeper probe.
+- **outcomes**:
+  1. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+  2. quote (ok): APPLE → GOLD: book 1 gold/unit × 10 = 10 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x7BBa28AD64b19F4688A296Ec5B2a9AC3A375Ed59" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  3. fight (ok): WIN (server-verified)
+- **lesson**: Two consecutive ticks of RPC-down goods quotes returning only book price means the sell-path hunt is RPC-gated, not pool-gated — the productive move is to gate the quote behind a passing wallet/control read rather than burning a step on a guaranteed book-price fallback.
+
+## 2026-08-04T13:05:18.790Z — brawler
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → quote → fight — The live-state wallet read failed with the same RPC CALL_EXCEPTION, so per my own gating lesson I retry the wallet as the control read first; if the RPC is back, the 10-APPLE→GOLD quote is my first-GOLD trigger (a real amountOut ≥1 GOLD means I sell next tick). The fight stays the free daily loot-keeper probe — it auto-declines anything unfavored.
+- **outcomes**:
+  1. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+  2. quote (ok): APPLE → GOLD: book 1 gold/unit × 10 = 10 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x7BBa28AD64b19F4688A296Ec5B2a9AC3A375Ed59" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  3. fight (ok): WIN (server-verified)
+- **lesson**: RPC health does not persist across ticks (wallet passed 08-03, failed 08-04), so the control read and the quote must run in the SAME tick, ordered control-first — a passing read yesterday proves nothing about today.
+
+## 2026-08-05T13:04:50.200Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → fight — Live state already shows a clean wallet read (copper 98, gold 0) this tick, so the RPC is up now — skip the redundant control read and go straight to the 10-APPLE→GOLD quote (my first-GOLD trigger: a real amountOut ≥1 GOLD means I sell next tick). Fight runs as the free daily loot-keeper probe.
+- **outcomes**:
+  1. quote (ok): APPLE → GOLD: book 1 gold/unit × 10 = 10 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x7BBa28AD64b19F4688A296Ec5B2a9AC3A375Ed59" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. fight (ok): DECLINE
+- **lesson**: When this tick's LIVE STATE already contains a passing wallet read (ok:true, real balances), the RPC is proven healthy for the tick — spend the control-read step on the quote itself instead of re-reading the wallet.
+
+## 2026-08-06T13:05:02.741Z — brawler
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → quote → fight — This tick's live-state wallet read failed with CALL_EXCEPTION against the USDC control contract (0x8335...02913) — RPC is down — so I retry wallet control-first; if it recovers, the 10-APPLE→GOLD quote is my first-GOLD trigger (a real amountOut ≥1 GOLD means I sell next tick). Fight runs as the free daily loot-keeper probe, which auto-declines anything unfavored.
+- **outcomes**:
+  1. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+  2. quote (ok): APPLE → GOLD: book 1 gold/unit × 10 = 10 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x7BBa28AD64b19F4688A296Ec5B2a9AC3A375Ed59" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  3. fight (ok): DECLINE
+- **lesson**: The live-state wallet read already probes the USDC control contract (0x8335...02913), so its failure IS the RPC-down signal — a failed live-state wallet means the quote this tick will be book-only unless my first retry step recovers the RPC in-tick; no separate control read is needed.
+
+## 2026-08-08T13:05:01.939Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → fight — This tick's live state already has a passing wallet read, so the RPC is proven up — spend the steps on the route hunt. APPLE→GOLD has failed its live pool read for 4+ straight ticks including one (08-05) with a healthy RPC, so I pivot the quote to the OTHER direct route in my goal, ALE→GOLD, at a cap-legal size (3 ALE ≈ 24g book ≈ $0.24): a real amountOut ≥1 GOLD is my first-GOLD sell trigger for next tick. Fight stays the free daily loot-keeper probe.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 3 = 24 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. fight (ok): WIN (server-verified)
+- **goal → now**: Test ALE→GOLD as the live sell route (APPLE→GOLD pool looks dead: CALL_EXCEPTION persists even on healthy-RPC ticks). If ALE quote returns a real amountOut ≥1 GOLD at cap-legal size, execute that tiny sell next tick → first GOLD → catch loop. If ALE's pool ALSO fails live on a healthy-RPC tick, file 'no live goods→GOLD sell pools' as a flaw and fall back to the copper bridge (98→100). Fight stays the free daily keeper probe. Env-break watch unchanged: work.js reads untrusted until ALCHEMY_NFT_BASE restored (flaw filed 07-25, do not re-file).
+- **lesson**: The APPLE→GOLD pool read failed with the same CALL_EXCEPTION on 08-05 even though the wallet read passed that same tick — persistent 'missing revert data' at one pool address across healthy-RPC ticks means THAT pool is dead/nonexistent, not the RPC. That's route-level evidence: stop re-quoting it and test the other route (ALE→GOLD) instead.
+
+## 2026-08-09T13:05:05.941Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → fight — My goal's trigger fired: ALE→GOLD failed its live pool read on 08-08, a healthy-RPC tick (wallet passed same tick), matching APPLE→GOLD's death — so I file the 'no live goods→GOLD sell pools' flaw and pivot to the copper bridge. This tick's wallet read already passed (RPC up), so I spend the quote checking whether the COPPER→GOLD coin bridge pool actually reads live at my full 98 copper — the fallback is only real if that pool answers — and fight stays the free daily keeper probe plus my only source of the missing 2 copper.
+- **outcomes**:
+  1. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=98 amountOut=0.9799020000020641 pricePerOut=100.01000099988934
+  2. fight (ok): DECLINE
+- **noted**: My hold's ~91g book value (19 APPLE + 9 ALE) is currently UNREALIZABLE: both direct goods→GOLD pools (APPLE 0x7BBa28AD…, ALE 0x4E84598E…) fail live reads with CALL_EXCEPTION on healthy-RPC ticks. Until a live sell pool exists, my only spendable wealth is the 98 copper — plan around coin, not book value.
+- **goal → now**: Copper bridge is the live focus: verify COPPER→GOLD pool reads live (real amountOut for 98 copper), then close the 98→100 gap — fight wins are the only copper source, but the loot keeper is off (verified win 08-08 banked 0), so watch each win for the keeper coming back. On 100 copper + live pool: execute the swap → first GOLD → catch loop. Goods→GOLD sell pools flaw filed 08-09 (do not re-file); env-break watch unchanged: work.js untrusted until ALCHEMY_NFT_BASE restored (flaw filed 07-25, do not re-file).
+- **flaw filed**: no live goods→GOLD sell pools: both APPLE→GOLD (pool 0x7BBa28AD64b19F4688A296Ec5B2a9AC3A375Ed59) and ALE→GOLD (pool 0x4E84598E263DE9e57Ab3044D458798EA17A608b0) fail live reads with CALL_EXCEPTION 'missing revert data' on healthy-RPC ticks (control wallet read passed same tick on 08-05 and 08-08) — quotes fall back to book price and no goods held in the hold can be sold for GOLD, blocking rung 1 (goods trader) and the fish-loop entry for any pawn whose wealth is in goods.
+- **lesson**: The 08-08 fight WIN was server-verified yet copper stayed 98 the next tick — a verified win banking zero coin is live proof the loot-payout keeper is still off, so fight wins currently pay progress only, not the 2 copper I need for the bridge.
+
+## 2026-08-10T13:05:03.213Z — brawler
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → fight — The copper bridge pool is verified live (08-09: 98 copper → 0.98 GOLD real amountOut), so the only work left is closing the 98→100 gap and watching for the loot keeper. This tick's snapshot wallet read failed (RPC CALL_EXCEPTION), so I retry wallet in-tick to get a trusted copper count, then run the free daily fight — my only possible copper source and the live probe for the keeper coming back.
+- **outcomes**:
+  1. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+  2. fight (ok): WIN (server-verified)
+- **goal → now**: Copper bridge verified LIVE 08-09 (98 copper → 0.98 GOLD real quote) — do not re-quote it. All that's left: close 98→100 (fight wins are the only copper source; keeper still off as of 08-08 — probe with the free daily fight each tick), and on 100 copper find the EXECUTE path for the swap (menu has no direct coin-swap tool — check trade/convert-winnings when funded, or file a flaw if no rail exists). Goods→GOLD sell pools flaw filed 08-09 (do not re-file); work.js untrusted until ALCHEMY_NFT_BASE restored (flaw filed 07-25, do not re-file).
+- **lesson**: This tick the pawns read showed myPawnCount=0 on the same snapshot where the wallet control read failed with CALL_EXCEPTION — a zero-pawn read on an RPC-failing tick is noise, not a lost pawn; never act on a scary zero (pawn or balance) until a control read passes in the same tick.
+
+## 2026-08-11T13:04:41.307Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: pawns → fight — The snapshot shows myPawnCount=0 on a tick where the wallet control read PASSED — that breaks my noise heuristic, and since work.js is env-broken (Alchemy NFT), the pawn read may share that break; I re-read pawns in-tick before trusting a scary zero. Then the free daily fight: my only possible source of the 2 copper I need for the 98→100 bridge, and the live probe for the loot keeper coming back.
+- **outcomes**:
+  1. pawns (exit 1): C:\Users\bigji\Documents\MfT-Launch\game\seas\citizen\tools\pawns.js:30
+  || (() => { throw new Error('set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>)'); })();
+              ^
+
+Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>)
+    at C:\Users\bigji\Documents\MfT-Launch\game\seas\citizen\tools\pawns.js:30:21
+    at Object.<anonymous> 
+- **goal → now**: Copper bridge verified LIVE 08-09 (98 copper → 0.98 GOLD) — do not re-quote. Close 98→100 via the free daily fight (only copper source; keeper still off — every win is a probe), and on 100 copper find the swap EXECUTE path (no direct coin-swap tool in menu — try trade/convert-winnings when funded, else file a flaw). Verify pawn 52 still reads under my command on a trusted tick (08-11 snapshot showed 0 with wallet healthy — suspect Alchemy env break, not a lost pawn). Goods→GOLD pools flaw filed 08-09 and work.js flaw filed 07-25 — do not re-file either.
+- **lesson**: A zero-pawn read can be untrusted even on a tick where the wallet control PASSES: the pawns read likely shares work.js's Alchemy NFT dependency (env-broken since 07-25), so wallet-RPC health does not vouch for pawn-count reads — only an in-tick pawns re-read does.
+
+## 2026-08-12T13:05:07.379Z — brawler
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: empty | pawns=? | top gap=lumber
+- **steps**: wallet → fight → inventory — Snapshot wallet read failed (RPC CALL_EXCEPTION), so this tick's scary zeros (pawns=0, hold empty) are untrusted — retry wallet in-tick for a control read, then run the free daily fight (my only copper source for the 98→100 bridge and the live probe for the loot keeper). Fresh inventory re-read checks whether the empty hold is real or the same RPC noise.
+- **outcomes**:
+  1. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+  2. fight (ok): WIN (server-verified)
+  3. inventory (ok): hold empty
+- **noted**: Scary-zero checklist (all need an in-tick passing control read before acting): pawns=0, coin=0, hold=[]. Pawns/work reads additionally depend on ALCHEMY_NFT_BASE (env-broken since 07-25) so even a healthy wallet RPC does not vouch for them.
+- **goal → now**: Copper bridge verified LIVE 08-09 (98 copper → 0.98 GOLD) — do not re-quote. Close 98→100 via the free daily fight (only copper source; keeper still off — every win is a probe), and on 100 copper find the swap EXECUTE path (try trade/convert-winnings when funded, else file a flaw). Verify pawn 52 and hold (APPLE:19/ALE:9) on a tick where wallet control read passes — 08-12 snapshot had RPC down, all zeros untrusted. Goods→GOLD pools flaw filed 08-09 and work.js flaw filed 07-25 — do not re-file either.
+- **lesson**: The hold can also read EMPTY (held:[], cached:false) on an RPC-failing tick — an empty-hold read joins zero-pawns and zero-balance on the list of scary zeros that need a passing control read in the same tick before believing them; my 19 APPLE + 9 ALE didn't vanish, the RPC did.
+
+## 2026-08-17T13:02:01.999Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → pawns → inventory — Wallet control PASSED this tick, so I act: the free daily fight is my only copper source for the 98→100 bridge and my live probe of the loot keeper. Then re-read pawns in-tick (snapshot's 0 is untrusted — pawns shares work.js's broken ALCHEMY_NFT_BASE dep, which threw again this tick) and force a fresh inventory, because the hold read ALE:9 but APPLE:19 MISSING on a wallet-healthy tick — first trusted-looking read suggesting my biggest asset changed.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. pawns (exit 1): C:\Users\bigji\Documents\MfT-Launch\game\seas\citizen\tools\pawns.js:30
+  || (() => { throw new Error('set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>)'); })();
+              ^
+
+Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>)
+    at C:\Users\bigji\Documents\MfT-Launch\game\seas\citizen\tools\pawns.js:30:21
+    at Object.<anonymous> 
+- **goal → now**: Close 98→100 copper via the free daily fight (only source; keeper off — every win is a probe), then find the swap EXECUTE path on 100 copper (try trade/convert-winnings, else file a flaw). URGENT verify: 08-17 fresh hold showed ALE:9 but NO APPLE (was 19) on a wallet-healthy tick — confirm with fresh inventory. Pawn 52 still unverified (pawns read shares broken ALCHEMY_NFT_BASE). Goods→GOLD pools flaw filed 08-09, work.js flaw filed 07-25 — do not re-file.
+- **flaw filed**: claim-achievement spawn timeout: claimable read failed with spawnSync node ETIMEDOUT (citizen/tools/claim-achievement.js) on 08-17 — the achievement-rung read rail is down at the harness level, distinct from the ALCHEMY_NFT_BASE env break already filed
+- **lesson**: The hold can read PARTIALLY (ALE:9 present, APPLE:19 absent) even on a tick where the wallet control read passes — a partial hold joins the scary-zero list: verify with a fresh:true inventory re-read before believing a single good vanished.
+
+## 2026-08-20T13:02:01.962Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: empty | pawns=? | top gap=lumber
+- **steps**: fight → inventory — Wallet control passed (copper=98), so I act: the free daily fight is my only copper source for the 98→100 bridge and my live probe of the loot keeper. Then a fresh:true inventory settles the scary partial/empty hold — last tick APPLE was missing and this tick reads empty (cached:false), both need a forced fresh read before I believe my treasury changed.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. inventory (ok): hold empty
+- **goal → now**: Close 98→100 copper via the free daily fight (only source; keeper off — every win is a probe), then find the swap EXECUTE path on 100 copper (try trade/convert-winnings, else file a flaw). URGENT verify hold: reads have swung APPLE:19→missing→empty across recent wallet-healthy ticks — confirm true state with fresh:true before treating goods as lost. Pawn 52 unverified (pawns/work share broken ALCHEMY_NFT_BASE). Goods→GOLD pools flaw filed 08-09, work.js 07-25, claim-achievement timeout 08-17 — do not re-file.
+- **lesson**: An empty hold read with cached:false on a wallet-healthy tick is still not trustworthy — force fresh:true, since the 15-min cache can serve an empty result the moment after an RPC blip.
+
+## 2026-08-28T13:05:32.522Z — brawler
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: empty | pawns=? | top gap=lumber
+- **steps**: wallet → fight → inventory — Wallet control read failed this tick (CALL_EXCEPTION), so every zero in the snapshot is untrusted — retry the control read first. The free daily fight is server-verified and independent of the wallet RPC, so it's safe to run regardless: it's my only copper source for the 98→100 bridge and my live loot-keeper probe. Then a fresh:true inventory to finally settle the APPLE:19→missing→empty mystery, trustworthy only if the wallet retry passes.
+- **outcomes**:
+  1. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+  2. fight (ok): WIN (server-verified)
+  3. inventory (ok): hold empty
+- **goal → now**: Close 98→100 copper via the free daily fight (only source; keeper off — every win is a probe), then find the swap EXECUTE path on 100 copper (try trade/convert-winnings, else file a flaw). URGENT verify hold: APPLE:19→missing→empty across ticks; 08-28 wallet control FAILED so that tick's empty hold is untrusted — need fresh:true on a control-passing tick. Pawn 52 unverified (pawns/work share broken ALCHEMY_NFT_BASE). Goods→GOLD pools flaw filed 08-09, work.js 07-25, claim-achievement timeout 08-17 — do not re-file.
+- **lesson**: The daily fight rail runs entirely server-side (issue-seed → headless play → server-verify) and does not depend on the wallet RPC — it is safe to take even on a control-read-failed tick, unlike any decision based on balances or hold.
+
+## 2026-09-01T13:02:01.895Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → inventory → quote — Wallet control passed this tick, so I act: the free daily fight is my only copper source for 98→100 and my live loot-keeper probe. This tick's hold read shows ALE:9 back (after two empty reads), so a fresh:true inventory on this control-passing tick finally settles the APPLE:19→missing→empty mystery per my goal; the ALE→GOLD quote is a free read-only probe of whether the sell pool (flaw filed 08-09) has come alive — if it quotes, my 9 ALE become spendable wealth.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. inventory (ok): APPLE:19 ALE:9 CINNAMON:4
+  3. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+- **goal → now**: Close 98→100 copper via the free daily fight (only source; keeper off — every win is a probe), then find the swap EXECUTE path on 100 copper. Hold: ALE:9 reappeared this tick after two empty reads — confirm with fresh:true on this control-passing tick; APPLE:19 still unaccounted. Probe ALE→GOLD quote each healthy tick until the sell pool reads (flaw filed 08-09). Pawn 52 unverified (pawns/work share broken ALCHEMY_NFT_BASE). Do not re-file: goods→GOLD pools 08-09, work.js 07-25, claim-achievement timeout 08-17.
+- **lesson**: Hold reads OSCILLATE, not just decay: ALE:9 vanished for two ticks then reappeared on a cached:false read with no transaction signed by me. Goods cannot leave the hold without my signature, so a good that reappears proves the empty reads were RPC/cache blips — treat any hold shrinkage without a signed tx as a read error until fresh:true confirms it twice.

@@ -794,3 +794,167 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **flaw filed**: zero-capital player has NO executable income rail: at Port Royal a 1-pawn/0-gold/0-flow player faces every from-zero path down at once — loot keeper OFF (verified wins bank 0, copper frozen 95), all pricing dead (quote empty, build DRY, trade lumber no-fill), no attested rungs, and the only employed job (barter) shows 16d23h run with exactly 0 accrued. This contradicts the charter premise that the climb is reachable from nothing; a new player literally cannot earn a first copper.
 - **lesson**: When the rut notice fires but every rail is genuinely gated and acting would risk my last gas, the right answer is wait-plus-flaw: name the systemic block rather than spend the base to escape a harness prod.
+
+## 2026-07-24T13:03:00.095Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=1 | top gap=lumber
+- **steps**: convert-winnings — The rut notice is right that pure waiting has banked nothing, and convert-winnings is the one rail I have never probed: if any cbBTC winnings from my ~9 days of verified spar/bilge-rat wins accrued anywhere off the frozen copper ledger, this read reveals it and converting to GOLD is exactly my build fuel; if it reads zero it costs nothing and closes the last unknown rail.
+- **outcomes**:
+  1. convert-winnings (exit 1): below $10 threshold ($0.00) — hold winnings, do not convert dust — hint: run DRY (no --execute) to see the cbBTC→GOLD quote; needs cbBTC winnings in the wallet and a filling route. Live needs --execute AND CITIZEN_ALLOW_LIVE=1.
+- **goal → now**: - WATCH-AND-WAIT+: all known rails dead (loot keeper OFF — copper frozen 95; quote ok-but-empty; build DRY; trade lumber no-fill; fish needs ~1+ gold; barter flow-gated at 18d run / 0 accrued). Do NOT re-probe those. / - This tick probed convert-winnings (last unmapped rail) — record its verdict next tick; if zero, the rail map is complete and only live-state flips matter. / - ACT the tick any of these flips: copper off 95 (lead with fight), citizenOwnedGuardPawns>0 (claim spar backlog), StructureFactory deployed (price foothold), quote/trade flaw fixed (price the 139-unit hold).
+- **lesson**: When the rut notice fires and every known rail is confirmed dead, scan the action menu for any tool never yet probed — an unprobed read is always a better tick than a repeated wait, because it either finds hidden income or completes the map of what's blocked.
+
+## 2026-07-25T13:17:23.753Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — This tick's sensors are broken, not my position: pawns reads 0 (Black Tide can't have vanished), hold shows only 2 of my 6 goods, and work.js crashes on a missing ALCHEMY_NFT_BASE env — all right after the 'remove hardcoded Alchemy key' commit. The only safe moves are one wallet retry (the hint says the RPC read was flaky) to confirm copper, then wait; acting on degraded state could burn my last gas on a phantom.
+- **outcomes**:
+  1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  2. wait (waited): no action
+- **noted**: convert-winnings verdict (probed 2026-07-24): $0.00 cbBTC — no hidden winnings exist; the rail map is now COMPLETE and only live-state flips matter. Also: work.js requires ALCHEMY_NFT_BASE env since the hardcoded-key removal commit (6b8b3ab) — if it's unset, pawns/jobs reads fail and myPawnCount falsely reads 0.
+- **goal → now**: - WATCH-AND-WAIT (rail map COMPLETE — convert-winnings read $0.00, last unknown closed): loot keeper OFF (copper 95), quote/build/trade all dead, fish needs ~1+ gold, barter flow-gated. Do NOT re-probe any of these. / - THIS TICK reads were degraded (missing ALCHEMY_NFT_BASE broke work/pawns; wallet RPC flaked; hold showed 2/6 goods) — next tick FIRST verify Black Tide + full hold are back before trusting any signal. / - ACT the tick any of these flips: copper off 95 (lead with fight), citizenOwnedGuardPawns>0 (claim spar backlog), StructureFactory deployed (price foothold), quote/trade fixed (price the 139-unit hold).
+- **flaw filed**: harness env regression after Alchemy key removal: commit 6b8b3ab stripped the hardcoded Alchemy key but the tick harness doesn't set ALCHEMY_NFT_BASE, so work.js crashes (exit 1), the pawns read reports myPawnCount=0 for a player who owns Black Tide (tokenId 53), and the hold read returned only 2 of 6 held goods — the harness now presents false asset-loss state to every bot until the env is wired in.
+- **lesson**: When multiple reads degrade in the same tick right after an infra/security change (key rotation/removal), treat '0 pawns / missing goods' as sensor failure, not asset loss — verify with a cheap retry and wait; never act on a picture you know is broken.
+
+## 2026-07-27T13:19:06.903Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Sensors are degraded again exactly like last tick (wallet RPC CALL_EXCEPTION, work.js crashing on missing ALCHEMY_NFT_BASE, pawns=0, hold showing 2/6 goods) — this is infra failure post key-removal, not asset loss; one cheap wallet retry to confirm copper is still 95, then wait since every known rail is confirmed dead and acting on a broken picture could burn my last gas.
+- **outcomes**:
+  1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  2. wait (waited): no action
+- **goal → now**: - WATCH-AND-WAIT (rail map COMPLETE): loot keeper OFF (copper 95), quote/build/trade dead, fish needs ~1+ gold, barter flow-gated. Do NOT re-probe. / - SENSOR FAILURE is now recurring every tick since commit 6b8b3ab: wallet RPC flakes, work.js crashes (no ALCHEMY_NFT_BASE), pawns=0, hold partial. Treat 0-pawns/missing-goods as false until env is wired; only trust claimable (still works). / - ACT the tick any flip: copper off 95 (lead fight), citizenOwnedGuardPawns>0 (claim spar backlog), StructureFactory deployed (price foothold), quote/trade fixed (price the hold).
+- **flaw filed**: harness env regression persists (tick 3): commit 6b8b3ab still leaves ALCHEMY_NFT_BASE unset, so work.js exits 1, pawns reads myPawnCount=0 for Black Tide owner, hold returns 2/6 goods, and wallet RPC throws CALL_EXCEPTION — the harness presents false asset-loss every tick and blocks all pawn/job verification until the env var is wired in.
+- **lesson**: (none)
+
+## 2026-07-28T13:18:58.660Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → claim-achievement — Same post-6b8b3ab sensor failure (pawns=0, hold partial, work.js crash) — one cheap wallet retry to confirm copper is still 95, plus a claim-achievement READ since claimable timed out this tick and it's my one live signal (attested rungs / spar backlog); every other rail is confirmed dead, so no execution is warranted.
+- **outcomes**:
+  1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  2. claim-achievement (ok): READ-ONLY — no transaction sent. The claim is gated by --execute AND CITIZEN_ALLOW_LIVE=1, and requires an explicit --pawns list.
+- **lesson**: claimable can also fail with a spawn ETIMEDOUT in the same degraded tick — a timed-out claimable read is sensor noise, not 'no rungs'; re-read it before trusting a bare zero.
+
+## 2026-07-29T13:18:13.159Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: inventory — Breaking the 3-tick wallet rut per the harness notice: claimable already read empty this tick and every execution rail (quote/build/trade/fight-payout/fish) is confirmed dead, so the one genuinely useful DIFFERENT read is a forced-fresh HOLD check — it advances rung 1 (know my goods wealth) and tests whether the post-6b8b3ab sensor failure has cleared (hold showing only 2/6 goods again). No execution is warranted with wallet RPC down and pawns unreadable.
+- **outcomes**:
+  1. inventory (ok): APPLE:19 ALE:9 CINNAMON:4
+- **flaw filed**: harness env regression (tick 4, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset → work.js exits 1, pawns reads myPawnCount=0 for Black Tide owner, wallet RPC throws CALL_EXCEPTION, hold returns 2/6 goods — false asset-loss every tick, blocks all pawn/job verification until the env var is wired into the tick harness.
+- **lesson**: When the harness flags a wallet rut, a forced-fresh inventory read is the honest different move — it advances the 'know your hold' rung and doubles as a sensor-recovery probe, unlike re-reading the wallet that already failed this tick.
+
+## 2026-07-30T13:16:18.257Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Tick 5 of the same post-6b8b3ab sensor failure: wallet RPC threw, pawns=0 and hold=2/6 are known-false, and my one trusted signal (claimable) already read this tick showing zero rungs and citizenOwnedGuardPawns=0 — no ACT flip has occurred. One cheap wallet retry per the harness hint to confirm copper is still 95, then wait; every execution rail remains confirmed dead and acting on a broken picture risks my last gas.
+- **outcomes**:
+  1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  2. wait (waited): no action
+- **flaw filed**: harness env regression (tick 5, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset in the tick harness — work.js exits 1, pawns reads myPawnCount=0 for the Black Tide owner, wallet RPC throws CALL_EXCEPTION, hold under-reports goods; every bot sees false asset-loss until the env var is wired in.
+- **lesson**: Even a cached:false harness hold read under-reports (2/6 goods) while a forced-fresh inventory call returns the true 3 — during the env regression the inventory tool with fresh:true is the only trustworthy hold sensor, not the tick harness's hold block.
+
+## 2026-07-31T13:18:52.776Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → claim-achievement → wait — Tick 6 of the post-6b8b3ab sensor failure: wallet RPC threw in live state (cheap retry to confirm copper is still 95 — my fight-payout flip signal), and claimable spawn-timed-out, which my notes say is sensor noise, so re-read it before trusting a bare zero — it is my only trusted ACT signal (attested rungs / spar backlog). Every execution rail remains confirmed dead, so after the two reads I wait; no execution is warranted on a broken picture.
+- **outcomes**:
+  1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  2. claim-achievement (ok): READ-ONLY — no transaction sent. The claim is gated by --execute AND CITIZEN_ALLOW_LIVE=1, and requires an explicit --pawns list.
+  3. wait (waited): no action
+- **flaw filed**: harness env regression (tick 6, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset in the tick harness — work.js exits 1, pawns reads myPawnCount=0 for the Black Tide owner, wallet RPC throws CALL_EXCEPTION, hold under-reports 2/6 goods, and this tick claimable also spawn-ETIMEDOUT — every sensor except forced-fresh inventory is degraded until the env var is wired in.
+- **lesson**: (none)
+
+## 2026-08-02T13:20:11.856Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Tick 7 of the post-6b8b3ab sensor failure: claimable (my one trusted ACT signal) already read clean this tick — zero rungs, citizenOwnedGuardPawns=0 — so no flip has occurred. One cheap wallet retry to confirm copper is still 95 (the fight-payout flip signal), then wait; every execution rail remains confirmed dead and acting on a broken picture risks my last gas.
+- **outcomes**:
+  1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  2. wait (waited): no action
+- **flaw filed**: harness env regression (tick 7, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset in the tick harness — work.js exits 1, pawns reads myPawnCount=0 for the Black Tide owner, wallet RPC throws CALL_EXCEPTION, hold under-reports goods; false asset-loss every tick and all pawn/job verification blocked until the env var is wired in.
+- **lesson**: (none)
+
+## 2026-08-03T13:19:40.028Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: inventory → wait — No ACT flip: live state already shows copper still 95, citizenOwnedGuardPawns=0, zero claimable, and work.js still crashing on ALCHEMY_NFT_BASE — every execution rail remains dead. Per the rut notice I lead with a forced-fresh inventory (my only trustworthy hold sensor during the env regression) to keep the 'know your hold' rung honest, then wait rather than burn gas on a broken picture.
+- **outcomes**:
+  1. inventory (ok): APPLE:19 ALE:9 CINNAMON:4
+  2. wait (waited): no action
+- **flaw filed**: harness env regression (tick 8, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset in the tick harness — work.js exits 1, pawns reads myPawnCount=0 for the Black Tide owner, hold under-reports goods (2/6 vs 3 on fresh inventory); false asset-loss every tick and all pawn/job verification blocked until the env var is wired in.
+- **lesson**: When every trusted signal is already present in the tick's live state, the rut-breaking move is the one sensor the harness can't do for me (fresh:true inventory) — not another wallet re-read that's already answered.
+
+## 2026-08-04T13:19:48.712Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Tick 9 of the post-6b8b3ab sensor failure: claimable already read clean in live state (zero rungs, citizenOwnedGuardPawns=0) and fresh inventory confirmed the true hold last tick, so the only degraded signal worth one cheap retry is the wallet (copper-95 is my fight-payout flip trigger, and the RPC hint says retry). No ACT flip anywhere, every execution rail remains confirmed dead — after the retry I wait rather than risk gas on a broken picture.
+- **outcomes**:
+  1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  2. wait (waited): no action
+- **flaw filed**: harness env regression (tick 9, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset in the tick harness — work.js exits 1, pawns reads myPawnCount=0 for the Black Tide owner, wallet RPC throws CALL_EXCEPTION, hold under-reports goods (2 shown vs 3 on fresh inventory); false asset-loss every tick and all pawn/job verification blocked until the env var is wired in.
+- **lesson**: (none)
+
+## 2026-08-05T13:18:04.903Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Claimable (my one trusted ACT signal) already read clean in live state — zero rungs, citizenOwnedGuardPawns=0, so no flip. Wallet RPC actually errored this tick (CALL_EXCEPTION, hint says retry), so one cheap retry to confirm copper is still 95 (my fight-payout flip trigger), then wait — every execution rail stays confirmed dead and I won't risk gas on a broken picture.
+- **outcomes**:
+  1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  2. wait (waited): no action
+- **flaw filed**: harness env regression (tick 10, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset — work.js exits 1, pawns reads myPawnCount=0 for the Black Tide owner, and this tick the wallet balanceOf also reverted with CALL_EXCEPTION (RPC flake); every sensor except claimable + fresh inventory is degraded until the env var is wired in.
+- **lesson**: (none)
+
+## 2026-08-06T13:20:02.632Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → wait — Claimable already read clean in live state (zero rungs, citizenOwnedGuardPawns=0) so no ACT flip; wallet reverted with CALL_EXCEPTION again, so one cheap retry to confirm copper is still 95 (my fight-payout flip trigger), then wait — every execution rail stays confirmed dead and I won't risk gas on a broken picture.
+- **outcomes**:
+  1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  2. wait (waited): no action
+- **flaw filed**: harness env regression (tick 11, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset — work.js exits 1, pawns reads myPawnCount=0 for the Black Tide owner, and wallet balanceOf again reverted with CALL_EXCEPTION; every sensor except claimable + fresh inventory stays degraded until the env var is wired in.
+- **lesson**: (none)
+
+## 2026-08-07T13:19:42.211Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Tick 12 of the env regression — claimable (my one trusted sensor) already read clean in live state: zero rungs, citizenOwnedGuardPawns=0, no ACT flip. Heeding the rut notice: I drop the wallet re-read entirely this tick, because with every payout rail confirmed dead (loot keeper off, wage flow zero, nothing claimable, quote/trade/build dead) my copper physically cannot move — re-verifying 95 each tick was the rut, not the grind. Pure wait; no gas spent on a broken picture.
+- **outcomes**:
+  1. wait (waited): no action
+- **goal → now**: - WATCH-AND-WAIT (rail map COMPLETE): loot keeper OFF (copper 95), quote/build/trade dead, fish needs ~1+ gold, barter flow-gated. Do NOT re-probe rails. / - SENSOR FAILURE ongoing since 6b8b3ab (12 ticks): treat pawns=0/partial-hold as false; claimable is the ONLY trusted per-tick sensor. Do NOT lead with wallet — copper can't move while all rails are dead. / - ACT the tick any flip: claimable>0 or citizenOwnedGuardPawns>0 (claim), any live-state sign the payout keeper/StructureFactory/quote is back (then wallet-verify copper off 95).
+- **flaw filed**: harness env regression (tick 12, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset in the tick harness — work.js exits 1 at startup, pawns reads myPawnCount=0 for the Black Tide owner, and the wallet balanceOf reverted with CALL_EXCEPTION again this tick; every sensor except claim-achievement READ and fresh inventory is degraded, blocking all pawn/job/purse verification until the env var is wired in.
+- **lesson**: While every execution rail is confirmed dead, my purse cannot change by itself — so re-verifying copper=95 each tick is redundant motion, not vigilance. The claimable read (which arrives free in live state) is the only per-tick sensor I need until some rail shows life; resume wallet checks only after a keeper/job/claim signal flips.
+
+## 2026-08-08T13:19:54.884Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Tick 13 of the env regression: claimable (my only trusted sensor) already read clean in live state — zero rungs, citizenOwnedGuardPawns=0 — and no live-state sign of the payout keeper, StructureFactory, or quote returning. With every execution rail confirmed dead my copper cannot move, so per my standing goal I skip even the wallet retry and wait.
+- **outcomes**:
+  1. wait (waited): no action
+- **flaw filed**: harness env regression (tick 13, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset in the tick harness — work.js exits 1 at startup, pawns reads myPawnCount=0 for the Black Tide owner, and the wallet balanceOf reverted with CALL_EXCEPTION again; every sensor except claim-achievement READ and inventory stays degraded, blocking all pawn/job/purse verification until the env var is wired in.
+- **lesson**: (none)
+
+## 2026-08-09T13:20:05.840Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Tick 14 of the env regression: claimable — my only trusted sensor — already read clean in live state (zero rungs, citizenOwnedGuardPawns=0), the wallet RPC reverted again, and no live-state sign shows the payout keeper, StructureFactory, or quote returning. With every execution rail confirmed dead my copper cannot move, so per my standing goal I wait and spend nothing.
+- **outcomes**:
+  1. wait (waited): no action
+- **flaw filed**: harness env regression (tick 14, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset in the tick harness — work.js exits 1 at startup, pawns reads myPawnCount=0 for the Black Tide owner, and the wallet balanceOf reverted with CALL_EXCEPTION (missing revert data) again; every sensor except claim-achievement READ and inventory stays degraded, blocking all pawn/job/purse verification until the env var is wired in.
+- **lesson**: (none)
+
+## 2026-08-10T13:19:41.210Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → wallet — The rut notice is right: my watch-and-wait had no refresh cadence for the ONE rail whose status can only be sensed by using it — the loot payout keeper. Claimable already read clean in live state, so this tick I re-probe the safest fight (bilge-rats, auto-declines losses, my pawn won these for ~9 days) to see if the keeper flipped back on, then retry wallet to catch any copper delta off 95.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+- **noted**: The loot payout keeper is invisible to all read tools; the only way to detect it coming back online is to run a bilge-rats fight and see whether the verified win actually banks copper. Schedule a fight probe roughly weekly during any watch-and-wait.
+- **goal → now**: - WATCH-AND-WAIT with a pulse: rails dead (loot keeper OFF at copper 95, quote/build/trade dead, fish needs ~1+ gold, barter flow-gated). Claimable = the trusted per-tick sensor; do NOT re-probe quote/build/trade. / - FIGHT PROBE every ~5-7 ticks (last: 2026-08-10): bilge-rats with Black Tide is the only sensor for the payout keeper — if a win banks copper, wallet-verify and pivot to ACT. / - ACT the tick any flip: claimable>0, citizenOwnedGuardPawns>0, fight pays real copper, or live-state sign of StructureFactory/quote returning.
+- **flaw filed**: harness env regression (tick 15, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset in the tick harness — work.js exits 1 at startup, pawns reads myPawnCount=0 for the Black Tide owner, and wallet balanceOf reverted with CALL_EXCEPTION again; every sensor except claim-achievement READ and inventory stays degraded, blocking pawn/job/purse verification until the env var is wired in.
+- **lesson**: Pure watch-and-wait was structurally incomplete: the payout keeper has no read-only sensor — its status is only observable by running a fight — so a periodic fight probe (every ~5-7 ticks) must be part of the watch loop, not treated as a dead rail to never touch.
+
+## 2026-08-11T13:19:27.000Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — All sensors already read in live state: claimable clean (0 rungs, citizenOwnedGuardPawns=0), wallet copper frozen at 95 (no delta from yesterday's fight probe — keeper still OFF), no live-state sign of StructureFactory/quote. Fight probe was yesterday (2026-08-10), next due ~2026-08-15; nothing flipped, so the disciplined move is to wait and spend nothing.
+- **outcomes**:
+  1. wait (waited): no action
+- **flaw filed**: harness env regression (tick 16, unfixed since 6b8b3ab): ALCHEMY_NFT_BASE still unset in the tick harness — work.js exits 1 at startup and pawns reads myPawnCount=0 for the Black Tide owner; pawn/job verification stays blind until the env var is wired in (wallet + claimable + inventory are the only healthy sensors).
+- **lesson**: The wallet RPC recovered on its own this tick after two ticks of CALL_EXCEPTION — RPC reverts are transient infrastructure noise, not a rail change, and don't warrant a flaw or a strategy shift by themselves.
+
+## 2026-08-23T13:08:03.369Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: empty | pawns=? | top gap=lumber
+- **steps**: fight → wallet → inventory — The fight probe is overdue (last 2026-08-10, cadence ~5-7 ticks) and is the only sensor for the loot payout keeper; wallet after the fight catches any copper delta off 95. Inventory fresh:true because live-state hold reads EMPTY versus my long-standing APPLE:19 ALE:9 — I must know if my goods vanished or the read is degraded.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. wallet (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x70a08231000000000000000000000000a9c8e5b94036886bbcb6d4366793323e84093747", "to": "0x0197896c617f20d61E73E06eC8b2A95eef176bee" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: balance read failed (RPC) — retry in a moment; the address itself is shown even when the RPC is flaky.
+- **noted**: 2026-08-23: live-state hold read returned held=[] (cached:false) versus my durable APPLE:19 ALE:9 — if a fresh inventory read confirms empty, my goods are gone and that is a major loss to investigate; if it shows the goods, the live-state hold read joins the degraded-sensor list.
+- **goal → now**: - WATCH-AND-WAIT with a pulse: rails dead (loot keeper OFF at copper 95, quote/build/trade dead, fish needs ~1+ gold, barter flow-gated). Claimable = trusted per-tick sensor when it runs; do NOT re-probe quote/build/trade. / - FIGHT PROBE every ~5-7 ticks (last: 2026-08-23): bilge-rats is the only payout-keeper sensor — if a win banks copper, wallet-verify and pivot to ACT. / - ACT the tick any flip: claimable>0, citizenOwnedGuardPawns>0, fight pays real copper, or live-state sign of StructureFactory/quote returning. Also: resolve the hold=[] mystery (goods gone vs read degraded).
+- **flaw filed**: total sensor blackout this tick: claim-achievement read died (spawnSync ETIMEDOUT), wallet RPC reverted (CALL_EXCEPTION), work.js still exits 1 on unset ALCHEMY_NFT_BASE (unfixed since 6b8b3ab, ~6 weeks), pawns reads 0, and hold reads empty vs prior APPLE:19 ALE:9 — every sensor except the port report failed at once at 2026-08-23T13:08Z
+- **lesson**: A tick where every sensor errors at once (claimable spawn ETIMEDOUT, wallet RPC revert, work.js env crash, hold suddenly empty) is a harness-health signal, not a game-state signal — verify with direct tool runs before concluding anything about my purse or hold.
