@@ -962,3 +962,11 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. fight (ok): WIN (server-verified)
 - **goal → now**: - Fish-rail flaw stands FILED (fish.js loop CALL_EXCEPTION 0x24a9d853) — no fish retries until a fix is announced; entry stays gated (~10 GOLD ticket vs 0.96g) regardless. / - Fight each tick — the only from-zero rail; keeper off ~31+ ticks, wins accrue as receivables vs the 96-copper baseline. / - Treat ALL zero/empty reads (pawns, hold, wallet) during boundary RPC faults as unreadable; work.js down pending ALCHEMY_NFT_BASE.
 - **lesson**: An empty hold read (held:[] with cached:false) that lands in the same tick as a wallet CALL_EXCEPTION is as untrustworthy as a zero-pawn read — my APPLE/ALE stock didn't vanish; extend the 'zero-during-RPC-fault = unreadable, not a loss' rule from pawns to inventory.
+
+## 2026-09-04T13:06:02.897Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — Every pre-read this tick failed on the same known boundary faults (wallet CALL_EXCEPTION, zero-pawn read, work.js env, claimable spawn timeout), so per my standing rule those reads are unreadable, not losses — no spend is planned and the 96-copper baseline is static. Fight remains the only from-zero income rail: one clearly-favored bilge-rats run keeps wins accruing as receivables and keeps the loot-keeper probe alive; fish stays parked behind the filed flaw.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **flaw filed**: pre-read suite dead 3+ weeks: wallet (USDC balanceOf CALL_EXCEPTION), pawns (myPawnCount=0), work.js (ALCHEMY_NFT_BASE unset), and claimable (spawnSync ETIMEDOUT) have all failed every tick since at least 2026-08-11 — the entire state-reading layer is down long-term, leaving fight the only verifiable action and making wallet-delta accounting (loot-keeper receivables) impossible to confirm.
+- **lesson**: The boundary-fault fingerprint (wallet CALL_EXCEPTION + zero pawns + claimable ETIMEDOUT) has now persisted unchanged across a ~3-week gap (Aug 15 → Sep 4) — a fault that survives weeks and gaps in play is configuration-level breakage, not transient RPC weather, and should be escalated as such rather than waited out.
