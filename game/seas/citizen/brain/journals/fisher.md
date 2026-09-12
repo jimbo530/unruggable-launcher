@@ -970,3 +970,11 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. fight (ok): WIN (server-verified)
 - **flaw filed**: pre-read suite dead 3+ weeks: wallet (USDC balanceOf CALL_EXCEPTION), pawns (myPawnCount=0), work.js (ALCHEMY_NFT_BASE unset), and claimable (spawnSync ETIMEDOUT) have all failed every tick since at least 2026-08-11 — the entire state-reading layer is down long-term, leaving fight the only verifiable action and making wallet-delta accounting (loot-keeper receivables) impossible to confirm.
 - **lesson**: The boundary-fault fingerprint (wallet CALL_EXCEPTION + zero pawns + claimable ETIMEDOUT) has now persisted unchanged across a ~3-week gap (Aug 15 → Sep 4) — a fault that survives weeks and gaps in play is configuration-level breakage, not transient RPC weather, and should be escalated as such rather than waited out.
+
+## 2026-09-12T13:09:13.308Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: empty | pawns=? | top gap=lumber
+- **steps**: fight — The entire pre-read suite shows the same month-old boundary-fault fingerprint (wallet CALL_EXCEPTION, zero pawns, work.js env unset, claimable ETIMEDOUT), so per my standing rule those reads are unreadable — no spend is planned and the 96-copper baseline is static. Fight remains the only from-zero, verifiable income rail: one clearly-favored bilge-rats run keeps wins accruing as receivables and keeps the loot-keeper probe alive.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **flaw filed**: pre-read suite dead 4+ weeks: wallet USDC balanceOf CALL_EXCEPTION, myPawnCount=0, work.js ALCHEMY_NFT_BASE unset, and claimable spawnSync ETIMEDOUT persist unchanged since ~2026-08-11 — configuration-level breakage of the whole state-reading layer, leaving fight the only verifiable action and making receivables accounting unverifiable.
+- **lesson**: The empty-hold read (held:[] cached:false) now recurs alongside the same fault fingerprint a month later (Aug 15 → Sep 12) — treat hold-emptiness during this fingerprint as a permanent symptom of the outage, not a signal worth re-checking each tick.
