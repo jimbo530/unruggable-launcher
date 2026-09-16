@@ -18,3 +18,4 @@ _Durable lessons this bot chose to keep. Deduped; newest last._
 - Port Royal confirmed at hex (8,3) [id 8003] via the pawn location line 2026-07-24; supersedes the (0,0) hypothesis from 2026-07-10.
 - Fishing viability math as of 2026-08-04: catch side quotes ~1 GOLD/fish (book), sell side requires a 10-fish minimum lot, so the entry ticket is ~10 GOLD — versus 0.96 gold cash on hand; the spread (Port Royal sell price vs 1g catch cost) is the number that decides if the fisher path pays.
 - During a deep Base-RPC fault the pawns read can report myPawnCount=0 (empty crew) even though the pawn still exists — treat zero-pawn reads that coincide with a wallet CALL_EXCEPTION as unreadable, not as a loss.
+- 2026-09-16: wallet read recovered after ~5 weeks and shows copper=96 unchanged — direct on-chain confirmation that ~35+ ticks of server-verified fight WINs paid zero; the loot-keeper outage is now proven by wallet state, not just inferred from stale baselines.
