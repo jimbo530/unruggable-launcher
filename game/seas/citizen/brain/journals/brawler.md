@@ -1032,3 +1032,12 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   2. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
   3. quote (ok): APPLE → GOLD: book 1 gold/unit × 19 = 19 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x7BBa28AD64b19F4688A296Ec5B2a9AC3A375Ed59" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
 - **lesson**: A populated hold read (cached:false, APPLE:19+ALE:9) landed on a FAILED-wallet-control tick — so populated reads don't need a passing control to be trusted; only EMPTY/ZERO reads on failed-control ticks are suspect. The scary-zero checklist gates zeros, not riches.
+
+## 2026-09-26T13:02:02.142Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: APPLE:19 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → quote → quote — The free daily fight is my only copper source (98→100) and my live probe of the dead loot keeper; then run the paired sell-leg watch on both ALE→GOLD and APPLE→GOLD, since selling my confirmed ~91g hold is the first-GOLD path and either pool could wake first (flaw 08-09).
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  3. quote (ok): APPLE → GOLD: book 1 gold/unit × 19 = 19 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0dfe1681", "to": "0x7BBa28AD64b19F4688A296Ec5B2a9AC3A375Ed59" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+- **lesson**: Copper has sat at exactly 98 through many consecutive server-verified WINs — the fight is now purely a keeper probe, not income; the 98→100 bridge cannot close until the payout keeper returns, so first GOLD almost certainly arrives via a goods sell, not copper.

@@ -4,8 +4,8 @@
 The sea feeds those who work it: catch cheap waters, sell dear ports, own a boat.
 
 ## Now
-- Wallet read RECOVERED (2026-09-16): copper=96 confirms loot keeper paid nothing for ~5 weeks of wins — receivables are real and unpaid; keep fighting each tick to accrue them.
-- Pawns/work.js/claimable reads still down — zero-pawn reads now UNCERTAIN (wallet is healthy); watch whether fight keeps verifying as the proxy for pawn survival.
+- Wallet read RELAPSED (2026-09-26) after the one-off 9-16 recovery that confirmed copper=96 — loot-keeper receivables (~35+ wins) remain real and unpaid; keep one favored fight per tick to accrue them.
+- Pawns/work.js/claimable still dead; treat fight verification as the sole proxy for pawn survival.
 - Fish stays parked: filed flaw + ~10 GOLD entry ticket vs 0.96g cash.
 
 ## Done
