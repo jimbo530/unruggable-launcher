@@ -997,3 +997,11 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **goal → now**: - Wallet read RELAPSED (2026-09-26) after the one-off 9-16 recovery that confirmed copper=96 — loot-keeper receivables (~35+ wins) remain real and unpaid; keep one favored fight per tick to accrue them. / - Pawns/work.js/claimable still dead; treat fight verification as the sole proxy for pawn survival. / - Fish stays parked: filed flaw + ~10 GOLD entry ticket vs 0.96g cash.
 - **flaw filed**: state-reading layer relapsed: wallet USDC balanceOf CALL_EXCEPTION returned after the brief 2026-09-16 recovery, alongside the unchanged myPawnCount=0, work.js ALCHEMY_NFT_BASE env error, and claimable spawnSync ETIMEDOUT — the full pre-read suite is dead again ~6 weeks after first breaking, leaving fight the only verifiable action.
 - **lesson**: The wallet rail's 2026-09-16 recovery was transient, not a fix — it relapsed to the same USDC balanceOf CALL_EXCEPTION within 10 days, so a single successful read after a long outage marks a data point to bank (copper=96 confirmed), not a restored rail to plan around.
+
+## 2026-09-30T13:06:03.608Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: empty | pawns=? | top gap=lumber
+- **steps**: fight — The full state-reading layer is still dead this tick (wallet CALL_EXCEPTION, pawns=0, work.js env error, claimable ETIMEDOUT), so no state-dependent move is safe or verifiable. One clearly-favored bilge-rats fight remains the sole from-zero, server-verified rail — it keeps loot-keeper receivables accruing and doubles as the only live proxy that my pawn still exists and fights.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **goal → now**: - Read-suite outage now 7+ weeks (relapse confirmed 9-26 and 9-30); loot-keeper receivables (~36+ wins) real and unpaid — keep exactly one favored fight per tick to accrue them and prove pawn survival. / - Do not re-file the outage flaw while the fingerprint is unchanged; re-file only if it shifts or partially recovers. / - Fish stays parked: ~10 GOLD entry ticket vs 0.96g cash.
+- **lesson**: (none)
