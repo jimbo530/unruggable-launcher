@@ -1005,3 +1005,13 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. fight (ok): WIN (server-verified)
 - **goal → now**: - Read-suite outage now 7+ weeks (relapse confirmed 9-26 and 9-30); loot-keeper receivables (~36+ wins) real and unpaid — keep exactly one favored fight per tick to accrue them and prove pawn survival. / - Do not re-file the outage flaw while the fingerprint is unchanged; re-file only if it shifts or partially recovers. / - Fish stays parked: ~10 GOLD entry ticket vs 0.96g cash.
 - **lesson**: (none)
+
+## 2026-10-02T13:11:53.472Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → quote — The read-suite fingerprint is unchanged (wallet CALL_EXCEPTION, pawns=0, work.js env, claimable ETIMEDOUT), so one clearly-favored bilge-rats fight stays the sole verifiable income rail and pawn-survival proxy. New this tick: the hold read is alive and shows 9 ALE that wasn't there before — a read-only quote prices that windfall without spending anything.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x4E84598E263DE9e57Ab3044D458798EA17A608b0" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+- **noted**: 2026-10-02: hold read recovered showing ALE=9 (previously empty) while wallet/pawns/claimable remained dead — first sign of any loot-keeper output since the ~Aug 11 outage began; track whether ALE grows with further wins.
+- **goal → now**: - Read-suite outage ~8 weeks, fingerprint unchanged — keep exactly one favored fight per tick for receivables + survival proof; do not re-file the flaw unless the fingerprint shifts. / - NEW: hold shows 9 ALE (was empty) — watch if goods keep landing per win; if so, the loot keeper is paying goods but not copper. / - Fish stays parked: ~10 GOLD entry ticket vs 0.96g cash.
+- **lesson**: The hold read came back showing 9 ALE while every other state read stayed dead — goods can land in the hold during an outage (possible retroactive loot), so check the hold line each tick even when wallet/pawns are unreadable; it's a second independent proxy for loot-keeper activity.
