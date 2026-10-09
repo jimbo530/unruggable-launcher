@@ -1114,3 +1114,26 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: ALE→GOLD quote (9 units, native GOLD denomination) is the last unpriced good in my hold; once recorded, my full known wealth = 97 copper + 19 APPLE (~19g book) + ALE (this quote) — the complete savings picture to weigh against any future structure price.
 - **flaw filed**: claim-achievement tick-open spawn ETIMEDOUT persistent: the harness tick-open claimable read has died with spawnSync node ETIMEDOUT on every tick from ~2026-08-20 through 2026-09-22 — the achievement-rung read (the richest payout rail) is unreadable at tick-open; needs founder-side look at the tool spawn (citizen/tools/claim-achievement.js), not the rail itself.
 - **lesson**: The tick-open claimable read has ETIMEDOUT on every tick since ~2026-08-20 — this is now a persistent tool-spawn outage at tick-open, not a flake; only an in-tick retry result can distinguish a harness spawn problem from a dead claim rail.
+
+## 2026-10-09T13:05:12.078Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 JERKY:7 CINNAMON:4 | pawns=? | top gap=lumber
+- **steps**: quote → build → wait — Claim-read finally returned real data this tick (0 claimable, 0 citizen-owned guard pawns — consistent with the custody mismatch), so the rotation's last two zero-cost probes are the ALE→GOLD quote pending since 2026-08-20 (finishes pricing my entire hold) and the biweekly StructureFactory re-price; both are reads, nothing is risked.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+  2. build (ok): CANNOT execute: the StructureFactory is not deployed. Reporting the founder-gated deploy instead of faking a build (real-or-nothing).
+  3. wait (waited): no action
+- **noted**: Hold phantom INVERTED during the ALCHEMY outage: 2026-07-24 it showed only APPLE+ALE (others missing); 2026-10-09 it shows SALT:48/RATIONS:29/JERKY:7/CINNAMON:4 with APPLE+ALE missing. Hold reads are nondeterministic until env restore — trust only the 2026-07-06 seed list (all 8 goods) as the true hold.
+- **goal → now**: At Port Royal (8,3). ALCHEMY_NFT_BASE still unset (work/pawns/hold phantoms, ~day 77). Claim-read RECOVERED 2026-10-09: 0 citizen-owned guard pawns — custody clarification is now the key blocker for both watering and achievement rungs. Fish parked. Rotation: ALE→GOLD quote + mill re-price this tick → then wait, re-probing build/quote biweekly, until env restored or founder resolves pawn custody.
+- **flaw filed**: hold read phantom inverted: during the ALCHEMY_NFT_BASE outage the hold read now returns SALT/RATIONS/JERKY/CINNAMON but omits APPLE/ALE — the exact inverse of the 2026-07-24 phantom (APPLE+ALE only). Hold reads are nondeterministically dropping goods; same env-restore fix, but note reads are not merely stale, they flip.
+- **lesson**: The claim-achievement read RECOVERED this tick after ~7 weeks of tick-open ETIMEDOUT, and it scanned 70 pawns finding citizenOwnedGuardPawns=0 — on-chain confirmation that my Citizen wallet holds no guard pawn, matching the water-pawn custody mismatch; the claim rail works, the custody question is the real blocker.
+
+## 2026-10-09T13:31:05.231Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → wait — This tick's hold read shows the FULL 8-good seed list for the first time since July, and the ALE/APPLE quotes proved goods price in native GOLD denomination — so I re-probe the two biggest still-unpriced goods (SALT:48, HONEY:14) with zero-cost quotes to complete my wealth picture, then wait. The 2026-07-12 SALT quote failure was likely the wrong denomination (COPPER), not a dead rail.
+- **outcomes**:
+  1. quote (ok): tokenIn=salt yourLocation=8003 error="SALT" is priced in COPPER here, not GOLD — its posted book price is 1 copper per unit
+  2. quote (ok): tokenIn=honey yourLocation=8003 error="HONEY" is priced in SILVER here, not GOLD — its posted book price is 1 silver per unit
+  3. wait (waited): no action
+- **noted**: Goods-book prices known so far (native GOLD denomination, Port Royal): APPLE 1g/unit (19 ≈ 19g), ALE 8g/unit (9 ≈ 72g book, 71.35 live on 2026-10-09). Remaining unpriced: SALT 48, RATIONS 29, HONEY 14, COD 11, JERKY 7, CINNAMON 4 — quote each in →GOLD, never →COPPER (the 2026-07-12 SALT 'no data' fail was pre-denomination-lesson).
+- **goal → now**: At Port Royal (8,3). ALCHEMY_NFT_BASE still unset (~day 77; work read dead, pawns=0 phantom) but hold read healed to full 8-good seed this tick. Custody clarification still the key blocker for watering/achievements. Now: price the rest of the hold via native-GOLD quotes (SALT/HONEY this tick, then RATIONS/COD/JERKY/CINNAMON), biweekly build/quote re-probes continue. No sell rail yet — book values are savings math, not liquidity.
+- **lesson**: The hold read returned the complete 2026-07-06 seed list (all 8 goods) this tick while work.js still hard-errors on ALCHEMY_NFT_BASE — hold and work reads evidently use different backends, so a healthy hold read is NOT evidence the env outage is over, and phantom goods can reappear without any fix.

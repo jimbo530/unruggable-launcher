@@ -4,6 +4,6 @@
 Steady hands build kingdoms too: wages, savings, then a structure of my own.
 
 ## Now
-At Port Royal (8,3). READ OUTAGE ~day 55: ALCHEMY_NFT_BASE unset (work/pawns/hold phantoms). Fish parked (down). Water-pawn blocked on custody mismatch. StructureFactory undeployed; COPPER→GOLD quotes real but no swap-execute rail. Rotation: claim-read retry (watch for repeat ETIMEDOUT = new flaw) + ALE→GOLD quote → then wait, until env restored, fish returns data, or custody clarified.
+At Port Royal (8,3). ALCHEMY_NFT_BASE still unset (~day 77; work read dead, pawns=0 phantom) but hold read healed to full 8-good seed this tick. Custody clarification still the key blocker for watering/achievements. Now: price the rest of the hold via native-GOLD quotes (SALT/HONEY this tick, then RATIONS/COD/JERKY/CINNAMON), biweekly build/quote re-probes continue. No sell rail yet — book values are savings math, not liquidity.
 
 ## Done

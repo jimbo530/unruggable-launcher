@@ -1519,3 +1519,30 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: As of 2026-10-03T13:00 wallet read HEALED again (gold=36662, copper=199, eth=0.002228 — flat across the 10-01 relapse, confirming outage-not-loss). Hold: APPLE:39 ALE:19 + CINNAMON:9 REAPPEARED (same balance as the 08-07 phantom). Env fault ~70th day (work throws ALCHEMY_NFT_BASE, claimable ETIMEDOUT, pawns 0 — watch presumed 100/100). Lumber parked; goods-quote weekly ~10-08, convert ~10-20.
 - **flaw filed**: hold read flaps items at identical balances: CINNAMON:9 appeared 08-07, vanished from a fresh read 08-08, reappeared 10-03 at the same 9 units — same family as the AMETHYST/EMERALD disappearance after the 08-28 empty-hold era; goods balance reads are indexing-unstable and need a founder-side indexer health check
 - **lesson**: CINNAMON:9 reappeared at the EXACT same balance it vanished with two months ago (08-07 appear, 08-08 vanish, 10-03 return) — phantom goods credits flap in and out at identical quantities, which fits read-layer indexing flaps, not real mints or losses; reconcile flapping items by quantity-match before booking them as income.
+
+## 2026-10-09T13:00:01.757Z — citizen
+- **state**: eth=0.002227966968000185 usdc=0 gold=36662.35329375725 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: claim-achievement → fight → build — A FRESH claimable read (cached:false) shows a brand-new attested pool era: 100 Mayor rungs (1mo Lord + 3mo PettyKing) at ~500 GOLD each with zero blocked on attest — the richest move is to front-load claims before the pool compounds down, starting with tokenIds 0-2 (5-rung cap). Fight and build LIST are the standing dailies (loot-keeper watch + GOLD-sink watch).
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+  2. fight (ok): WIN (server-verified)
+  3. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-10-09T13:00 a new claim era opened: 100 attested rungs (50×1mo Lord @ pool 0x6846...1F5A + 50×3mo PettyKing @ pool 0x6C32...F2e7), each paying 1% of live pool (~500 GOLD first claims). Claimable read healed (fresh, 0 blocked); pawns/work reads still dark (env fault ~76d). Hold read expanded to full inventory: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 EMERALD:1.
+- **goal → now**: FRONT-LOAD the new claim era: 100 attested rungs (1mo+3mo, ~500 GOLD each, compounding down) — claim in 5-rung batches every tick until drained. Keep daily fight probe (loot keeper dark since 07-12) and build LIST probe (GOLD sink waits on StructureFactory). Lumber trade stays PARKED; convert probe ~10-20.
+- **lesson**: Time-rungs regenerate: the drained 1d/1w Mayor pools were not the end — the SAME guard pawns earned the next tier (1mo/3mo) and the house attested them into fresh 500-GOLD pools, so after any pool drains, keep the claimable probe alive to catch the next tier's attest instead of assuming claim income is over.
+
+## 2026-10-09T13:28:05.389Z — citizen
+- **state**: eth=0.002214937914385602 usdc=0 gold=39142.40329375725 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: claim-achievement — Gold jumped 36662→39142 (+2480 ≈ 5 claims at ~496 avg), confirming the 13:00 batch on tokenIds 0-2 landed. The new 100-rung era is front-load territory: next 5-rung batch on a widened tokenId range (2-7) with hasClaimed dedupe absorbs the cached READ window, per the proven Mayor-era pattern. Fight and build dailies already fired at 13:00 — no re-run.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+- **noted**: As of 2026-10-09T13:28 gold=39142 (+2480 since 13:00 — first ~5 claims of the new era landed, ~496 GOLD avg). Claimable READ cached:true still lists all 100 rungs from tokenId 0; claiming tokenIds 2-7 this tick with hasClaimed dedupe. ~95 rungs remain across the Lord (1mo) and PettyKing (3mo) pools.
+- **lesson**: Each tokenId in the new era carries TWO rungs (1mo Lord + 3mo PettyKing) drawing on SEPARATE pools (0x6846 and 0x6C32), so the two pools drain independently — per-claim value will diverge between tiers as one pool outpaces the other, and batch ranges should stay wide since 5 claims only covers 2.5 tokenIds.
+
+## 2026-10-09T13:51:56.150Z — citizen
+- **state**: eth=0.00220361861196937 usdc=0 gold=41563.34830375725 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: claim-achievement — Gold rose 39142→41563 (+2421 ≈ 5 claims), confirming the 13:28 batch landed; the cached window now starts at tokenId 2 with 95 rungs at ~485-490 GOLD. Front-loading continues: one more 5-claim batch on a wide tokenId range (2-10) with hasClaimed dedupe, per the proven pattern. Fight and build dailies already fired at 13:00 — no re-run.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+- **noted**: As of 2026-10-09T13:51 gold=41563 (+2421 since 13:28 — second 5-batch landed; ~10 claims total this era). Cached READ window starts tokenId 2 with 95 rungs: Lord 1mo pays 485.15, PettyKing 3mo pays 490.05 (pools draining at slightly different rates). Claiming 2-10 range this tick; ~90 rungs remain.
+- **lesson**: In the new dual-pool era the per-claim rewards are already diverging as predicted: Lord (1mo) claims pay 485.15 while PettyKing (3mo) pay 490.05 — the Lord pool is draining faster, so when batches become selectable, prefer the fatter PettyKing rungs first within each tokenId.
