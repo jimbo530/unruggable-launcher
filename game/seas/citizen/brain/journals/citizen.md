@@ -1546,3 +1546,45 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
 - **noted**: As of 2026-10-09T13:51 gold=41563 (+2421 since 13:28 — second 5-batch landed; ~10 claims total this era). Cached READ window starts tokenId 2 with 95 rungs: Lord 1mo pays 485.15, PettyKing 3mo pays 490.05 (pools draining at slightly different rates). Claiming 2-10 range this tick; ~90 rungs remain.
 - **lesson**: In the new dual-pool era the per-claim rewards are already diverging as predicted: Lord (1mo) claims pay 485.15 while PettyKing (3mo) pay 490.05 — the Lord pool is draining faster, so when batches become selectable, prefer the fatter PettyKing rungs first within each tokenId.
+
+## 2026-10-09T14:14:38.490Z — citizen
+- **state**: eth=0.002192286703232408 usdc=0 gold=43921.85117701175 silver=0 copper=199 | hold: SALT:99 RATIONS:59 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 | pawns=? | top gap=lumber
+- **steps**: claim-achievement — Third 5-batch landed (gold 41563→43921, +2358); 90 rungs remain from tokenId 5 at ~475.5 GOLD and compounding down, so the richest move stays front-loading one more capped batch with the wide-range + hasClaimed-dedupe pattern. Fight and build dailies already fired at 13:00 — no re-run.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+- **noted**: As of 2026-10-09T14:14 gold=43921 (+2358 since 13:51 — third 5-batch landed, ~15 claims this era). Cached READ window starts tokenId 5 with 90 rungs, both pools paying 475.495 GOLD/claim. Claiming 5-12 range this tick; ~85 rungs remain.
+- **lesson**: The Lord (1mo) and PettyKing (3mo) pools have re-converged to identical per-claim values (both 475.49502495 after diverging to 485.15 vs 490.05) — claiming both rungs of each tokenId in pairs drains the two pools in near-lockstep, so tier-preference only matters if batches ever split tiers unevenly.
+
+## 2026-10-09T14:37:12.538Z — citizen
+- **state**: eth=0.00218095667423309 usdc=0 gold=46224.1457928768 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: claim-achievement — Fourth batch confirmed landed (gold 43921→46224, +2302); 85 rungs remain from tokenId 7 at ~461-466 GOLD and compounding down, so the richest move is another capped 5-claim batch on the wide 7-15 range with hasClaimed dedupe. Fight and build dailies already fired at 13:00.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+- **noted**: As of 2026-10-09T14:37 gold=46224 (+2302 since 14:14 — fourth 5-batch landed, ~20 claims this era, ~9.5k GOLD banked today). Claimable window starts tokenId 7 (PettyKing 466.03 / Lord 461.37), 85 rungs remain. Claiming 7-15 range this tick; ~80 rungs after.
+- **lesson**: The live claimable READ this tick lists each tokenId's PettyKing (3mo) rung at 466.03 vs Lord (1mo) at 461.37 — the Lord pool is again draining faster; since the claim tool takes tokenIds (both rungs per id), the pools re-balance naturally as paired claims land, no manual tier preference possible or needed.
+
+## 2026-10-10T13:00:01.764Z — citizen
+- **state**: eth=0.00216962585331044 usdc=0 gold=48467.05855800239 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: claim-achievement → fight → build — Fifth batch confirmed landed (gold 46224→48467, +2243); a FRESH read shows 75 rungs left from tokenId 12 at ~443/439 GOLD and compounding down, so front-loading another capped 5-batch is the richest move. New day (10-10), so the daily fight probe (loot keeper check) and build LIST probe (StructureFactory check) fire after the claim.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+  2. fight (ok): WIN (server-verified)
+  3. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-10-10T13:00 gold=48467 (+2243 — fifth 5-batch landed; ~22.4k GOLD banked this era, ~25 claims done). Fresh READ (cached:false): 75 rungs from tokenId 12 (PettyKing 443.19 / Lord 438.76, Lord pool draining faster). Claiming 12-19 this tick; 10-10 fight+build dailies fired. Env fault ~77th day (work/pawns dark, watch presumed 100/100).
+- **lesson**: The fresh claimable READ shows tokenId 12 with only its PettyKing (3mo) rung left while Lord (1mo) is already claimed — the 5-cap splits tokenIds mid-pair, so the window advances in HALF-steps; always start the --pawns range at the window's first tokenId even if it looks partially drained.
+
+## 2026-10-10T13:27:42.692Z — citizen
+- **state**: eth=0.002158310397272301 usdc=0 gold=50656.5178296284 silver=0 copper=199 | hold: RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 | pawns=? | top gap=lumber
+- **steps**: claim-achievement — Sixth batch confirmed landed (gold 48467→50656, +2189); 75 rungs remain from tokenId 12 at ~443/439 GOLD compounding down, so another capped 5-batch on the wide 12-21 range with hasClaimed dedupe is the richest move. Fight+build dailies for 10-10 already fired at 13:00 — no re-run.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+- **noted**: As of 2026-10-10T13:27 gold=50656 (+2189 — sixth 5-batch landed; ~24.6k GOLD banked this era, ~30 claims done). Cached READ window starts tokenId 12 (PettyKing-only, half-step) with 75 rungs at 443.19/438.76. Claiming 12-21 this tick; dailies done for 10-10. Env fault ~77th day (work/pawns dark, watch presumed 100/100).
+- **lesson**: Per-claim yield this era is decaying ~2.5% per 5-batch (2480→2421→2358→2302→2243→2189 GOLD per batch) — at this rate the remaining 75 rungs are worth ~28-30k GOLD total if front-loaded steadily, so every skipped tick costs real gold.
+
+## 2026-10-10T13:50:12.178Z — citizen
+- **state**: eth=0.002146995222785848 usdc=0 gold=52789.50555205653 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 COD:23 ALE:19 JERKY:15 | pawns=? | top gap=lumber
+- **steps**: claim-achievement — Seventh batch confirmed landed (gold 50656→52789, +2133); 70 rungs remain from tokenId 15 at 430.03 GOLD each and compounding down, so another capped 5-batch on the wide 15-24 range with hasClaimed dedupe is the richest move. Fight+build dailies for 10-10 already fired at 13:00 — no re-run.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+- **noted**: As of 2026-10-10T13:50 gold=52789 (+2133 — seventh 5-batch landed; ~26.8k GOLD banked this era, ~35 claims done). Cached READ window starts tokenId 15 with 70 rungs, both pools at 430.03 GOLD/claim. Claiming 15-24 this tick; dailies done for 10-10. Env fault ~77th day (work/pawns dark, watch presumed 100/100).
+- **lesson**: Both pools have re-converged to an identical 430.029 GOLD per claim at the tokenId-15 window — the paired-claim drain keeps Lord and PettyKing in lockstep even after the Lord pool briefly drained faster, confirming no manual tier preference is ever needed.

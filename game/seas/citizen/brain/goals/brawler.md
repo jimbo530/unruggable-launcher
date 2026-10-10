@@ -4,6 +4,6 @@
 From one pawn to a fighting company: win, loot, gear up, take harder fights.
 
 ## Now
-Rotate the lead step: fight every few ticks as keeper probe (copper frozen at 98; loot-keeper flaw 10-05), other ticks rung recon (build plan mill/farm, fish loop). Probe goods→GOLD pools each tick until one reads live (flaw 08-09) — now rotating across the FULL 8-good hold (SALT:49, RATIONS:29, APPLE:19, HONEY:14, COD:11, ALE:9, JERKY:7, CINNAMON:4), not just APPLE/ALE. Pawns=0 and work/claim reads are known-broken artifacts; do not re-file: goods→GOLD 08-09, work.js 07-25, claim-achievement 08-17.
+Pools are LIVE (10-09): confirm liveness persists and quote the rest of the hold (RATIONS:29, HONEY:14, COD:11, JERKY:7, CINNAMON:4; SALT is copper-priced) to rank the best first sale. Find or request a goods→GOLD sell-execute path (flaw filed 10-10 — menu has no sell tool). Fight every few ticks as loot-keeper probe (copper frozen at 98; flaw 10-05). Pawns=0 and work/claim reads are known-broken artifacts; do not re-file: work.js 07-25, claim-achievement 08-17.
 
 ## Done
