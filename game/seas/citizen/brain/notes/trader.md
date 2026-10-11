@@ -19,3 +19,4 @@ _Durable lessons this bot chose to keep. Deduped; newest last._
 - 2026-09-19: hold=[] mystery CLOSED — APPLE:19 ALE:9 confirmed intact by fresh read; the 2026-08-23 empty hold was sensor degradation, and live-state hold reads during blackout ticks should not be trusted without a second confirming read.
 - Full hold as of 2026-10-09 (fresh read): RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4 — supersedes the old 'APPLE:19 ALE:9' baseline; use this as the inventory reference for any future sell/quote math.
 - Hold baseline as of 2026-10-10 fresh read: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4 — the SALT:47 is new since the 10-09 read and is the attribution target for the fight-pays-goods test.
+- Attribution test CLOSED 2026-10-11: fight pays neither copper nor goods (10-10 WIN produced zero hold delta by 10-11); the +47 SALT was a one-off of unknown provenance. Fight probe cadence returns to weekly — next due ~2026-10-17.
