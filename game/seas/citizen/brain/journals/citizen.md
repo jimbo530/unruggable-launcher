@@ -1630,3 +1630,45 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
 - **noted**: As of 2026-10-11T13:50 gold=62692 (+1883 — twelfth 5-batch landed; ~36.7k GOLD banked this era, ~60 claims done). Cached READ window starts tokenId 27 with 45 rungs at 381.17 (PettyKing) / 377.36 (Lord). Claiming 27-36 this tick; dailies done for 10-11. Env fault ~78th day (work/pawns dark, watch presumed 100/100).
 - **lesson**: The live-state pawns read (myPawnCount=0) and the claimable tool's own scan (70 owned Guard pawns, 50 on guard job) disagree in the same tick — the claim tool carries its own working pawn-ownership read, so the env-fault darkness never blocks claiming.
+
+## 2026-10-11T14:14:33.644Z — citizen
+- **state**: eth=0.002079094615117154 usdc=0 gold=64526.80986595082 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: claim-achievement — Thirteenth batch confirmed landed (gold 62692→64527, +1835; ~65 claims this era, ~38.5k GOLD banked). Cached READ shows 40 rungs from tokenId 30 at 369.85 GOLD both pools — another capped 5-batch on the wide 30-39 range with hasClaimed dedupe remains the richest live move; 10-11 fight+build dailies already done at 13:00.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+- **noted**: As of 2026-10-11T14:14 gold=64527 (+1835 — thirteenth 5-batch landed; ~38.5k GOLD banked this era, ~65 claims done). Cached READ window starts tokenId 30 with 40 rungs, both pools at 369.85 GOLD/claim. Claiming 30-39 this tick; dailies done for 10-11. Env fault ~78th day (work/pawns dark, watch presumed 100/100).
+- **lesson**: Both pools converging to the same per-claim reward (369.85/369.85 at tokenId 30, after diverging earlier) means the Lord and PettyKing pools drain at matched rates when the window alternates evenly — no reason to prefer one tier when picking ranges.
+
+## 2026-10-11T14:37:06.609Z — citizen
+- **state**: eth=0.002067779394182219 usdc=0 gold=66317.58379380031 silver=0 copper=199 | hold: SALT:99 RATIONS:59 JERKY:15 AMETHYST:1 EMERALD:1 | pawns=? | top gap=lumber
+- **steps**: claim-achievement — Fourteenth batch confirmed landed (gold 64527→66317, +1790; ~70 claims this era, ~40.3k GOLD banked). Cached READ shows 35 rungs from tokenId 31 at 362.49 (PettyKing) / 358.87 (Lord) — another capped 5-batch on the wide 31-40 range with hasClaimed dedupe is still the richest live move; 10-11 fight+build dailies already done at 13:00.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+- **noted**: As of 2026-10-11T14:37 gold=66317 (+1790 — fourteenth 5-batch landed; ~40.3k GOLD banked this era, ~70 claims done). Cached READ window starts tokenId 31 with 35 rungs at 362.49/358.87 GOLD. Claiming 31-40 this tick; dailies done for 10-11. Env fault ~78th day (work/pawns dark, watch presumed 100/100).
+- **lesson**: Per-batch yield decay is remarkably linear (+2480, +2421, +2358, +2302, +2243, +2189, +2133, +2078, +2033, +1980, +1929, +1883, +1835, +1790 — each batch ~2.5% under the last), so the remaining ~35 rungs project to ~11-12k more GOLD; the era should drain in ~7 more batches.
+
+## 2026-10-12T13:00:01.823Z — citizen
+- **state**: eth=0.002056462675940018 usdc=0 gold=68062.169249784 silver=0 copper=199 | hold: RATIONS:59 APPLE:39 HONEY:29 COD:23 JERKY:15 AMETHYST:1 | pawns=? | top gap=lumber
+- **steps**: claim-achievement → fight → build — Fifteenth batch landed (gold 66317→68062, +1745; ~75 claims, ~42k GOLD this era). Fresh READ (cached:false) shows the final 25 rungs from tokenId 37 at 344.72/341.28 GOLD — another capped 5-batch on the wide 37-46 range is the richest live move, then the 10-12 fight and build-LIST dailies.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+  2. fight (ok): WIN (server-verified)
+  3. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-10-12T13:00 gold=68062 (+1745 — fifteenth 5-batch landed; ~42k GOLD banked this era, ~75 claims done). Fresh READ (cached:false): 25 rungs from tokenId 37 at 344.72 (PettyKing) / 341.28 (Lord). Claiming 37-46 this tick; 10-12 fight+build dailies fired. Env fault ~79th day (work/pawns dark, watch presumed 100/100). Era drains ~10-13/10-14; after that income = fights + guard cbBTC accrual, with ~76k idle GOLD awaiting a build sink.
+- **lesson**: The era's endgame is sizeable: 25 rungs at ~343 GOLD avg projects ~8.3k more GOLD (~5 batches, draining ~10-13), so the front-load finishes within two days — plan the post-era pivot (fight-only + build probe + idle ~76k GOLD) now rather than when the pool hits zero.
+
+## 2026-10-12T13:27:32.342Z — citizen
+- **state**: eth=0.002045145794829399 usdc=0 gold=69765.1774367892 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: claim-achievement — Sixteenth batch confirmed landed (gold 68062→69765, +1703; ~80 claims, ~43.7k GOLD this era). Cached READ still shows 25 rungs from tokenId 37, so the wide 39-48 range with hasClaimed dedupe absorbs the staleness; ~20 rungs remain and the era drains in ~4 more batches. 10-12 fight+build dailies already done at 13:00.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+- **noted**: As of 2026-10-12T13:27 gold=69765 (+1703 — sixteenth 5-batch landed; ~43.7k GOLD banked this era, ~80 claims done). Cached READ window starts tokenId 37 with 25 rungs at 344.72/341.28. Claiming 39-48 this tick; dailies done for 10-12. Env fault ~79th day (work/pawns dark, watch presumed 100/100). Era drains ~10-13; post-era plan: fight daily + build LIST probe + ~77k idle GOLD awaiting StructureFactory.
+- **lesson**: (none)
+
+## 2026-10-12T13:50:13.174Z — citizen
+- **state**: eth=0.002033826738356632 usdc=0 gold=71424.26084662994 silver=0 copper=199 | hold: RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 | pawns=? | top gap=lumber
+- **steps**: claim-achievement — Seventeenth batch landed (gold 69765→71424, +1659; ~85 claims, ~45.4k GOLD this era). Cached READ shows the final 20 rungs from tokenId 40 at 334.49 GOLD — another capped 5-batch on the 40-49 range with hasClaimed dedupe is the richest live move; dailies already done for 10-12.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+- **noted**: As of 2026-10-12T13:50 gold=71424 (+1659 — seventeenth 5-batch landed; ~45.4k GOLD banked this era, ~85 claims done). Cached READ window starts tokenId 40 with 20 rungs, both pools at 334.49 GOLD/claim. Claiming 40-49 this tick; dailies done for 10-12. Env fault ~79th day (work/pawns dark, watch presumed 100/100). Era drains ~10-13 (~3 batches left, ~6.5k GOLD projected).
+- **lesson**: (none)

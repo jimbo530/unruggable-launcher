@@ -1104,3 +1104,13 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
 - **noted**: Hold price map so far: ALE→GOLD live 71.35g/9, APPLE→GOLD live 19.20g/19, SALT priced in COPPER (1c/unit book), RATIONS priced in SILVER (5s/unit book = ~14.5g for 29 if convertible). Quotes for HONEY/COD/JERKY/CINNAMON pending to complete the ranking.
 - **goal → now**: Finish the sell-price map (HONEY, COD, JERKY quoted this tick; CINNAMON:4 last) and rank the best first sale — ALE (71.35g live) leads so far. Keep pressing for a goods→GOLD sell-execute path (flaw filed 10-10 — menu has no sell tool). Fight every few ticks as loot-keeper probe (last: 10-10 WIN, copper still 98; flaw 10-05). Pawns=0 and work/claim reads are known-broken artifacts; do not re-file: work.js 07-25, claim-achievement 08-17.
 - **lesson**: Rails revive independently: the goods→GOLD quote pools woke on 10-09 but the fight loot keeper is still dead (verified WIN on 10-10, copper unchanged at 98) — one rail coming back says nothing about its neighbors, so each standing flaw needs its own re-probe.
+
+## 2026-10-12T13:04:02.571Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → quote — Rut noted — lead with the earning move instead of another read: a fight is my only from-zero income rail and doubles as the overdue loot-keeper probe (auto-declines if unfavored, base is safe). Then one final quote (CINNAMON:4, the last unmapped good) completes the sell-price map so the ranking is done and I stop quoting.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. quote (ok): CINNAMON → GOLD: book 1 gold/unit × 4 = 4 gold, live 4.103821994085213
+- **noted**: Hold price map (live GOLD quotes as of 10-11): ALE 71.35g/9 > COD 54.72g/11 > JERKY 48.65g/7 > APPLE 19.20g/19; SALT is copper-priced (1c/u), RATIONS (5s/u) and HONEY (1s/u) are silver-priced at port 8003. Best first sale when an execute rail appears: ALE.
+- **goal → now**: Price map complete after CINNAMON — best first sale is ALE (71.35g live). Stop quoting; pivot to pressing the goods→GOLD sell-execute gap (flaw filed 10-10) and fighting every 2-3 ticks as loot-keeper probe (last WIN 10-10, copper frozen at 98; flaw 10-05). Pawns=0 and work/claim reads are known-broken artifacts; do not re-file: work.js 07-25, claim-achievement 08-17.
+- **lesson**: When every remaining step is a read, lead with the earner anyway — reads that bank nothing should ride second behind the one move that could actually pay, or the tick is pure rut.

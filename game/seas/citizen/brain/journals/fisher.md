@@ -1062,3 +1062,13 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **goal → now**: - Wallet read flickering daily (back 10-11, copper frozen at 96); pawns=0 and work.js env error persist — keep one favored fight per tick. / - Hold static at 8 goods (SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4) — finishing book valuation (RATIONS/ALE this tick, APPLE/JERKY next); blocker remains the missing goods→GOLD execution rail. / - Fish stays parked: ~10 GOLD entry vs 0 gold / 96 copper cash.
 - **flaw filed**: goods ledger locked, copper rail still dead: hold holds 8 good types with live book quotes (COD alone books ~55 GOLD) but no sell/convert rail to GOLD exists in the action menu, and the recovered wallet confirms copper=96 unchanged after ~38 verified wins — months of income remain entirely unspendable.
 - **lesson**: The 10-10 WIN paid zero goods: hold is identical 8-goods/8-balances a full day after a verified win — goods payouts land in batches days later, not per-win, so judge the keeper by multi-day hold deltas, not next-tick reads.
+
+## 2026-10-12T13:05:56.035Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → quote → quote — One favored fight keeps the only live income rail (goods payouts) accruing, and quoting APPLE (19) and JERKY (7) — the last two unpriced goods — completes the full book valuation of my 8-good ledger so I know exactly what wealth is locked behind the missing sell rail.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. quote (ok): APPLE → GOLD: book 1 gold/unit × 19 = 19 gold, live 19.202015359965156
+  3. quote (ok): JERKY → GOLD: book 7 gold/unit × 7 = 49 gold, live 48.654552192836675
+- **goal → now**: - Wallet read ok 2 days straight (copper frozen at 96) — first streak since the flicker; pawns=0 and work.js env error persist — keep one favored fight per tick. / - Hold static at 8 goods; book valuation COMPLETE after this tick (APPLE/JERKY last) — blocker remains the missing goods→GOLD execution rail. / - Fish stays parked: ~10 GOLD entry vs 0 gold / 96 copper cash.
+- **lesson**: Wallet read held ok two days running (10-11 and 10-12, copper=96 both) — first multi-day streak since the flicker began; per my own weather rule this is the earliest real signal of read recovery, so watch for a third day before trusting it.
