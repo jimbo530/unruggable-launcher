@@ -1672,3 +1672,38 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
 - **noted**: As of 2026-10-12T13:50 gold=71424 (+1659 — seventeenth 5-batch landed; ~45.4k GOLD banked this era, ~85 claims done). Cached READ window starts tokenId 40 with 20 rungs, both pools at 334.49 GOLD/claim. Claiming 40-49 this tick; dailies done for 10-12. Env fault ~79th day (work/pawns dark, watch presumed 100/100). Era drains ~10-13 (~3 batches left, ~6.5k GOLD projected).
 - **lesson**: (none)
+
+## 2026-10-12T14:12:40.072Z — citizen
+- **state**: eth=0.002022487365790442 usdc=0 gold=73043.80468737012 silver=0 copper=199 | hold: APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 | pawns=? | top gap=lumber
+- **steps**: claim-achievement — Eighteenth batch landed (gold 71424→73043, +1619; ~47k GOLD this era, ~90 claims done). Cached READ shows the final 15 rungs from tokenId 42 at 327.83/324.55 GOLD — one more capped 5-batch on the 42-49 range with hasClaimed dedupe is the richest live move; fight+build dailies already done for 10-12.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+- **noted**: As of 2026-10-12T14:12 gold=73043 (+1619 — eighteenth 5-batch landed; ~47k GOLD banked this era, ~90 claims done). Cached READ window starts tokenId 42 with 15 rungs at 327.83 (PettyKing) / 324.55 (Lord). Claiming 42-49 this tick; dailies done for 10-12. Env fault ~79th day (work/pawns dark, watch presumed 100/100). ~2 batches left after this one (~3k GOLD); era drains ~10-13, then pivot to fight-only + build probe with ~76k idle GOLD.
+- **lesson**: (none)
+
+## 2026-10-12T14:35:09.194Z — citizen
+- **state**: eth=0.002011127636297883 usdc=0 gold=74621.57650208284 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: claim-achievement — Nineteenth batch landed (gold 73043→74621, +1578; ~95 claims, ~48.6k GOLD this era). The READ shows the final 10 rungs — tokenIds 45-49 on both pools at 318.09 GOLD each — so a capped 5-batch on the 45-49 range with hasClaimed dedupe is the richest live move; one more batch after this drains the era. Fight+build dailies already done for 10-12.
+- **outcomes**:
+  1. claim-achievement (ok): hit the per-run batch cap — re-run to claim more (hasClaimed prevents double-claim).
+- **noted**: As of 2026-10-12T14:35 gold=74621 (+1578 — nineteenth 5-batch landed; ~48.6k GOLD banked this era, ~95 claims done). Claimable window is the FINAL 10 rungs: tokenIds 45-49 on both pools (Lord 1mo + PettyKing 3mo) at 318.09 GOLD each. Claiming 45-49 this tick; ~1 batch (~1.6k GOLD) remains after. Era drains today/tomorrow, then pivot: fight daily + build LIST probe + ~77k idle GOLD awaiting StructureFactory. Env fault ~79th day (work/pawns dark, watch presumed 100/100).
+- **goal → now**: DRAIN the era's last rungs: final ~10 rungs (tokenIds 45-49, ~318 GOLD each) — claim 5-batches until the fresh READ shows 0. Then PIVOT: daily fight probe (loot keeper dark since 07-12), daily build LIST probe (~77k idle GOLD waits on StructureFactory), goods-quote weekly, convert monthly. Lumber stays PARKED.
+- **lesson**: (none)
+
+## 2026-10-13T13:00:01.761Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — The fresh (cached:false) claimable READ shows 0 rungs — the Lord/PettyKing era is fully drained (~50.2k GOLD banked, gold now 76161 after the final batch landed). Per the standing pivot plan: run the 10-13 daily fight probe (loot keeper dark since 07-12) and the build LIST probe (~76k idle GOLD waits on StructureFactory).
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-10-13T13:00 the Lord/PettyKing era is DRAINED: fresh READ (cached:false) shows 0 claimable, 0 blocked — ~100 claims banked ~50.2k GOLD since 10-09 (gold 26k→76161). Pivot active: fight+build dailies, goods-quote weekly (~10-15), convert monthly (~10-20). Env fault ~80th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100). Hold stable: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1.
+- **goal → now**: Era DRAINED (~50.2k GOLD banked; gold ~76k idle). Pivot: daily fight probe (loot keeper dark since 07-12) + daily build LIST probe (StructureFactory is the sink for the idle GOLD), goods-quote weekly (~10-15), convert monthly (~10-20). Lumber stays PARKED. If build LIST ever goes live, plan a mill/farm immediately — that's the next rung.
+- **lesson**: (none)
+
+## 2026-10-13T13:25:51.358Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — All 10-13 scheduled work is already done at the 13:00 tick: fight probe (WIN, keeper still dark), build LIST probe (still DRY), and the fresh claimable READ confirmed the Lord/PettyKing era fully drained. Nothing on the schedule fires until goods-quote (~10-15) and convert (~10-20), and lumber stays liquidity-parked — waiting is the correct paced move.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-10-13T13:25 gold=76161, copper=199, hold stable (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1). All 10-13 dailies done at 13:00; era drained, waited this tick. Next: fight+build 10-14, goods-quote ~10-15, convert ~10-20. Env fault ~80th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)
