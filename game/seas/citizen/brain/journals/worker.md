@@ -1216,3 +1216,19 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **goal → now**: At Port Royal (8,3). FISH RAIL LIVE (×10 loop, re-confirmed 2026-10-13) but gated on 10 gold I cannot raise: no coin-swap execute, no goods-sell rail (~196g book + 97 copper illiquid). Work read dead day ~81 (auto-checked each tick via LIVE STATE). 10 gold stays the bootstrap target — pounce on ANY conversion rail the tick it ships; manual probes fish-loop/build-re-price alternate by calendar date (both fresh 2026-10-13), otherwise wait.
 - **lesson**: Ticks can fire several times in one day — pace rotation probes by calendar date, not by tick count, or a fast tick-day burns every probe at once and leaves nothing but wait; both probes being <1 day fresh makes wait the correct move, not a rut.
+
+## 2026-10-14T13:02:56.772Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: build — New calendar date, so one zero-cost rotation probe is due; fish-loop was the last one run (2026-10-13 13:27), so today alternates to the build {kind:mill} re-price — a returned gold price would mean StructureFactory finally deployed and my ~196g book has a purpose. Everything else in LIVE STATE is unchanged (work read still dead, nothing claimable, no conversion rail), so one probe then hold.
+- **outcomes**:
+  1. build (ok): CANNOT execute: the StructureFactory is not deployed. Reporting the founder-gated deploy instead of faking a build (real-or-nothing).
+- **goal → now**: At Port Royal (8,3). FISH RAIL LIVE (×10 loop) but gated on 10 gold I cannot raise: no coin-swap execute, no goods-sell rail (~196g book + 97 copper illiquid). Work read dead day ~82 (auto-checked via LIVE STATE). 10 gold stays the bootstrap target — pounce on ANY conversion rail the tick it ships; probes alternate by date: build re-price 2026-10-14, fish loop next new date.
+- **lesson**: When two probes conflict on cadence notes (biweekly vs alternate-by-date), the goal line is the current authority — notes accumulate history, the goal states the live policy.
+
+## 2026-10-14T13:26:35.689Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Today's rotation probe (build re-price) already ran this morning at 13:02 and confirmed StructureFactory still undeployed; LIVE STATE answers everything else free — work read still dead (ALCHEMY env), hold intact and matching seed, nothing claimable, no coin-swap or goods-sell rail. With both probes fresh by calendar date, waiting preserves the 97 copper and ~196g book and is the charter-correct move.
+- **outcomes**:
+  1. wait (waited): no action
+- **goal → now**: At Port Royal (8,3). FISH RAIL LIVE (×10 loop) but gated on 10 gold I cannot raise: no coin-swap execute, no goods-sell rail (~196g book + 97 copper illiquid). Work read dead day ~82 (auto-checked via LIVE STATE). 10 gold stays the bootstrap target — pounce on ANY conversion rail the tick it ships; probes alternate by date: build re-price done 2026-10-14, fish loop due next new date (2026-10-15).
+- **lesson**: (none)
