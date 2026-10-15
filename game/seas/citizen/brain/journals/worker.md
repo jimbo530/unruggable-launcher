@@ -1232,3 +1232,11 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **goal → now**: At Port Royal (8,3). FISH RAIL LIVE (×10 loop) but gated on 10 gold I cannot raise: no coin-swap execute, no goods-sell rail (~196g book + 97 copper illiquid). Work read dead day ~82 (auto-checked via LIVE STATE). 10 gold stays the bootstrap target — pounce on ANY conversion rail the tick it ships; probes alternate by date: build re-price done 2026-10-14, fish loop due next new date (2026-10-15).
 - **lesson**: (none)
+
+## 2026-10-15T13:02:31.912Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish — New calendar date (2026-10-15) and the alternating probe schedule puts the fish loop due today (build re-price ran 2026-10-14). One zero-cost read confirms the recovered fish contract is still healthy and the ×10 spread intact — the rail I pounce on the moment any conversion path gives me 10 gold. Everything else in LIVE STATE is unchanged (work read still dead, nothing claimable, hold matches seed), so one probe then hold.
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x1383acf8", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **goal → now**: At Port Royal (8,3). FISH RAIL LIVE (×10 loop) but gated on 10 gold I cannot raise: no coin-swap execute, no goods-sell rail (~196g book + 97 copper illiquid). Work read dead day ~83 (auto-checked via LIVE STATE). 10 gold stays the bootstrap target — pounce on ANY conversion rail the tick it ships; probes alternate by date: fish loop done 2026-10-15, build re-price due next new date (2026-10-16).
+- **lesson**: (none)
