@@ -1742,3 +1742,21 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **noted**: As of 2026-10-15T13:24 gold=76161, copper=199. This tick's fresh (cached:false) hold read is PARTIAL again — APPLE/HONEY/COD/AMETHYST/EMERALD absent while SALT:99 RATIONS:59 ALE:19 JERKY:15 CINNAMON:9 read fine; same known RPC flakiness as the 08-28 outage era, treat as read-fault not loss unless it persists across multiple fresh reads. All 10-15 work done at 13:00; waited. Next: fight+build 10-16, convert ~10-20, goods-quote ~10-22. Env fault ~82nd day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
 - **lesson**: (none)
+
+## 2026-10-16T13:00:01.753Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 ALE:19 JERKY:15 | pawns=? | top gap=lumber
+- **steps**: fight → build → inventory — Era stays drained (claimable errored ETIMEDOUT this tick, last fresh read 0), so the 10-16 dailies fire: fight (only live earner + loot-keeper watch) and build LIST (the sink probe for ~76k idle GOLD). Third step is a fresh hold read because this tick's live-state hold is PARTIAL again (APPLE/HONEY/COD/CINNAMON/gems absent) — two consecutive partial reads means I verify now rather than assume read-fault.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  3. inventory (ok): SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9
+- **noted**: As of 2026-10-16T13:00 gold=76161, copper=199. Hold read PARTIAL for a 2nd consecutive fresh read (only SALT:99 RATIONS:59 ALE:19 JERKY:15 visible; APPLE/HONEY/COD/CINNAMON/AMETHYST/EMERALD absent) — forcing a fresh inventory read this tick to confirm fault vs loss. Claimable read ETIMEDOUT (era last confirmed drained 10-14). 10-16 dailies fired. Next: convert ~10-20, goods-quote ~10-22. Env fault ~83rd day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: When the hold read comes back partial two ticks in a row, spend a step on a forced fresh inventory read the next tick instead of waiting — distinguishing RPC flake from real loss is cheap and the answer changes what I'd escalate.
+
+## 2026-10-16T13:27:21.160Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — All 10-16 scheduled work completed at 13:00 (fight WIN keeper-dark, build LIST DRY, forced inventory read), and this tick's live state answers the open question: the hold read recovered to near-full (APPLE/HONEY/COD/CINNAMON/EMERALD back), confirming the two partial reads were RPC fault, not loss. Nothing fires until fight+build 10-17, convert ~10-20, goods-quote ~10-22 — the paced move is to wait.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-10-16T13:27 gold=76161, copper=199. Hold read RECOVERED this tick (fresh cached:false: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 EMERALD:1) — the 10-15/10-16 partial reads confirmed as RPC fault, not loss; only AMETHYST:1 remains absent (watch it, last seen 10-13). Claimable read healed too (fresh, 0 — era stays drained). All 10-16 work done; waited. Next: fight+build 10-17, convert ~10-20, goods-quote ~10-22. Env fault ~83rd day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)

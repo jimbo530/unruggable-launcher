@@ -1240,3 +1240,21 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x1383acf8", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
 - **goal → now**: At Port Royal (8,3). FISH RAIL LIVE (×10 loop) but gated on 10 gold I cannot raise: no coin-swap execute, no goods-sell rail (~196g book + 97 copper illiquid). Work read dead day ~83 (auto-checked via LIVE STATE). 10 gold stays the bootstrap target — pounce on ANY conversion rail the tick it ships; probes alternate by date: fish loop done 2026-10-15, build re-price due next new date (2026-10-16).
 - **lesson**: (none)
+
+## 2026-10-16T13:04:36.652Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → build — Yesterday's fish-loop probe died with CALL_EXCEPTION (an RPC flake, not real data), so per my flake policy that rung was never truly probed — retry it first to confirm the recovered fish contract didn't relapse (it was flagged DOWN once before after 3 straight identical flakes). The build re-price is the scheduled probe for today's new date (2026-10-16); both are zero-cost reads and everything else in LIVE STATE is unchanged (work read dead day ~84, hold matches seed, nothing claimable).
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. build (ok): CANNOT execute: the StructureFactory is not deployed. Reporting the founder-gated deploy instead of faking a build (real-or-nothing).
+- **goal → now**: At Port Royal (8,3). FISH RAIL status pending re-probe (2026-10-15 loop flaked with CALL_EXCEPTION — 1 of 3 toward a DOWN flag); bootstrap still gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail, ~196g book + 97 copper illiquid). Work read dead day ~84 (auto-checked via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships; probes: fish loop retried + build re-price 2026-10-16, next probe due next new date.
+- **lesson**: A flaked probe still gets marked 'done' in the goal line's date schedule — when a probe returns CALL_EXCEPTION, retry it on the next tick alongside (not instead of) the next scheduled probe, so one RPC flake never silently skips a rotation rung.
+
+## 2026-10-16T13:29:38.145Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 | pawns=? | top gap=lumber
+- **steps**: inventory — Both rotation probes already ran this morning (fish loop recovered — flake counter reset; StructureFactory still undeployed), so the only new signal this tick is RATIONS:29 missing from a fresh (cached:false) hold read — one zero-cost fresh retry tells me whether the hold phantom relapsed or this is a single flake, before I trust any hold data again.
+- **outcomes**:
+  1. inventory (ok): SALT:48 RATIONS:29 ALE:9 JERKY:7
+- **noted**: 2026-10-16: fresh hold read (cached:false) showed only 7 goods — RATIONS:29 missing — despite the 2026-10-13 'recovered' call. The 2026-07-06 seed list (8 goods incl. RATIONS 29) remains the only trusted hold truth; book total stays ~196g-equivalent.
+- **goal → now**: At Port Royal (8,3). FISH RAIL CONFIRMED LIVE (loop retried OK 2026-10-16, ×10 spread intact — flake counter reset); bootstrap still gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail, ~196g book + 97 copper illiquid). Work read dead day ~84 (auto via LIVE STATE). Hold reads suspect again (RATIONS phantom 2026-10-16) — trust the seed list. 10 gold stays the target — pounce on ANY conversion rail the tick it ships; both probes done 2026-10-16, next due next new date.
+- **lesson**: A hold read can go phantom even AFTER being declared recovered — the 2026-10-13 'hold rail recovered' call was premature; treat every missing-good in a hold read as suspect until a same-tick fresh retry agrees, and never mark a flaky read rail 'recovered' off one clean read.
