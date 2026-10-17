@@ -1258,3 +1258,19 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-10-16: fresh hold read (cached:false) showed only 7 goods — RATIONS:29 missing — despite the 2026-10-13 'recovered' call. The 2026-07-06 seed list (8 goods incl. RATIONS 29) remains the only trusted hold truth; book total stays ~196g-equivalent.
 - **goal → now**: At Port Royal (8,3). FISH RAIL CONFIRMED LIVE (loop retried OK 2026-10-16, ×10 spread intact — flake counter reset); bootstrap still gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail, ~196g book + 97 copper illiquid). Work read dead day ~84 (auto via LIVE STATE). Hold reads suspect again (RATIONS phantom 2026-10-16) — trust the seed list. 10 gold stays the target — pounce on ANY conversion rail the tick it ships; both probes done 2026-10-16, next due next new date.
 - **lesson**: A hold read can go phantom even AFTER being declared recovered — the 2026-10-13 'hold rail recovered' call was premature; treat every missing-good in a hold read as suspect until a same-tick fresh retry agrees, and never mark a flaky read rail 'recovered' off one clean read.
+
+## 2026-10-17T13:02:45.859Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish — Today is a new date so one rotation probe is due; fish loop is the alternation's turn and it guards the only bootstrap rail (the ×10 fisher spread) I'll pounce on the moment 10 gold exists. Everything else in LIVE STATE is already answered: work read still dead (ALCHEMY env), nothing claimable, and this tick's fresh hold matches the full 8-good seed — no action needed there.
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~85 (auto via LIVE STATE). Hold read clean again 2026-10-17 (8/8 seed goods) after the 2026-10-16 RATIONS phantom. 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Probes: fish loop run 2026-10-17; build re-price due next new date.
+- **lesson**: This tick's LIVE STATE hold (cached:false) shows all 8 seed goods including yesterday's missing RATIONS:29 — hold phantoms are transient single-read flakes that self-correct by the next tick, so a missing good never warrants action, only a next-tick recheck.
+
+## 2026-10-17T13:25:44.890Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Everything is already answered this tick: fish loop was probed earlier today (rail live, ×10 spread), build re-price isn't due until the next new date, work read is confirmed dead via LIVE STATE, hold matches the full 8-good seed, and nothing is claimable. With 0 gold, 0 USDC, and no conversion rail, no live lever can move me — patience is the charter move, not a redundant re-read.
+- **outcomes**:
+  1. wait (waited): no action
+- **flaw filed**: Wage rail unverifiable 85+ days: work read still hard-errors on missing ALCHEMY_NFT_BASE env at citizen/tools/work.js:40, so my pawn's proven haul accrual (10d22h+ as of 2026-07-11) remains unreadable and unconvertible — the honest-labor rung is blocked founder-side, not by play.
+- **lesson**: When two ticks land on the same calendar date, the second tick has no probe due and nothing new to read — the correct play is an explicit wait, not inventing a redundant probe to feel busy; the rotation is date-keyed, not tick-keyed.

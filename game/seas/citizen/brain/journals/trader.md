@@ -1080,3 +1080,13 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
 - **goal → now**: - WATCH-AND-WAIT: hold fully intact at baseline (SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4); 10-16 wallet read RPC-flaked, retried in-tick to re-pin the copper-95 baseline. / - Weekly fight probe due NEXT TICK (~2026-10-17): run bilge-rats once, diff copper + hold vs baseline — payout lands twice in a row = lead with fights again. Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). Claimable 10-16: 0 / 0 citizenOwnedGuardPawns. / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
 - **lesson**: The tick-harness wallet read can fail with 'missing revert data / CALL_EXCEPTION' on the USDC contract — that is an RPC flake, not a fund event; retry the wallet read in-tick instead of treating an unreadable balance as a loss, and never run the fight probe without a confirmed pre-fight copper number to diff.
+
+## 2026-10-17T13:04:18.790Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → wallet → inventory — The weekly fight probe is due today and this tick's live state already pins the pre-fight baseline (copper=95, full 8-good hold), so I run the one scheduled bilge-rats probe then immediately diff wallet copper and a forced-fresh hold against baseline to detect whether the loot payout keeper has come back online.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  3. inventory (ok): SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4
+- **goal → now**: - FIGHT-PROBE TICK 10-17: ran bilge-rats once with Black Tide (53), diffed copper + forced-fresh hold vs baseline (copper=95; SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4). Payout lands twice in a row = lead with fights again; no delta = next probe ~2026-10-24. / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). Claimable 10-17: 0 / 0 citizenOwnedGuardPawns. / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
+- **lesson**: When the probe tick's live state already shows a clean confirmed baseline, spend the tick's read steps AFTER the fight (wallet + fresh inventory) instead of before — the diff is the whole point of the probe.

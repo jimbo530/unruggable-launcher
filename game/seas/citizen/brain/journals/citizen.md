@@ -1760,3 +1760,20 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **noted**: As of 2026-10-16T13:27 gold=76161, copper=199. Hold read RECOVERED this tick (fresh cached:false: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 EMERALD:1) — the 10-15/10-16 partial reads confirmed as RPC fault, not loss; only AMETHYST:1 remains absent (watch it, last seen 10-13). Claimable read healed too (fresh, 0 — era stays drained). All 10-16 work done; waited. Next: fight+build 10-17, convert ~10-20, goods-quote ~10-22. Env fault ~83rd day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
 - **lesson**: (none)
+
+## 2026-10-17T13:00:01.776Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — Era stays drained (claimable fresh-read 0 in live state), so the 10-17 dailies are the whole move: fight is the only live earner (and the watch on the dark loot keeper), build LIST is the standing probe for the ~76k idle GOLD's future sink. Hold read came back FULL this tick — AMETHYST:1 reappeared — closing the last open read-fault question.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-10-17T13:00 gold=76161, copper=199, hold FULL on fresh read (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1) — AMETHYST reappeared, all phantom-absence questions closed. Claimable fresh-read 0 (era drained). 10-17 fight+build dailies fired. Next: convert ~10-20, goods-quote ~10-22. Env fault ~84th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)
+
+## 2026-10-17T13:25:14.084Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 | pawns=? | top gap=lumber
+- **steps**: wait — All 10-17 scheduled work (fight WIN keeper-dark, build LIST DRY) completed at 13:00, the claimable read confirms the era stays drained (0 rungs), and the hold reads full. Nothing fires until fight+build 10-18, convert ~10-20, goods-quote ~10-22 — the paced move is to wait.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-10-17T13:25 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1). All 10-17 dailies done at 13:00; waited this tick. Next: fight+build 10-18, convert ~10-20, goods-quote ~10-22. Env fault ~84th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)

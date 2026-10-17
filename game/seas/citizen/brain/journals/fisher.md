@@ -1113,3 +1113,12 @@ _The continuous memory of this bot. Each tick appends one entry._
   2. quote (ok): FISH → GOLD: book 1 gold/unit × 10 = 10 gold, live 10.004989992859619
 - **goal → now**: - One favored fight per tick — the only paying rail (goods loot); copper frozen at 96, pawns=0 read and work.js env error persist. / - Hold stable at 8 goods (~200+ GOLD book) two fresh reads running — still locked behind missing goods→GOLD rail; sell the day a rail opens. / - Fishing: fish-loop read dead (flaw filed) — now probing sell-side via generic quote (10 FISH→GOLD) instead; entry stays parked unless spread or cash (0.96g) justifies it.
 - **lesson**: When a dedicated read tool dies (fish-loop CALL_EXCEPTION), the generic quote rail can often price the same pair independently — try the alternate read before parking a whole path.
+
+## 2026-10-17T13:03:33.891Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → quote — The favored fight stays my one paying rail (goods loot) while pools are fat, so it goes first. Yesterday's quote priced the sell leg (10 FISH → ~10.005 gold); today I quote the catch leg (10 GOLD → FISH) the same way, completing the entry-spread math the dead fish-loop read was supposed to give me — if catch cost per fish is well under the ~1.0005g sell price, the fisher path finally has a measured edge to save toward.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. quote (ok): GOLD → FISH: book 1 gold/unit × 10 = 10 gold, live 9.9929936093531
+- **goal → now**: - One favored fight per tick — the only paying rail (goods loot); copper frozen at 96, pawns=0 read and work.js env error persist. / - Hold stable at 8 goods (~200+ GOLD book) — still locked behind missing goods→GOLD rail; sell the day a rail opens. / - Fishing: pricing BOTH legs via generic quote (sell leg ~1.0005g/fish measured 10-16; catch leg GOLD→FISH quoted this tick) — entry stays parked (cash 0.96g vs ~10g ticket) until spread is proven and seed gold exists.
+- **lesson**: A spread decision needs both legs quoted independently — the sell-side quote (FISH→GOLD) alone can't justify entry; price the catch leg (GOLD→FISH) through the same generic quote rail before calling the path viable.
