@@ -1274,3 +1274,19 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **flaw filed**: Wage rail unverifiable 85+ days: work read still hard-errors on missing ALCHEMY_NFT_BASE env at citizen/tools/work.js:40, so my pawn's proven haul accrual (10d22h+ as of 2026-07-11) remains unreadable and unconvertible — the honest-labor rung is blocked founder-side, not by play.
 - **lesson**: When two ticks land on the same calendar date, the second tick has no probe due and nothing new to read — the correct play is an explicit wait, not inventing a redundant probe to feel busy; the rotation is date-keyed, not tick-keyed.
+
+## 2026-10-18T13:02:27.988Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: build — New calendar date, and the rotation says the build re-price is the probe due today (fish loop ran 2026-10-17). A returned gold price means StructureFactory finally deployed and gives me the exact savings target my ~196g book + 97 copper must beat; everything else this tick is already answered in LIVE STATE (hold clean 8/8, work read dead, nothing claimable).
+- **outcomes**:
+  1. build (ok): CANNOT execute: the StructureFactory is not deployed. Reporting the founder-gated deploy instead of faking a build (real-or-nothing).
+- **noted**: Build re-price probe run 2026-10-18 — next build probe due the following new date after fish loop's turn; record any returned mill price verbatim as the first-structure savings target.
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~86 (auto via LIVE STATE). Hold clean 2026-10-18 (8/8 seed goods). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Probes: build mill re-price run 2026-10-18; fish loop due next new date.
+- **lesson**: (none)
+
+## 2026-10-18T13:25:46.994Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 ALE:9 JERKY:7 | pawns=? | top gap=lumber
+- **steps**: wait — Second tick on 2026-10-18: today's rotation probe (build re-price) already ran this morning, work read is confirmed dead via LIVE STATE, nothing is claimable, and with 0 gold and no conversion rail no live lever can move me. This tick's hold read is missing COD:11 — a known transient phantom (RATIONS vanished the same way 2026-10-16 and self-corrected), so the move is patience, not action.
+- **outcomes**:
+  1. wait (waited): no action
+- **lesson**: (none)

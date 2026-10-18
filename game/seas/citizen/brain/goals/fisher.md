@@ -4,8 +4,6 @@
 The sea feeds those who work it: catch cheap waters, sell dear ports, own a boat.
 
 ## Now
-- One favored fight per tick — the only paying rail (goods loot); copper frozen at 96, pawns=0 read and work.js env error persist.
-- Hold stable at 8 goods (~200+ GOLD book) — still locked behind missing goods→GOLD rail; sell the day a rail opens.
-- Fishing: pricing BOTH legs via generic quote (sell leg ~1.0005g/fish measured 10-16; catch leg GOLD→FISH quoted this tick) — entry stays parked (cash 0.96g vs ~10g ticket) until spread is proven and seed gold exists.
+- URGENT: verify hold integrity — this tick's fresh read dropped ALE/COD/APPLE/HONEY (~180g of the ~200g book) and pawns read 0; confirm via consecutive fresh reads before any revaluation. / - Rung 5 parked: StructureFactory not deployed (founder-gated) — build is LIST/PLAN-only until deploy; no gold ticket learnable yet. / - Fight stays tail-position receivable accrual (keeper dark since 10-10). Fishing CLOSED (no spread); hold sells the day a goods→GOLD rail opens.
 
 ## Done

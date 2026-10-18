@@ -1186,3 +1186,12 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
 - **noted**: SALT:49 missing from the 10-17 cached:false hold read (7 goods vs the 8-good full hold of 10-09). Unresolved: either a new single-good read artifact or a real loss — confirm on the next fresh inventory read before planning around SALT.
 - **lesson**: Fresh (cached:false) hold reads can drop a SINGLE good, not just go empty: 10-17 shows 7 goods with SALT:49 missing versus the 8-good reads of 10-09/10-16. Single-good dropout is a new artifact shape — wait for a second fresh read before treating a good as lost.
+
+## 2026-10-18T13:01:40.350Z — brawler
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — Fight cadence is due (last WIN 10-16, two ticks ago) and fighting is my only from-zero earner plus the standing loot-keeper probe; it auto-declines unwinnable fights so my hard limits hold. This tick's cached:false hold also restored SALT:49 (8 goods again), closing the 10-17 dropout question without any action needed.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **noted**: SALT:49 CONFIRMED real 2026-10-18: the 10-17 cached:false dropout was a one-tick artifact — full 8-good hold (SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4) restored on the next fresh read. Treat any single-good dropout as an artifact until TWO consecutive fresh reads agree.
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~91g hold → ALE 71.35g first sale) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Rotation exhausted 10-13→10-16; hold confirmed full 8 goods 10-18. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: The 10-17 single-good dropout (SALT:49) self-healed on the very next cached:false read (10-18 shows all 8 goods) — single-good dropout is a confirmed one-tick read artifact, same family as the full-empty artifacts of 09-11/09-12; never re-plan the hold off one fresh read.
