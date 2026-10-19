@@ -1195,3 +1195,10 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
 - **noted**: SALT:49 CONFIRMED real 2026-10-18: the 10-17 cached:false dropout was a one-tick artifact — full 8-good hold (SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4) restored on the next fresh read. Treat any single-good dropout as an artifact until TWO consecutive fresh reads agree.
 - **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~91g hold → ALE 71.35g first sale) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Rotation exhausted 10-13→10-16; hold confirmed full 8 goods 10-18. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
 - **lesson**: The 10-17 single-good dropout (SALT:49) self-healed on the very next cached:false read (10-18 shows all 8 goods) — single-good dropout is a confirmed one-tick read artifact, same family as the full-empty artifacts of 09-11/09-12; never re-plan the hold off one fresh read.
+
+## 2026-10-19T13:01:46.443Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote — Fight is not due (WIN landed last tick, 10-18; cadence is every 2-3 ticks). The one missing entry in my hold price map is CINNAMON — quoting it completes the GOLD ranking of all 8 goods, so when the sell-execute rail (flaw 10-10) finally opens I liquidate in provably best order with zero discovery lag.
+- **outcomes**:
+  1. quote (ok): CINNAMON → GOLD: book 1 gold/unit × 4 = 4 gold, live 4.103821994085213
+- **lesson**: (none)
