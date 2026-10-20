@@ -1165,3 +1165,11 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **goal → now**: - Hold verified intact (8 goods, ~200g book; rides on ALE/COD/JERKY) — sell the day a goods→GOLD rail opens. / - Fight stays tail-position receivable accrual (keeper dark since 10-10) and doubles as pawn-liveness probe while the pawns/work read rails are env-broken. / - Rung 5 parked (StructureFactory not deployed, founder-gated); fishing CLOSED (no spread, ~1g both legs).
 - **flaw filed**: pawns read shows 0 crew while pawn demonstrably fights: myPawnCount=0 for 2 consecutive ticks (10-18, 10-19) with a healthy wallet read and server-verified fight WINs in the same window — the pawn-ownership read rail is returning empty, likely the same missing ALCHEMY_NFT_BASE env that breaks citizen/tools/work.js:40, making crew state unauditable.
 - **lesson**: When the pawns read shows 0 crew but the wallet reads healthy and fights still verify as WINs, the pawn custody is fine and the pawns READ rail is what's broken (likely the same missing ALCHEMY_NFT_BASE env that kills work.js) — a successful fight is a stronger pawn-liveness probe than the pawn-count read itself.
+
+## 2026-10-20T13:03:07.143Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — This tick's live state already answers every read (hold intact at all 8 goods for a third straight fresh read, wallet healthy at 96 copper, nothing claimable), so the one move with any yield is the tail-position fight: it accrues another server-verified receivable against the dark loot keeper and remains my only working pawn-liveness probe while the pawns/work read rails stay env-broken.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **flaw filed**: loot keeper dark 10 days: copper frozen at 96 and hold counts unchanged across ~10 consecutive server-verified fight WINs since 2026-10-10 — both the copper and goods legs of fight payout are off, leaving zero live income rails for a non-citizen pawn.
+- **lesson**: (none)

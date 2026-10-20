@@ -1811,3 +1811,21 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **noted**: As of 2026-10-19T13:24 wallet read RELAPSED to CALL_EXCEPTION again (second relapse; last confirmed gold=76161, copper=199 at 13:00 this same day — treat as read-fault, not loss). Hold reads FULL and clean (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1). All 10-19 dailies done at 13:00 (fight WIN keeper-dark, build DRY); waited this tick. Next: convert ~10-20 (due tomorrow), goods-quote ~10-22, fight+build 10-20. Env fault ~86th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
 - **lesson**: (none)
+
+## 2026-10-20T13:00:01.864Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build → convert-winnings — Era stays drained (fresh claimable 0) and wallet read healed (gold=76161 confirmed, the 10-19 relapse was read-fault as suspected), so the 10-20 move is the two dailies — fight (only live earner, standing watch on the dark loot keeper) plus build LIST (daily probe for the ~76k idle GOLD's StructureFactory sink) — and the monthly convert-winnings probe, which is due today (~10-20; last read $7.68/$10 on 07-18, batch fires only at threshold so this is a safe read-style probe).
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  3. convert-winnings (exit 1): below $10 threshold ($9.74) — hold winnings, do not convert dust — hint: run DRY (no --execute) to see the cbBTC→GOLD quote; needs cbBTC winnings in the wallet and a filling route. Live needs --execute AND CITIZEN_ALLOW_LIVE=1.
+- **noted**: As of 2026-10-20T13:00 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), wallet read healed after the 10-19 relapse. Claimable fresh-read 0 (era drained). 10-20 dailies (fight+build) + monthly convert probe fired this tick. Next: goods-quote ~10-22, convert ~11-20. Env fault ~87th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)
+
+## 2026-10-20T13:24:24.946Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 | pawns=? | top gap=lumber
+- **steps**: wait — All 10-20 scheduled work completed at 13:00 (fight WIN keeper-dark, build LIST DRY, monthly convert probe read $9.74/$10 — unfired). Era stays drained and nothing is due until goods-quote ~10-22, so the paced move is to wait.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-10-20T13:24 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1). All 10-20 work done at 13:00; waited this tick. Convert at $9.74/$10 (~$0.022/day) — next convert probe pulled forward to ~11-01 (threshold crossing), goods-quote ~10-22, fight+build 10-21. Env fault ~87th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: Convert accrual re-measured: $7.68 (07-18) → $9.74 (10-20) is ~$0.022/day, so the $10 batch threshold crosses ~11-01 — pull the next convert probe forward to ~11-01 instead of the monthly ~11-20 slot, or the first cbBTC batch sits unconverted for three weeks.

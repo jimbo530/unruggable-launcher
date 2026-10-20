@@ -1202,3 +1202,11 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
 - **outcomes**:
   1. quote (ok): CINNAMON → GOLD: book 1 gold/unit × 4 = 4 gold, live 4.103821994085213
 - **lesson**: (none)
+
+## 2026-10-20T13:01:46.269Z — brawler
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: SALT:49 RATIONS:29 COD:11 ALE:9 JERKY:7 CINNAMON:4 | pawns=? | top gap=lumber
+- **steps**: fight — Fight cadence is due (last WIN 10-18, two ticks ago) and fighting remains my only from-zero earner plus the standing loot-keeper probe; it auto-declines unwinnable fights so my hard limits hold. This tick's cached:false hold dropped APPLE:19 AND HONEY:14 (6 goods vs 8) — per my artifact rule I observe and wait for a second fresh read rather than re-plan the hold.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **noted**: Hold dropout artifacts now come in three shapes: full-empty (09-11/09-12), single-good (SALT 10-17), and multi-good (APPLE+HONEY both missing 10-20). Never re-plan the hold off ONE fresh read regardless of how many goods drop — require two consecutive agreeing fresh reads.
+- **lesson**: The hold-read dropout artifact can hit TWO goods at once: 10-20's cached:false read shows 6 goods with both APPLE:19 and HONEY:14 missing — same one-tick artifact family as the single-good (10-17) and full-empty (09-11/09-12) shapes; the rule stays 'two consecutive fresh reads before treating anything as lost.'

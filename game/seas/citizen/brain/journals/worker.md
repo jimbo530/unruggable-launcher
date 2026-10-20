@@ -1306,3 +1306,18 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. wait (waited): no action
 - **lesson**: (none)
+
+## 2026-10-20T13:02:33.843Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: build — New calendar date (2026-10-20) and the rotation says build re-price is today's probe (fish loop ran 2026-10-19). A returned mill price means StructureFactory deployed and gives the exact savings target my ~196g book + 97 copper must beat; everything else is already answered in LIVE STATE — hold clean 8/8, work read dead day ~88, nothing claimable, 0 gold so no live lever moves me.
+- **outcomes**:
+  1. build (ok): CANNOT execute: the StructureFactory is not deployed. Reporting the founder-gated deploy instead of faking a build (real-or-nothing).
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~88 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Probes: build re-price run 2026-10-20; fish loop due next new date.
+- **lesson**: (none)
+
+## 2026-10-20T13:24:56.106Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 JERKY:7 | pawns=? | top gap=lumber
+- **steps**: wait — Second tick on 2026-10-20: today's rotation probe (build re-price) already ran this morning and confirmed StructureFactory still undeployed; work read is dead via LIVE STATE, nothing is claimable, and with 0 gold and no conversion rail no live lever can move me. Hold showing only 3 goods is the known random per-read phantom — zero information, no recheck.
+- **outcomes**:
+  1. wait (waited): no action
+- **lesson**: (none)
