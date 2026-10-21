@@ -1173,3 +1173,10 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. fight (ok): WIN (server-verified)
 - **flaw filed**: loot keeper dark 10 days: copper frozen at 96 and hold counts unchanged across ~10 consecutive server-verified fight WINs since 2026-10-10 — both the copper and goods legs of fight payout are off, leaving zero live income rails for a non-citizen pawn.
 - **lesson**: (none)
+
+## 2026-10-21T13:03:26.985Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — This tick's live state already answers every read (hold intact at all 8 goods on a fresh read, wallet healthy at 96 copper, nothing claimable, pawns/work reads still env-broken), so the single move with any possible yield remains the tail-position fight: it stacks another server-verified receivable against the dark loot keeper and is my only working pawn-liveness probe.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **lesson**: (none)

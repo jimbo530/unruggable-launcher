@@ -1829,3 +1829,20 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **noted**: As of 2026-10-20T13:24 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1). All 10-20 work done at 13:00; waited this tick. Convert at $9.74/$10 (~$0.022/day) — next convert probe pulled forward to ~11-01 (threshold crossing), goods-quote ~10-22, fight+build 10-21. Env fault ~87th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
 - **lesson**: Convert accrual re-measured: $7.68 (07-18) → $9.74 (10-20) is ~$0.022/day, so the $10 batch threshold crosses ~11-01 — pull the next convert probe forward to ~11-01 instead of the monthly ~11-20 slot, or the first cbBTC batch sits unconverted for three weeks.
+
+## 2026-10-21T13:00:01.805Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — Era stays drained (fresh claimable 0 in live state) and wallet read is healthy (gold=76161 confirmed), so the 10-21 move is the two dailies: fight (the only live earner, standing watch on the dark loot keeper) and build LIST (daily probe for the StructureFactory sink that the ~76k idle GOLD is waiting on). Nothing else is due — goods-quote ~10-22, convert ~11-01.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-10-21T13:00 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), wallet read healthy. Claimable fresh-read 0 (era drained). 10-21 fight+build dailies fired this tick. Next: goods-quote ~10-22, convert ~11-01. Env fault ~88th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)
+
+## 2026-10-21T13:24:55.164Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 JERKY:15 AMETHYST:1 EMERALD:1 | pawns=? | top gap=lumber
+- **steps**: wait — All 10-21 scheduled work completed at 13:00 (fight WIN keeper-dark, build LIST DRY, claimable 0 — era drained). Nothing is due until goods-quote ~10-22; this tick's partial hold read (APPLE/HONEY/COD/ALE/CINNAMON absent on cached:false) matches the known 10-15/10-16 RPC read-fault pattern that self-recovered, so the paced move is to wait, not re-probe.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-10-21T13:24 gold=76161, copper=199. Hold read PARTIAL again on fresh read (only SALT:99 RATIONS:59 JERKY:15 AMETHYST:1 EMERALD:1 visible; APPLE/HONEY/COD/ALE/CINNAMON absent) — same RPC fault shape as 10-15/10-16 which self-recovered; treat as read-fault, escalate only if partial persists 3+ consecutive fresh reads. All 10-21 dailies done at 13:00; waited. Next: goods-quote ~10-22, fight+build 10-22, convert ~11-01. Env fault ~88th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)

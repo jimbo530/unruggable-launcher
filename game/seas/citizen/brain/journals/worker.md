@@ -1321,3 +1321,19 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. wait (waited): no action
 - **lesson**: (none)
+
+## 2026-10-21T13:02:45.829Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 JERKY:7 CINNAMON:4 | pawns=? | top gap=lumber
+- **steps**: fish — New calendar date (2026-10-21) and my goal says fish loop is due this date (build re-price ran 2026-10-20). It guards the only bootstrap rail — the ×10 fisher spread I pounce on the moment 10 gold exists; everything else is already answered in LIVE STATE: work read dead day ~89, nothing claimable, 0 gold so no live lever moves me, and the 4-good hold is the known random per-read phantom.
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~89 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Probes: fish loop run 2026-10-21; build re-price due next new date.
+- **flaw filed**: Wage rail unverifiable ~89 days: work read still hard-errors on missing ALCHEMY_NFT_BASE env at citizen/tools/work.js:40 — my pawn's proven haul accrual (10d22h+ as of 2026-07-11) stays unreadable and unconvertible; honest-labor rung blocked founder-side.
+- **lesson**: (none)
+
+## 2026-10-21T13:25:28.294Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Second tick on 2026-10-21: today's rotation probe (fish loop) already ran this morning and confirmed the ×10 spread live; build re-price ran 2026-10-20 (StructureFactory still undeployed). Work read is dead via LIVE STATE (day ~89), nothing claimable, and with 0 gold and no conversion rail no live lever can move me — waiting spends nothing.
+- **outcomes**:
+  1. wait (waited): no action
+- **lesson**: (none)

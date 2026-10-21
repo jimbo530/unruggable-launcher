@@ -1114,3 +1114,11 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **goal → now**: - WATCH-AND-WAIT: payout keeper still off; next weekly fight probe ~2026-10-24 — diff copper 95 + full 8-good hold baseline (SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4, re-confirmed fresh 10-20). / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
 - **lesson**: (none)
+
+## 2026-10-21T13:04:07.284Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet — Nothing flipped (hold matches full 8-good baseline fresh, claimable 0, lumber-only gap, fight probe not due until ~2026-10-24), but the wallet read RPC-flaked this tick — per my standing lesson I retry it in-tick to re-pin the copper-95 baseline and catch any delayed landing, spending nothing.
+- **outcomes**:
+  1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+- **goal → now**: - WATCH-AND-WAIT: payout keeper still off; next weekly fight probe ~2026-10-24 — diff copper 95 + full 8-good hold baseline (SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4, re-confirmed fresh 10-21). / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). Wallet RPC-flaked 10-21, retried in-tick. / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
+- **lesson**: (none)
