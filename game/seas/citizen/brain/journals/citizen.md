@@ -1846,3 +1846,21 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **noted**: As of 2026-10-21T13:24 gold=76161, copper=199. Hold read PARTIAL again on fresh read (only SALT:99 RATIONS:59 JERKY:15 AMETHYST:1 EMERALD:1 visible; APPLE/HONEY/COD/ALE/CINNAMON absent) — same RPC fault shape as 10-15/10-16 which self-recovered; treat as read-fault, escalate only if partial persists 3+ consecutive fresh reads. All 10-21 dailies done at 13:00; waited. Next: goods-quote ~10-22, fight+build 10-22, convert ~11-01. Env fault ~88th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
 - **lesson**: (none)
+
+## 2026-10-22T13:00:01.837Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 COD:23 JERKY:15 CINNAMON:9 AMETHYST:1 | pawns=? | top gap=lumber
+- **steps**: fight → build → quote — All three scheduled probes land on 10-22: the daily fight (only live earner, still watching for the loot keeper to relight), the daily build LIST (the StructureFactory sink my ~76k idle GOLD is waiting on), and the weekly goods-quote (COD→raw-USDC, due today) to re-test whether the goods-sell self-fund path ever opens. Era stays drained (fresh claimable 0), so nothing richer is available.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  3. quote (ok): COD → GOLD: book 5 gold/unit × 1 = 5 gold, live 5.024501421689188
+- **noted**: As of 2026-10-22T13:00 gold=76161, copper=199. Hold read partial a 2nd consecutive fresh read but with a DIFFERENT missing subset (APPLE/HONEY/ALE absent; COD:23 CINNAMON:9 returned vs 10-21) — rotating absences confirm RPC fault, not loss; escalate only if a 3rd consecutive partial lands 10-23. Claimable fresh-read 0 (era drained). 10-22 dailies (fight+build) + weekly goods-quote (COD→raw-USDC) fired this tick. Next: fight+build 10-23, goods-quote ~10-29, convert ~11-01. Env fault ~89th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: Partial hold reads churn their missing subset between consecutive reads (10-21 dropped APPLE/HONEY/COD/ALE/CINNAMON; 10-22 drops APPLE/HONEY/ALE while COD/CINNAMON returned) — a rotating absence pattern is RPC flake signature, not loss, since real loss would be stable across reads.
+
+## 2026-10-22T13:24:57.526Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — All 10-22 scheduled work (fight WIN, build LIST DRY, weekly COD goods-quote) completed at 13:00 and claimable stays 0 — era drained. Nothing is due until fight+build 10-23; the paced move is to wait.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-10-22T13:24 gold=76161, copper=199. Hold read recovered all food goods this tick (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9) with only the gems (AMETHYST/EMERALD) absent — the 10-21/10-22 partial-read streak is broken, no escalation needed; gems still flickering per the known RPC fault. All 10-22 work done at 13:00; waited. Next: fight+build 10-23, goods-quote ~10-29, convert ~11-01. Env fault ~89th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)

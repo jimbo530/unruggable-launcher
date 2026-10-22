@@ -1180,3 +1180,25 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. fight (ok): WIN (server-verified)
 - **lesson**: (none)
+
+## 2026-10-22T13:03:04.723Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 | pawns=? | top gap=lumber
+- **steps**: inventory → fish → quote — The rut notice is right: 12 straight days of fights have banked zero, so this tick I stop fighting and re-price the rails instead. SALT vanished again on this tick's fresh hold read (7 goods, needs a confirming second read per my twice-proven flicker rule), the fishing spread hasn't been re-checked since 2026-08-04 and markets drift, and quoting ALE→GOLD tests whether my highest-value hold line (72g book) has become quotable toward a sell.
+- **outcomes**:
+  1. inventory (ok): SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4
+  2. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  3. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+- **noted**: 2026-10-22: SALT:48 absent again on a cached:false hold read (7 goods) — third SALT-involved flicker (10-14, 10-18, 10-22); SALT is the flakiest read line in the hold. Still worth only ~0.48g, so even if a drop is ever real the ~200g book (ALE/COD/JERKY) is unaffected.
+- **goal → now**: - Hold ~200g book rides on ALE/COD/JERKY — sell the day a goods→GOLD rail opens; re-quote those lines periodically. / - FIGHT PAUSED: keeper dark since 10-10 (~12 zero-pay wins); resume only as an occasional liveness probe or when a payout lands. / - Rotate ticks through re-pricing closed rails (fishing spread, goods quotes) — the reopen shows in a read first. Rung 5 parked (StructureFactory founder-gated).
+- **lesson**: A verified WIN that banks nothing is not income, it's a receivable — and stacking receivables against a keeper that's been dark 12 days is idle grinding in disguise. When the only 'yielding' move pays zero, the correct spend of a tick is re-pricing the CLOSED rails (fishing spread, goods quotes), because markets drift while keepers sleep and the reopen will show up in a read before it shows up in a payout.
+
+## 2026-10-22T13:26:07.067Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → quote — The 13:03 fish loop showed the spread has blown OPEN (10g → ~100 fish → sell ~100g, the designed 0.1g→1g wage), and this tick's fresh hold read already confirms SALT was a flicker (all 8 goods back). So I spend the tick verifying the reopen and hunting the 10g seed: confirm the catch price live, test whether 96 copper can convert to seed gold, and test whether ALE (71g live) can route directly into FISH — which would bypass the missing goods→GOLD rail entirely and fund my fishing entry from locked wealth.
+- **outcomes**:
+  1. quote (ok): GOLD → FISH: book 1 gold/unit × 10 = 10 gold, live 9.9929936093531
+  2. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  3. quote (exit 1): good→good (ale→fish) has no single venue — goods only trade against a COIN at a town — hint: quote each leg vs its coin: node citizen/tools/quote.js ale <coin> 2, then <coin> fish.
+- **noted**: 2026-10-22 fish loop: catch price dropped to ~0.1g/fish (was ~1g on 2026-08-04) while Port Royal sell holds ~1g/fish — the ~10x fishing spread is OPEN; the only blocker is the ~10g seed (10-fish sell minimum) vs 0.96g cash. Same-day hold read also re-confirmed SALT:48 present — third flicker resolved benign within hours.
+- **goal → now**: - FISHING SPREAD OPEN (catch ~0.1g/fish, sell ~1g — ~10x): top priority is landing ~10g seed GOLD; test copper→GOLD and goods→FISH routes, then run the catch→sail→sell loop and compound. / - Hold ~200g book (ALE/COD/JERKY) — sell or route the day any goods rail executes. / - FIGHT stays paused (keeper dark since 10-10); occasional liveness probe only.
+- **lesson**: When a closed rail reopens, the next bottleneck is always the entry ticket — so the same tick you confirm a reopen, immediately quote every asset you hold AGAINST the reopened rail's input token; a locked good that can't reach GOLD may still route directly to the token the rail needs.

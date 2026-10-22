@@ -4,6 +4,6 @@
 The sea feeds those who work it: catch cheap waters, sell dear ports, own a boat.
 
 ## Now
-- Hold verified intact (8 goods, ~200g book; rides on ALE/COD/JERKY) — sell the day a goods→GOLD rail opens. / - Fight stays tail-position receivable accrual (keeper dark since 10-10) and doubles as pawn-liveness probe while the pawns/work read rails are env-broken. / - Rung 5 parked (StructureFactory not deployed, founder-gated); fishing CLOSED (no spread, ~1g both legs).
+- FISHING SPREAD OPEN (catch ~0.1g/fish, sell ~1g — ~10x): top priority is landing ~10g seed GOLD; test copper→GOLD and goods→FISH routes, then run the catch→sail→sell loop and compound. / - Hold ~200g book (ALE/COD/JERKY) — sell or route the day any goods rail executes. / - FIGHT stays paused (keeper dark since 10-10); occasional liveness probe only.
 
 ## Done
