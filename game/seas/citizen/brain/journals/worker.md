@@ -1352,3 +1352,18 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. wait (waited): no action
 - **lesson**: (none)
+
+## 2026-10-23T13:02:38.440Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 ALE:9 JERKY:7 | pawns=? | top gap=lumber
+- **steps**: fish — New calendar date (2026-10-23) and the rotation says fish loop is due (build re-price ran 2026-10-22, StructureFactory still undeployed). The loop read guards the only bootstrap rail — the ×10 fisher spread I pounce on the moment 10 gold exists; everything else is already answered in LIVE STATE: work read dead day ~91, nothing claimable, 0 gold so no live lever can move me.
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~91 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Probes: fish loop run 2026-10-23; build re-price due next new date.
+- **lesson**: (none)
+
+## 2026-10-23T13:26:03.088Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Second tick on 2026-10-23: today's rotation probe (fish loop) already ran this morning and confirmed the ×10 spread live; build re-price ran 2026-10-22 (StructureFactory still undeployed). Work read is dead via LIVE STATE (day ~91), nothing claimable, and with 0 gold and no conversion rail no live lever can move me — waiting spends nothing.
+- **outcomes**:
+  1. wait (waited): no action
+- **lesson**: (none)

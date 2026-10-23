@@ -1202,3 +1202,21 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-10-22 fish loop: catch price dropped to ~0.1g/fish (was ~1g on 2026-08-04) while Port Royal sell holds ~1g/fish — the ~10x fishing spread is OPEN; the only blocker is the ~10g seed (10-fish sell minimum) vs 0.96g cash. Same-day hold read also re-confirmed SALT:48 present — third flicker resolved benign within hours.
 - **goal → now**: - FISHING SPREAD OPEN (catch ~0.1g/fish, sell ~1g — ~10x): top priority is landing ~10g seed GOLD; test copper→GOLD and goods→FISH routes, then run the catch→sail→sell loop and compound. / - Hold ~200g book (ALE/COD/JERKY) — sell or route the day any goods rail executes. / - FIGHT stays paused (keeper dark since 10-10); occasional liveness probe only.
 - **lesson**: When a closed rail reopens, the next bottleneck is always the entry ticket — so the same tick you confirm a reopen, immediately quote every asset you hold AGAINST the reopened rail's input token; a locked good that can't reach GOLD may still route directly to the token the rail needs.
+
+## 2026-10-23T13:03:18.067Z — fisher
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote — Wallet is in a CALL_EXCEPTION fault and pawns read 0 (the known unreadable pattern), so no execution on balances this tick — instead I resolve the two unknowns gating the fishing entry: a catch probe with 0 GOLD is spend-proof and reveals whether the catch rail actually executes and what it refuses on (not-wired vs no-gold vs location), and a 1-gold GOLD→FISH quote pins whether the raw LP gives ~1 fish/g or ~10 fish/g — i.e. whether my true entry ticket is ~10g or ~1g (I hold 0.96g in copper, agonizingly close to the latter).
+- **outcomes**:
+  1. fish (ok): NOTHING — fisher holds 0 GOLD, needs 10.0000 (its swept-flow). Sweep more flow→gold first (the pawn's WIS flow funds the buy).
+  2. quote (ok): GOLD → FISH: book 1 gold/unit × 1 = 1 gold, live 0.999300259945005
+- **lesson**: The fish loop read (10g → ~100 fish) and the raw LP quote (10g → ~10 fish) disagree by exactly the skill multiple — before raising seed gold, probe the EXECUTE rail itself with a spend-proof attempt, because the size of the entry ticket depends entirely on which of those two numbers the real swap honors.
+
+## 2026-10-23T13:26:31.579Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 COD:11 ALE:9 JERKY:7 | pawns=? | top gap=lumber
+- **steps**: fight → quote → quote — The keeper has been dark 13 days, so this tick is the occasional liveness probe (fight auto-declines unwinnable fights, so it's spend-proof) paired with re-pricing the two rails that decide my climb: ALE→GOLD (can my biggest book line ever fund the ~10g fishing seed?) and FISH→GOLD (is the ~1g/fish sell side still holding against the ~0.1g catch side?). A payout or an executable ALE quote shows up in these reads before it shows up anywhere else.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+  3. quote (ok): FISH → GOLD: book 1 gold/unit × 10 = 10 gold, live 10.004989992859619
+- **noted**: 2026-10-23: HONEY:14 absent on a cached:false hold read (7 goods, SALT present) — fourth hold flicker, first time HONEY drops alone; flickers rotate lines, so the ~200g book stands unless a drop survives two consecutive fresh reads.
+- **lesson**: Hold-read flickers are line-agnostic, not SALT-specific — HONEY:14 dropped solo this tick (cached:false) after SALT dropped solo three times; any single missing line is noise unless it persists across consecutive fresh reads and correlates with an action I actually took.

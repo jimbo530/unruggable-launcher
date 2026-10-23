@@ -4,6 +4,6 @@
 From one pawn to a fighting company: win, loot, gear up, take harder fights.
 
 ## Now
-Mode: fight every 2-3 ticks as the loot-keeper probe (copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~91g hold → ALE 71.35g first sale) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Rotation exhausted 10-13→10-16; hold confirmed full 8 goods 10-18. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+Mode: fight every 2-3 ticks as the loot-keeper probe (next due 10-24; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~91g hold → ALE 71.35g first sale) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Hold artifact watch: SALT dropped again 10-23, tiebreaker re-read run. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
 
 ## Done

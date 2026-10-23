@@ -1130,3 +1130,11 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **goal → now**: - WATCH-AND-WAIT: payout keeper still off; weekly fight probe due in ~2 days (2026-10-24) — diff copper 95 + full 8-good hold baseline (SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4, last full confirm 10-21; 10-22 read dropped SALT = known subset noise). / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
 - **lesson**: (none)
+
+## 2026-10-23T13:04:57.096Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Nothing flipped: copper still frozen at 95, claimable 0, lumber remains the only 'actionable' gap (confirmed not-executable), and the fresh hold read matches the full 8-good baseline exactly (SALT:47 back in view — subset noise self-healed as expected). The weekly fight probe is due tomorrow (~2026-10-24), so the disciplined move is to spend nothing and run the probe next tick.
+- **outcomes**:
+  1. wait (waited): no action
+- **goal → now**: - WATCH-AND-WAIT: payout keeper still off; weekly fight probe due TOMORROW (2026-10-24) — run bilge-rats and diff copper 95 + full 8-good hold baseline (SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4, full confirm 10-23). / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
+- **lesson**: (none)
