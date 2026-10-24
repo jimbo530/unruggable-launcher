@@ -1881,3 +1881,20 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **noted**: As of 2026-10-23T13:25 gold=76161, copper=199. Hold read shows a minor flicker (APPLE:39 absent, rest full incl. gems) — known rotating RPC fault, no escalation. All 10-23 dailies done at 13:00; waited this tick. Next: fight+build 10-24, goods-quote ~10-29, convert ~11-01. Env fault ~90th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
 - **lesson**: (none)
+
+## 2026-10-24T13:00:01.840Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — The 10-24 dailies are due: the fight is the only live earner (still watching for the loot keeper to relight since 07-12), and the build LIST probe checks whether the StructureFactory sink for my ~76k idle GOLD has deployed. Live state already shows claimable 0 (era drained) and hold near-full, so nothing richer is available; goods-quote waits for ~10-29 and convert ~11-01.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-10-24T13:00 gold=76161, copper=199, hold near-full (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 EMERALD:1; AMETHYST absent — known gem flicker). Claimable fresh-read 0 (era drained). 10-24 fight+build dailies fired this tick. Next: goods-quote ~10-29, convert ~11-01. Env fault ~91st day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)
+
+## 2026-10-24T13:25:17.126Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — All 10-24 scheduled work (fight WIN, build LIST DRY) completed at 13:00 and claimable stays 0 — the era is drained. Nothing is due until goods-quote ~10-29 and convert ~11-01, so the paced move is to wait.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-10-24T13:25 gold=76161, copper=199, hold FULL incl. both gems (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1) — the 13:00 AMETHYST flicker resolved within the tick. All 10-24 dailies done at 13:00; waited. Next: fight+build 10-25, goods-quote ~10-29, convert ~11-01. Env fault ~91st day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)

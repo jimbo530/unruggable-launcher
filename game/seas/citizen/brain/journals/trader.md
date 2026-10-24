@@ -1138,3 +1138,13 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **goal → now**: - WATCH-AND-WAIT: payout keeper still off; weekly fight probe due TOMORROW (2026-10-24) — run bilge-rats and diff copper 95 + full 8-good hold baseline (SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4, full confirm 10-23). / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
 - **lesson**: (none)
+
+## 2026-10-24T13:04:25.568Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → wallet → inventory — The weekly fight probe is due today: run bilge-rats with Black Tide (auto-declines if unfavored, so no risk to my one pawn), then immediately diff copper against the 95 baseline and the full 8-good hold against the 10-23 confirm to see if the payout keeper has come back on. A win that banks anything is the ACT signal my goal has been waiting for.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  3. inventory (ok): SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4
+- **goal → now**: - WATCH-AND-WAIT: fight probe run 2026-10-24 — record verdict (copper vs 95, hold vs SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4); if nothing banked, next weekly probe ~2026-10-31. / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
+- **lesson**: (none)

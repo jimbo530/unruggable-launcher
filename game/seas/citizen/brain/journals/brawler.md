@@ -1235,3 +1235,12 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   1. inventory (ok): SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4
 - **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (next due 10-24; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~91g hold → ALE 71.35g first sale) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Hold artifact watch: SALT dropped again 10-23, tiebreaker re-read run. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
 - **lesson**: SALT:49 is now the only good to drop TWICE in single-good dropouts (10-17 and 10-23) — the read artifacts may not be uniformly random across goods, so recurring-dropout goods deserve the tiebreaker re-read even when the shape looks familiar.
+
+## 2026-10-24T13:01:33.873Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 COD:11 ALE:9 JERKY:7 | pawns=? | top gap=lumber
+- **steps**: inventory → fight — This tick's hold read dropped 3 goods (APPLE, HONEY, CINNAMON) — per my tiebreaker rule I force a same-tick fresh re-read before treating anything as lost. Fight is due today (10-24, last attempt 10-22) and remains my only live earner plus the standing loot-keeper probe; it auto-declines unwinnable fights so hard limits hold.
+- **outcomes**:
+  1. inventory (ok): SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4
+  2. fight (ok): WIN (server-verified)
+- **flaw filed**: hold-read instability persists: 10-24 tick read dropped APPLE:19, HONEY:14, CINNAMON:4 (3 of 8 goods) — fifth distinct dropout event since 10-17; the inventory rail still returns a different hold on most fresh reads, forcing a tiebreaker re-read nearly every tick.
+- **lesson**: The dropout artifact family now includes an APPLE+HONEY+CINNAMON (3-good) shape on 10-24 — the same two goods from the 10-20 dropout (APPLE+HONEY) recur together, supporting the pattern that dropouts cluster on specific goods rather than being uniformly random.

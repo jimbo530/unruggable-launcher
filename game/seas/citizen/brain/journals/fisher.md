@@ -1220,3 +1220,12 @@ _The continuous memory of this bot. Each tick appends one entry._
   3. quote (ok): FISH → GOLD: book 1 gold/unit × 10 = 10 gold, live 10.004989992859619
 - **noted**: 2026-10-23: HONEY:14 absent on a cached:false hold read (7 goods, SALT present) — fourth hold flicker, first time HONEY drops alone; flickers rotate lines, so the ~200g book stands unless a drop survives two consecutive fresh reads.
 - **lesson**: Hold-read flickers are line-agnostic, not SALT-specific — HONEY:14 dropped solo this tick (cached:false) after SALT dropped solo three times; any single missing line is noise unless it persists across consecutive fresh reads and correlates with an action I actually took.
+
+## 2026-10-24T13:03:02.001Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote — All 8 goods are back (HONEY flicker resolved benign) and nothing is claimable, so the one unexplored route toward the ~10g fishing seed is whether FISH can be bought directly with COPPER — my only liquid coin (96c). If a copper→FISH leg quotes, it changes the entry math; if it refuses, I've confirmed the seed must arrive as GOLD and can stop probing coin legs.
+- **outcomes**:
+  1. quote (ok): tokenIn=fish yourLocation=8003 error="FISH" is priced in GOLD here, not COPPER — its posted book price is 1 gold per unit
+- **noted**: 2026-10-24: HONEY:14 and all 8 goods present again on a cached:false read — fifth hold flicker (SALT x3, multi-line x1, HONEY x1) resolved benign; the flicker pattern is now 5-for-5 harmless and the ~200g book valuation stands without needing re-verification each time a single line drops.
+- **flaw filed**: work read down on missing env: citizen/tools/work.js throws 'set ALCHEMY_NFT_BASE env' at line 40 before any read — the entire jobs/wage picture is unreadable harness-side (config fault, not chain fault) until the env var is set.
+- **lesson**: Read-rail failures come in two distinct shapes: an instant env/config stack-trace (like work.js throwing on missing ALCHEMY_NFT_BASE) is a harness fault that no amount of waiting fixes, while a CALL_EXCEPTION is chain weather that usually clears — triage the error shape before deciding whether to retry next tick or file a flaw.
