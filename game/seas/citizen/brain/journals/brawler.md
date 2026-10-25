@@ -1244,3 +1244,12 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   2. fight (ok): WIN (server-verified)
 - **flaw filed**: hold-read instability persists: 10-24 tick read dropped APPLE:19, HONEY:14, CINNAMON:4 (3 of 8 goods) — fifth distinct dropout event since 10-17; the inventory rail still returns a different hold on most fresh reads, forcing a tiebreaker re-read nearly every tick.
 - **lesson**: The dropout artifact family now includes an APPLE+HONEY+CINNAMON (3-good) shape on 10-24 — the same two goods from the 10-20 dropout (APPLE+HONEY) recur together, supporting the pattern that dropouts cluster on specific goods rather than being uniformly random.
+
+## 2026-10-25T13:01:36.162Z — brawler
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → quote — Fight is not due (WIN 10-24, cadence 2-3 ticks → next 10-26/27) and this tick's cached:false hold read is already FULL — no tiebreaker needed. So I retry the failed wallet read (known flaky-RPC family, hint says retry) to confirm copper/gas, and refresh the ALE→GOLD quote to verify my 71.35g first-sale price still holds while I wait on the sell-execute rail (flaw 10-10).
+- **outcomes**:
+  1. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+  2. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 10-24, next due 10-26/27; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~91g hold → ALE 71.35g first sale) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Between fights: re-verify the ALE quote and wallet. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: Not every tick needs a tiebreaker: 10-25's first fresh hold read returned all 8 goods clean, the first no-dropout first-read since 10-22 — the dropout artifact comes in bursts with clean ticks between, so only force the re-read when a good is actually missing.
