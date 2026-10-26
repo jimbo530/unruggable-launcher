@@ -1237,3 +1237,12 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. quote (exit 1): good→good (ale→fish) has no single venue — goods only trade against a COIN at a town — hint: quote each leg vs its coin: node citizen/tools/quote.js ale <coin> 9, then <coin> fish.
 - **noted**: 2026-10-25: pawns read showed myPawnCount=0 while wallet read was fully healthy (copper=96) — second time this pattern appears (first 10-18); zero-pawn reads flicker even WITHOUT a wallet CALL_EXCEPTION, so a healthy wallet no longer validates a zero-pawn read.
 - **lesson**: The fishing entry ticket is denominated in FISH (10-fish sell minimum), not GOLD — so any direct goods→FISH route would make the ~10g seed requirement irrelevant; probe input-token alternatives against the REAL gate (FISH count) before grinding for the assumed one (GOLD).
+
+## 2026-10-26T13:03:01.344Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 | pawns=? | top gap=lumber
+- **steps**: quote → fight — My goal names copper→GOLD as an untested seed route — last tick confirmed goods only trade vs a coin, so whether my one liquid asset (96 copper) interconverts to GOLD is the remaining unknown leg of the ALE→GOLD→FISH path. The fight is the paced liveness probe (last one 10-23, spend-proof via auto-decline) to catch the moment the loot keeper relights.
+- **outcomes**:
+  1. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  2. fight (ok): WIN (server-verified)
+- **noted**: 2026-10-26: RATIONS:28 absent on a cached:false hold read (7 goods) — sixth hold flicker, first RATIONS solo drop; benign per the 5-for-5 pattern, ~200g book (ALE/COD/JERKY all present) stands.
+- **lesson**: RATIONS:28 is the line absent this tick (cached:false, 7 goods) — the flicker rotation has now hit four distinct lines (SALT x3, HONEY, multi-line, RATIONS), confirming the fault is in the read layer itself, not any specific good's ledger; no single-line absence will ever warrant action.

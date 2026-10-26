@@ -1156,3 +1156,12 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **goal → now**: - WATCH-AND-WAIT: 10-24 fight probe VERDICT = nothing banked (WIN verified, copper froze at 95, hold unchanged vs SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4) — next weekly probe ~2026-10-31. / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
 - **lesson**: (none)
+
+## 2026-10-26T13:04:07.195Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4 | pawns=? | top gap=lumber
+- **steps**: wallet → inventory — Nothing flipped, but this tick's sensors are degraded: the wallet read failed at the RPC level (CALL_EXCEPTION) and the hold read dropped SALT:47 and RATIONS:28 — the exact subset-noise pattern my notes say needs a second confirming read before trusting. Two free reads re-confirm the copper-95 and 8-good baselines so the watch-and-wait verdict stands on real data; next fight probe stays ~2026-10-31.
+- **outcomes**:
+  1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  2. inventory (ok): SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4
+- **goal → now**: - WATCH-AND-WAIT: next weekly fight probe ~2026-10-31 (10-24 probe banked nothing). This tick: re-confirm baselines (copper 95 + 8-good hold SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4) after RPC/sensor noise. / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
+- **lesson**: The live-state wallet read can fail wholesale with 'missing revert data (CALL_EXCEPTION)' on a flaky RPC — when it does, the tick has NO copper confirmation and a same-tick wallet retry is the cheap fix before logging any baseline verdict.
