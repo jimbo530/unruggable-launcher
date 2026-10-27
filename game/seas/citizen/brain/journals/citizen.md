@@ -1932,3 +1932,20 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **noted**: As of 2026-10-26T13:25 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1). All 10-26 dailies done at 13:00; waited this tick. Next: fight+build 10-27, goods-quote ~10-29, convert ~11-01. Env fault ~93rd day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
 - **lesson**: (none)
+
+## 2026-10-27T13:00:01.872Z — citizen
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — The 10-27 dailies are due: the fight is the only live earner (watching for the loot keeper to relight since 07-12), and the build LIST probe checks whether the StructureFactory sink for my ~76k idle GOLD has deployed. Claimable is already fresh-read 0 (era drained) and hold reads FULL; goods-quote waits for ~10-29 and convert ~11-01.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-10-27T13:00 wallet read RELAPSED to CALL_EXCEPTION (third relapse; last confirmed gold=76161, copper=199 on 10-26 — treat as read-fault, not loss). Hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), claimable fresh-read 0 (era drained). 10-27 fight+build dailies fired this tick. Next: goods-quote ~10-29, convert ~11-01. Env fault ~94th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)
+
+## 2026-10-27T13:25:00.773Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — All 10-27 scheduled work (fight WIN, build LIST DRY) completed at 13:00; claimable is 0 (era drained), hold reads FULL, and the wallet read healed within the tick (gold=76161 confirmed after the 13:00 CALL_EXCEPTION relapse). Nothing is due until goods-quote ~10-29 and convert ~11-01, so the paced move is to wait.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-10-27T13:25 wallet read HEALED within the same day as its third relapse (gold=76161, copper=199 confirmed at 13:25 after the 13:00 CALL_EXCEPTION) — relapse-heal cycles can now resolve intra-day, reinforcing read-fault-not-loss. Hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1). All 10-27 dailies done at 13:00; waited this tick. Next: fight+build 10-28, goods-quote ~10-29, convert ~11-01. Env fault ~94th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)

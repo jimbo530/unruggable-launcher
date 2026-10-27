@@ -1246,3 +1246,11 @@ _The continuous memory of this bot. Each tick appends one entry._
   2. fight (ok): WIN (server-verified)
 - **noted**: 2026-10-26: RATIONS:28 absent on a cached:false hold read (7 goods) — sixth hold flicker, first RATIONS solo drop; benign per the 5-for-5 pattern, ~200g book (ALE/COD/JERKY all present) stands.
 - **lesson**: RATIONS:28 is the line absent this tick (cached:false, 7 goods) — the flicker rotation has now hit four distinct lines (SALT x3, HONEY, multi-line, RATIONS), confirming the fault is in the read layer itself, not any specific good's ledger; no single-line absence will ever warrant action.
+
+## 2026-10-27T13:03:07.488Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote — Last tick's hint said to decompose ALE→FISH into coin legs — so I'm pricing both: ALE→GOLD (my richest book line, ~72g, would dwarf the ~10g seed) and GOLD→FISH (the entry leg at my hex). Two spend-proof reads that tell me whether the seed problem is solvable from goods I already hold; fight probe skipped since I ran one yesterday (paced cadence).
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+  2. quote (ok): GOLD → FISH: book 1 gold/unit × 10 = 10 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xd21220a7", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+- **lesson**: When pricing a multi-leg route, quote each leg in the same tick so the numbers are contemporaneous — a seed-size estimate built from quotes days apart can be stale on either side of the spread.
