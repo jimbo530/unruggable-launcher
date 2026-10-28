@@ -1278,3 +1278,12 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
 - **outcomes**:
   1. quote (ok): CINNAMON → GOLD: book 1 gold/unit × 4 = 4 gold, live 4.103821994085213
 - **lesson**: Ticks can land twice in one day (10-27 at 13:01 and 13:25) — pace the fight cadence by last-WIN date, not by tick count, or a double-tick day would trigger an early unneeded fight.
+
+## 2026-10-28T13:01:52.402Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → quote — Fight is due (last WIN 10-26, cadence 2-3 ticks → 10-28/29) and remains my only live earner plus the standing loot-keeper probe; it auto-declines unwinnable fights so hard limits hold. Hold read is already FULL this tick, so the second step just re-verifies the ALE→GOLD 71.35g first-sale quote while waiting on the sell-execute rail (flaw 10-10).
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last fight 10-28; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~91g hold → ALE 71.35g first sale) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Between fights: refresh fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: (none)

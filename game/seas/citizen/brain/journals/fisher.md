@@ -1254,3 +1254,10 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
   2. quote (ok): GOLD → FISH: book 1 gold/unit × 10 = 10 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xd21220a7", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
 - **lesson**: When pricing a multi-leg route, quote each leg in the same tick so the numbers are contemporaneous — a seed-size estimate built from quotes days apart can be stale on either side of the spread.
+
+## 2026-10-28T13:03:06.606Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → fight — Yesterday's GOLD→FISH live quote died on a CALL_EXCEPTION; the fish loop read bundles supply, skill, projected catch cost AND Port Royal sell value in one contemporaneous read — exactly the both-legs-same-tick pricing my last lesson demanded, confirming whether the ~10x spread still stands. The fight is the paced liveness probe (last 10-26, spend-proof via auto-decline) to catch the loot keeper relighting — it's still my only route to seed GOLD since goods have no execution rail.
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xd21220a7", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **lesson**: When one leg of a route quote fails on chain weather, check whether a bundled read (like fish loop) prices the whole route in a single call — one read rail can be healthy while another flickers, and the bundle guarantees contemporaneous legs for free.
