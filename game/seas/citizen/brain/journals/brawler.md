@@ -1287,3 +1287,10 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   2. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
 - **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last fight 10-28; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~91g hold → ALE 71.35g first sale) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Between fights: refresh fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
 - **lesson**: (none)
+
+## 2026-10-29T13:01:15.698Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote — Fight is not due (WIN 10-28, cadence 2-3 ticks → next 10-30/31), and this tick's hold read is already FULL (8 goods, clean). So I use the off-tick per my standing mode: refresh the fish-loop projection (the ~10x number that makes flaw 10-10 the bottleneck) and re-verify the ALE→GOLD 71.35g first-sale quote while waiting on the sell-execute rail.
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x24a9d853", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **lesson**: (none)

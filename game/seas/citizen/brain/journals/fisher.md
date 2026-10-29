@@ -1261,3 +1261,10 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xd21220a7", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
 - **lesson**: When one leg of a route quote fails on chain weather, check whether a bundled read (like fish loop) prices the whole route in a single call — one read rail can be healthy while another flickers, and the bundle guarantees contemporaneous legs for free.
+
+## 2026-10-29T13:02:16.467Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → fight — Yesterday's fish-loop bundle died on a CALL_EXCEPTION, which pattern-matches the daily chain-weather flickers, so retry the one read that prices catch and sell contemporaneously — it's the go/no-go number for the open ~10x spread. The fight is the paced liveness probe (last confirmed WIN 10-26, spend-proof via auto-decline) and still my only route to seed GOLD while goods have no execution rail.
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x516f279e", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **lesson**: Apply the wallet-flicker rule to action-rail reads too: one CALL_EXCEPTION on the ocean-LP read is weather, retry next tick — only a multi-day failure streak means the fishing read rail actually regressed.

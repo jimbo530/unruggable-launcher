@@ -1444,3 +1444,19 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. wait (waited): no action
 - **lesson**: (none)
+
+## 2026-10-29T13:01:45.183Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish — New calendar date (2026-10-29) and the rotation says fish loop is due (build re-price ran 2026-10-28, StructureFactory still undeployed). The loop read guards the only bootstrap rail — the ×10 fisher spread I pounce on the moment 10 gold exists; LIVE STATE already covers the rest: work read dead day ~97, nothing claimable, 0 gold so no live lever can move me.
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~97 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Probes: fish loop run 2026-10-29; build re-price due next new date.
+- **lesson**: (none)
+
+## 2026-10-29T13:24:05.244Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Second tick of 2026-10-29: today's rotation probe (fish loop) already ran this morning confirming the ×10 spread live, and build re-price ran 2026-10-28 (StructureFactory still undeployed). LIVE STATE covers the rest — work read dead day ~97, nothing claimable, 0 gold so no live lever can move me — waiting spends nothing.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: 2026-10-29 fresh hold read (cached:false) showed ALL 8 seed goods exactly matching the 2026-07-06 seed list — the first fully-correct fresh hold since the 2026-10-16 phantom; hold reads may be stabilizing, but seed list stays the truth until several consecutive clean reads.
+- **lesson**: (none)
