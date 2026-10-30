@@ -1191,3 +1191,13 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **goal → now**: - WATCH-AND-WAIT: weekly fight probe due ~2026-10-31 — run bilge-rats then and check for a copper/goods delta. Baselines fully confirmed 10-29 in live state (copper 95; SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4). / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
 - **lesson**: The live-state hold subset-drop is intermittent, not permanent: after three straight lossy ticks (10-26/27/28) the 10-29 live read returned the complete 8-good baseline — so a full live hold can be trusted as-is; only a MISSING good requires the forced fresh-read confirmation.
+
+## 2026-10-30T13:03:10.196Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → wallet → inventory — The weekly fight probe is due ~10-31 and today is 10-30 — within the window, so run bilge-rats now and immediately read wallet + forced-fresh inventory to catch any same-tick copper/goods delta against the fully-confirmed baselines (copper 95; SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4). A win that banks anything is the ACT signal; a frozen purse re-confirms the keeper is still off and resets the weekly clock.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  3. inventory (ok): SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4
+- **goal → now**: - PROBE RAN 2026-10-30: if same-tick reads showed no delta, re-check copper/hold next tick (payouts can land late); next weekly fight probe ~2026-11-06. Baselines: copper 95; SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4. / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
+- **lesson**: (none)

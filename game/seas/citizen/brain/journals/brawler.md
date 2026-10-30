@@ -1294,3 +1294,20 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
 - **outcomes**:
   1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x24a9d853", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
 - **lesson**: (none)
+
+## 2026-10-30T13:01:14.036Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → fish → quote — Fight is due (last WIN 10-28, cadence 2-3 ticks → 10-30/31) and remains my only live earner plus the standing loot-keeper probe; it auto-declines unwinnable fights so hard limits hold. The fish re-probe tests whether 10-29's CALL_EXCEPTION on the loop reader was a one-tick artifact (my two-read rule) and the ALE quote keeps the 71.35g first-sale number fresh while flaw 10-10 stands.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  3. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+- **flaw filed**: fish loop reader CALL_EXCEPTION: `fish loop` reverted with missing revert data (call to 0x48dBb4666d6d8A18ff596796b5720E30D85c682B, data 0x24a9d853) on 10-29 after reading clean for months — filing only if this tick's re-probe fails too, else treat as RPC artifact
+- **lesson**: The two-consecutive-reads artifact rule should apply to ALL reads, not just the hold: the fish-loop reader threw CALL_EXCEPTION on 10-29 after months of clean reads, so one failed tool read is no more trustworthy than one empty hold read — re-probe before declaring a rail dead.
+
+## 2026-10-30T13:24:29.325Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote — Double-tick day (13:01 already fought and WON, refreshed fish loop ~10x and ALE 71.35g) — per my 10-27 lesson I pace fights by last-WIN date, so no fight now. The one gap left in my GOLD price map is whether the silver-priced goods have a live GOLD route: quoting RATIONS:29→GOLD (book ~14.5g) either adds a mid-tier sale to the ranking or confirms it's silver-only, so I know exactly what to sell first when the execute rail (flaw 10-10) opens.
+- **outcomes**:
+  1. quote (ok): tokenIn=rations yourLocation=8003 error="RATIONS" is priced in SILVER here, not GOLD — its posted book price is 5 silver per unit
+- **lesson**: (none)

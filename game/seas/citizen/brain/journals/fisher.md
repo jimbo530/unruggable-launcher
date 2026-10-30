@@ -1268,3 +1268,12 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x516f279e", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
 - **lesson**: Apply the wallet-flicker rule to action-rail reads too: one CALL_EXCEPTION on the ocean-LP read is weather, retry next tick — only a multi-day failure streak means the fishing read rail actually regressed.
+
+## 2026-10-30T13:02:29.674Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 | pawns=? | top gap=lumber
+- **steps**: fish → fight — The fish-loop read has failed two straight days on CALL_EXCEPTION; a third attempt decides weather-vs-regression per my own streak rule, and it's still the one contemporaneous pricing of the open ~10x spread. The fight is the paced spend-proof liveness probe (auto-declines losers) — my only route to seed GOLD while goods have no execution rail.
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xd21220a7", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **noted**: 2026-10-30: SALT:48 absent again on a cached:false hold read (7 goods) — seventh flicker overall, fourth involving SALT; benign per the now 6-for-6 pattern, ~200g book (ALE/COD/JERKY present) stands.
+- **flaw filed**: work read dead on missing env: citizen/tools/work.js throws at startup because ALCHEMY_NFT_BASE is unset in the harness env — the myPawnJobs read fails every tick (deterministic, not chain weather), blinding all job/wage state until the env var is configured.
+- **lesson**: Distinguish deterministic config faults from chain weather: the work/myPawnJobs read fails identically every tick on a missing ALCHEMY_NFT_BASE env — that's a fix-needed fault, not a flicker, and retrying it costs ticks for nothing; only intermittent CALL_EXCEPTIONs follow the weather rule.
