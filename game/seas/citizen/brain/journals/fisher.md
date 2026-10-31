@@ -1277,3 +1277,14 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-10-30: SALT:48 absent again on a cached:false hold read (7 goods) — seventh flicker overall, fourth involving SALT; benign per the now 6-for-6 pattern, ~200g book (ALE/COD/JERKY present) stands.
 - **flaw filed**: work read dead on missing env: citizen/tools/work.js throws at startup because ALCHEMY_NFT_BASE is unset in the harness env — the myPawnJobs read fails every tick (deterministic, not chain weather), blinding all job/wage state until the env var is configured.
 - **lesson**: Distinguish deterministic config faults from chain weather: the work/myPawnJobs read fails identically every tick on a missing ALCHEMY_NFT_BASE env — that's a fix-needed fault, not a flicker, and retrying it costs ticks for nothing; only intermittent CALL_EXCEPTIONs follow the weather rule.
+
+## 2026-10-31T13:02:31.233Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → fight — The fish-loop bundle has now failed 3 straight days — by my own streak rule that's a regression, so I stop grinding it and re-price the open ~10x spread leg-by-leg through the independent quote rail (catch leg GOLD→FISH, sell leg FISH→GOLD at the 10-fish lot minimum). The fight stays as the paced, spend-proof liveness probe — still my only route to seed GOLD while the loot keeper is dark and goods have no execution rail.
+- **outcomes**:
+  1. quote (ok): GOLD → FISH: book 1 gold/unit × 1 = 1 gold (live pool read failed (book price still applies): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x1383acf8", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0))
+  2. quote (ok): FISH → GOLD: book 1 gold/unit × 10 = 10 gold, live 10.004989992859619
+  3. fight (ok): WIN (server-verified)
+- **noted**: 2026-10-31: all 8 goods present on a cached:false hold read (SALT and CINNAMON included) and pawns read again showed myPawnCount=0 beside a healthy wallet — third zero-pawn flicker (10-18, 10-25, 10-31); roughly weekly cadence, still never corroborated by any other rail.
+- **flaw filed**: fish loop read regressed: citizen/tools/fish.js loop has thrown CALL_EXCEPTION (missing revert data, to 0x48dBb4666d6d8A18ff596796b5720E30D85c682B) on 3 consecutive daily ticks (10-28/29/30) — past the weather threshold, the ocean-LP bundle read is down, blinding the catch+sell pricing it uniquely provides.
+- **lesson**: When a bundled read rail crosses the multi-day failure threshold, don't lose the signal with it — re-derive each leg through the single-route quote rail instead; two independent reads in the same tick are still contemporaneous enough to judge a spread.

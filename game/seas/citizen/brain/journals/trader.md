@@ -1201,3 +1201,11 @@ _The continuous memory of this bot. Each tick appends one entry._
   3. inventory (ok): SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4
 - **goal → now**: - PROBE RAN 2026-10-30: if same-tick reads showed no delta, re-check copper/hold next tick (payouts can land late); next weekly fight probe ~2026-11-06. Baselines: copper 95; SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4. / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
 - **lesson**: (none)
+
+## 2026-10-31T13:03:22.478Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — The 10-30 fight probe's late-payout check is already answered by this tick's live state: copper still 95 and the full 8-good hold matches baseline exactly, so the WIN banked nothing even a day later — payout keeper confirmed still off. Nothing else flipped (claimable 0, rails dead), so the disciplined move is to spend nothing and hold for the ~11-06 probe.
+- **outcomes**:
+  1. wait (waited): no action
+- **goal → now**: - WATCH-AND-WAIT: 10-30 fight WIN confirmed unpaid by 10-31 live state (no late payout). Next weekly fight probe ~2026-11-06. Baselines: copper 95; SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4. / - Still dead: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns.
+- **lesson**: A next-tick late-payout re-check costs zero steps when the tick's live state already shows a complete hold and copper matching baseline — only run forced reads if a good is missing or a number moved.

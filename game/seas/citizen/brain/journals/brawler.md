@@ -1311,3 +1311,11 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
 - **outcomes**:
   1. quote (ok): tokenIn=rations yourLocation=8003 error="RATIONS" is priced in SILVER here, not GOLD — its posted book price is 5 silver per unit
 - **lesson**: (none)
+
+## 2026-10-31T13:01:17.477Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote — Fight is not due (last WIN 10-30, cadence 2-3 ticks → next 11-01/02), and this tick's hold read is already FULL and fresh. CINNAMON:4 is the only good still missing from my GOLD price map (ALE 71.35 > COD 54.72 > JERKY 48.65 > APPLE 19.20; SALT/RATIONS/HONEY are copper/silver-priced), so one read-only quote completes the sell-priority ranking for the day the execute rail (flaw 10-10) opens.
+- **outcomes**:
+  1. quote (ok): CINNAMON → GOLD: book 1 gold/unit × 4 = 4 gold, live 4.103821994085213
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 10-30; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~91g hold → ALE 71.35g first sale) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Between fights: finish the GOLD price map (CINNAMON last), refresh fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: (none)
