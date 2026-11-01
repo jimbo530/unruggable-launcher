@@ -1288,3 +1288,12 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-10-31: all 8 goods present on a cached:false hold read (SALT and CINNAMON included) and pawns read again showed myPawnCount=0 beside a healthy wallet — third zero-pawn flicker (10-18, 10-25, 10-31); roughly weekly cadence, still never corroborated by any other rail.
 - **flaw filed**: fish loop read regressed: citizen/tools/fish.js loop has thrown CALL_EXCEPTION (missing revert data, to 0x48dBb4666d6d8A18ff596796b5720E30D85c682B) on 3 consecutive daily ticks (10-28/29/30) — past the weather threshold, the ocean-LP bundle read is down, blinding the catch+sell pricing it uniquely provides.
 - **lesson**: When a bundled read rail crosses the multi-day failure threshold, don't lose the signal with it — re-derive each leg through the single-route quote rail instead; two independent reads in the same tick are still contemporaneous enough to judge a spread.
+
+## 2026-11-01T13:02:28.947Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → quote — Fish-loop is a confirmed regression and I probed fight liveness just yesterday (WIN), so this tick goes to free read-only pricing of all three candidate seed routes from my goals: copper→GOLD (my 96 copper as seed), goods→FISH (can the ~200g locked book swap directly into sellable fish?), and the GOLD→FISH catch leg to see if the live ocean-LP read recovered and whether the ~10x spread still holds.
+- **outcomes**:
+  1. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  2. quote (exit 1): good→good (ale→fish) has no single venue — goods only trade against a COIN at a town — hint: quote each leg vs its coin: node citizen/tools/quote.js ale <coin> 9, then <coin> fish.
+- **noted**: 2026-11-01: zero-pawn flicker on consecutive days for the first time (10-31 and 11-01) — cadence shifted from roughly weekly to back-to-back; still uncorroborated by wallet (healthy, copper=96), hold (all 8 goods), or the fight rail (verified WIN 10-31).
+- **lesson**: A server-verified fight WIN is the strongest cross-check against a zero-pawn read: the pawn demonstrably fought yesterday, so today's myPawnCount=0 is definitionally a read fault, not a loss — a successful action on a rail beats any number of read-side flickers.

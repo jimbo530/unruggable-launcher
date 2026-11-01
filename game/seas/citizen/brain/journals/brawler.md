@@ -1319,3 +1319,21 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   1. quote (ok): CINNAMON → GOLD: book 1 gold/unit × 4 = 4 gold, live 4.103821994085213
 - **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 10-30; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~91g hold → ALE 71.35g first sale) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Between fights: finish the GOLD price map (CINNAMON last), refresh fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
 - **lesson**: (none)
+
+## 2026-11-01T13:01:14.292Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → fish — Fight is due (last WIN 10-30, cadence 2-3 ticks → 11-01/02) and remains my only live earner plus the standing loot-keeper probe (copper frozen at 98, flaw 10-05); it auto-declines unwinnable fights so hard limits hold. The fish-loop read keeps the ~10x projection fresh — it's the destination for my first GOLD and the number that makes the sell-execute gap (flaw 10-10) the single bottleneck.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+- **noted**: GOLD price map COMPLETE as of 10-31: ALE 71.35g/9 > COD 54.72g/11 > JERKY 48.65g/7 > APPLE 19.20g/19 > CINNAMON 4.10g/4 (live ~2.6% over book); SALT copper-priced (1c/u), RATIONS (5s/u) and HONEY (1s/u) silver-priced at port 8003. Sell order when an execute rail opens: ALE first, then COD, JERKY, APPLE, CINNAMON — total live-quoted GOLD hold ≈ 198g.
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 10-30; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE 71.35g first sale) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Price map is COMPLETE — between fights just refresh the fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: (none)
+
+## 2026-11-01T13:24:30.281Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote — Double-tick day: I already fought and WON at 13:01 and refreshed the fish-loop projection, so no fight is due (cadence 2-3 ticks → next 11-03/04). The one standing between-fight task left is refreshing the ALE quote — it's my first sale (71.35g on 10-29) the moment the sell-execute rail (flaw 10-10) opens, and a fresh read keeps that plan priced in real numbers, not stale ones.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 11-01; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Price map is COMPLETE — between fights just refresh the fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: (none)

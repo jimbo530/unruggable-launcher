@@ -1487,3 +1487,12 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-10-31 tick-open fresh hold read (cached:false) was another PHANTOM — 5 goods again but a DIFFERENT missing set (APPLE/HONEY/COD gone, vs APPLE/HONEY/ALE on 2026-10-30): the dropout varies read-to-read, confirming the flap is nondeterministic, not a stable corruption. Seed list (8 goods, 2026-07-06) stays the only hold truth.
 - **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~99 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Probes: fish loop run 2026-10-31; build re-price due next new date.
 - **lesson**: (none)
+
+## 2026-11-01T13:01:52.629Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish — New date (2026-11-01) and yesterday's fish loop probe died with a CALL_EXCEPTION flake — per my own rule, a rotation rung only counts as probed when it returns real data, so I retry the loop read before advancing to build. It guards my sole bootstrap rail (the ×10 fisher spread I pounce on the moment 10 gold exists); LIVE STATE covers the rest: work read dead day ~100, nothing claimable, 0 gold so no live lever can move me.
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x24a9d853", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **noted**: 2026-11-01 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — first clean read since the 2026-10-30/31 phantoms; the flap continues to alternate clean/phantom, so the 2026-07-06 seed list remains the hold truth until a long clean streak.
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~100 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Probes: fish loop retry 2026-11-01 (2026-10-31 run flaked); build re-price due next new date.
+- **lesson**: (none)

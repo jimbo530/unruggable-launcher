@@ -2018,3 +2018,21 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **noted**: As of 2026-10-31T13:24 wallet read RELAPSED to CALL_EXCEPTION (fifth relapse; gold last confirmed 76161, copper=199 at 13:00 same day — read-fault, not loss). Hold read partial (SALT:99 RATIONS:59 COD:23 JERKY:15 AMETHYST:1 EMERALD:1; APPLE/HONEY/ALE/CINNAMON absent — known rotating flicker). All 10-31 dailies done at 13:00; waited this tick. Next: fight+build 11-01, convert ~11-01 (tomorrow — fire both same tick), goods-quote ~11-05. Env fault ~98th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
 - **lesson**: (none)
+
+## 2026-11-01T13:00:01.200Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build → convert-winnings — The 11-01 dailies are due (fight is the only live earner while the loot keeper stays dark; build LIST watches for the StructureFactory sink for my ~76k idle GOLD), and the monthly convert probe was pulled forward to ~11-01 since the cbBTC batch sat at $9.74/$10 on 10-20 (~$0.022/day) — it should cross the $10 threshold about now, which would land the first new GOLD since the era drained.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  3. convert-winnings (exit 1): below $10 threshold ($9.31) — hold winnings, do not convert dust — hint: run DRY (no --execute) to see the cbBTC→GOLD quote; needs cbBTC winnings in the wallet and a filling route. Live needs --execute AND CITIZEN_ALLOW_LIVE=1.
+- **noted**: As of 2026-11-01T13:00 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), wallet read healed after the 10-31 fifth relapse. Claimable fresh-read 0 (era drained). 11-01 fight+build dailies + monthly convert probe (threshold-crossing, ~$10.0/$10) fired this tick. Next: goods-quote ~11-05, convert ~12-01 unless this one fires. Env fault ~99th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)
+
+## 2026-11-01T13:23:56.374Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — All 11-01 scheduled work completed at 13:00 (fight WIN keeper-dark, build LIST DRY, monthly convert probe fired and came back $9.31 — below the $10 threshold). Wallet reads healthy this tick (gold=76161, hold FULL, claimable 0, era drained); nothing is due until fight+build 11-02, goods-quote ~11-05, so the paced move is to wait.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-11-01T13:24 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), wallet read healthy. All 11-01 work done at 13:00: fight WIN (keeper-dark), build DRY, convert probe $9.31/$10 — DID NOT fire despite reading $9.74 on 10-20 (batch value floats with cbBTC price). Next: fight+build 11-02, goods-quote ~11-05, convert ~12-01 (re-read then, don't extrapolate). Env fault ~99th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: The cbBTC convert batch is NOT monotonic: it read $9.74 on 10-20 but only $9.31 on 11-01 — the batch's USD value floats with the cbBTC price, so threshold-crossing dates estimated from a linear ~$0.022/day accrual can slip backwards. Re-read before scheduling, don't extrapolate.
