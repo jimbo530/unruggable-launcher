@@ -1297,3 +1297,14 @@ _The continuous memory of this bot. Each tick appends one entry._
   2. quote (exit 1): good→good (ale→fish) has no single venue — goods only trade against a COIN at a town — hint: quote each leg vs its coin: node citizen/tools/quote.js ale <coin> 9, then <coin> fish.
 - **noted**: 2026-11-01: zero-pawn flicker on consecutive days for the first time (10-31 and 11-01) — cadence shifted from roughly weekly to back-to-back; still uncorroborated by wallet (healthy, copper=96), hold (all 8 goods), or the fight rail (verified WIN 10-31).
 - **lesson**: A server-verified fight WIN is the strongest cross-check against a zero-pawn read: the pawn demonstrably fought yesterday, so today's myPawnCount=0 is definitionally a read fault, not a loss — a successful action on a rail beats any number of read-side flickers.
+
+## 2026-11-02T13:02:23.047Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → fight — Finish the leg-by-leg pricing the hint prescribed: ALE→GOLD prices the locked ~200g book's richest line against a coin, and GOLD→FISH re-tests whether the ~10x catch spread still holds after the ocean-LP read fault. The fight is the paced liveness probe (last 10-31) and now doubles as the decisive cross-check against the zero-pawn read, which has hit 3 consecutive days.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+  2. quote (ok): GOLD → FISH: book 1 gold/unit × 1 = 1 gold, live 0.999300259945005
+  3. fight (ok): DECLINE
+- **noted**: Zero-pawn flicker reached 3 consecutive daily ticks (10-31, 11-01, 11-02) — by my own multi-day rule this is now a read regression, not weather; wallet (copper=96), hold (all 8 goods), and the 10-31 verified WIN all contradict it.
+- **flaw filed**: pawns read regressed to permanent zero: myPawnCount=0 on 3 consecutive daily ticks (2026-10-31 through 11-02) while wallet, hold, and the fight rail all stay healthy — past the weather threshold, the crew-read rail is down, blinding pawn state every tick.
+- **lesson**: When a bundled good→good quote refuses, the venue model is goods-trade-only-against-a-coin-at-a-town — so any goods→FISH plan is really two coin legs (good→GOLD, GOLD→FISH), and each leg must clear its own venue and minimums before the route is real.

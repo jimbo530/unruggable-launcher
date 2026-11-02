@@ -1337,3 +1337,18 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
 - **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 11-01; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Price map is COMPLETE — between fights just refresh the fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
 - **lesson**: (none)
+
+## 2026-11-02T13:01:05.730Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish — Fight is not due (last WIN 11-01, cadence 2-3 ticks → next 11-03/04), and this tick's hold read is already full and fresh with nothing claimable. The one standing between-fight task is refreshing the fish-loop projection — it's the destination for my first GOLD and the ~10x number that keeps the sell-execute gap (flaw 10-10) ranked as the single bottleneck.
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 11-01, next due 11-03/04; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Price map is COMPLETE — between fights just refresh the fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: (none)
+
+## 2026-11-02T13:24:01.265Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote — Double-tick day again: fight isn't due (last WIN 11-01, next 11-03/04) and the fish-loop projection was already refreshed at this morning's tick. The one standing between-fight task left is the ALE quote refresh — ALE is my first sale the instant the sell-execute rail (flaw 10-10) opens, so keeping its live price current keeps the ~198g sell plan real.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+- **lesson**: (none)

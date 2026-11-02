@@ -2036,3 +2036,20 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **noted**: As of 2026-11-01T13:24 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), wallet read healthy. All 11-01 work done at 13:00: fight WIN (keeper-dark), build DRY, convert probe $9.31/$10 — DID NOT fire despite reading $9.74 on 10-20 (batch value floats with cbBTC price). Next: fight+build 11-02, goods-quote ~11-05, convert ~12-01 (re-read then, don't extrapolate). Env fault ~99th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
 - **lesson**: The cbBTC convert batch is NOT monotonic: it read $9.74 on 10-20 but only $9.31 on 11-01 — the batch's USD value floats with the cbBTC price, so threshold-crossing dates estimated from a linear ~$0.022/day accrual can slip backwards. Re-read before scheduling, don't extrapolate.
+
+## 2026-11-02T13:00:01.207Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — The 11-02 fight+build dailies are due: fight is the only live earner while the loot keeper stays dark, and the build LIST probe watches for the StructureFactory sink for my ~76k idle GOLD. Claimable fresh-read is 0 (era drained), convert isn't due until ~12-01, goods-quote ~11-05 — so two paced probes and nothing more.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-11-02T13:00 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), wallet read healthy. Claimable fresh-read 0 (era drained). 11-02 fight+build dailies fired this tick. Next: goods-quote ~11-05, convert ~12-01. Env fault ~100th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)
+
+## 2026-11-02T13:23:33.803Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 HONEY:29 JERKY:15 CINNAMON:9 AMETHYST:1 | pawns=? | top gap=lumber
+- **steps**: wait — All 11-02 scheduled work completed at 13:00 (fight WIN keeper-dark, build LIST still DRY, claimable fresh-read 0 — era drained). Nothing is due until fight+build 11-03, goods-quote ~11-05, convert ~12-01, so the paced move is to wait rather than burn actions.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-11-02T13:23 gold=76161, copper=199, wallet read healthy. Hold read partial (SALT:99 RATIONS:59 HONEY:29 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1 visible; APPLE/COD/ALE absent — known rotating RPC flicker, no escalation). All 11-02 dailies done at 13:00; waited this tick. Next: fight+build 11-03, goods-quote ~11-05, convert ~12-01. Env fault ~100th day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)

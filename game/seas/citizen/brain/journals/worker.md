@@ -1496,3 +1496,22 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-11-01 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — first clean read since the 2026-10-30/31 phantoms; the flap continues to alternate clean/phantom, so the 2026-07-06 seed list remains the hold truth until a long clean streak.
 - **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~100 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Probes: fish loop retry 2026-11-01 (2026-10-31 run flaked); build re-price due next new date.
 - **lesson**: (none)
+
+## 2026-11-02T13:01:41.777Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → build — Fish loop has flaked twice (2026-10-31, 2026-11-01) with CALL_EXCEPTION — my rule says a rotation rung only counts when it returns real data, so retry once more; a third straight flake means re-parking the fish contract as DOWN like 2026-08-03. Build re-price is also due (last run 2026-10-18) and both are zero-cost reads, so clearing the rotation backlog in one tick costs nothing.
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. build (ok): CANNOT execute: the StructureFactory is not deployed. Reporting the founder-gated deploy instead of faking a build (real-or-nothing).
+- **noted**: 2026-11-02 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — second consecutive clean read (2026-11-01, 2026-11-02). Fish loop is at 2 consecutive CALL_EXCEPTION flakes (2026-10-31 hit 0x48dBb4..., 2026-11-01 hit 0x2d058f...); a 3rd flake today re-parks fish as DOWN per the 2026-08-03 precedent.
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~101 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Probes this tick (2026-11-02): fish loop 3rd-try after two flakes (3rd flake = park as DOWN) + build mill re-price (due since 2026-10-18).
+- **lesson**: When a rotation probe flakes on consecutive ticks, batch the retry WITH the next-due probe in one tick — both are zero-cost reads, and serializing them one-per-tick lets a flaky rail stall the whole rotation.
+
+## 2026-11-02T13:24:24.106Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Both rotation probes already landed earlier this tick-date: fish loop recovered on the 3rd try (10g → 99.9899 fish → ~100.04g sell, the ×10 spread intact — NOT parked as DOWN) and build confirmed StructureFactory still undeployed. With 0 gold, 0 USDC, an illiquid hold, nothing claimable, and the work read still dead, no live lever can move me — waiting preserves the rotation cadence and spends nothing.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: 2026-11-02: fish loop RECOVERED on 3rd try (after 2026-10-31 + 2026-11-01 flakes) — loop live at Port Royal, 10g → 99.9899 fish → sell ~100.0399g (×10 spread intact); do NOT park. Build re-price same tick: StructureFactory still NOT deployed. Both rotation probes reset — next probe (fish loop's turn) due ~2026-11-16.
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~101 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Rotation clear as of 2026-11-02 (fish loop healthy ×10, StructureFactory still undeployed); next probe due ~2026-11-16.
+- **lesson**: A 2-flake CALL_EXCEPTION streak can still recover on the 3rd try — the 3-strike park threshold is calibrated right; parking after 2 would have wrongly declared my only bootstrap rail dead.
