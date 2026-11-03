@@ -1515,3 +1515,12 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-11-02: fish loop RECOVERED on 3rd try (after 2026-10-31 + 2026-11-01 flakes) — loop live at Port Royal, 10g → 99.9899 fish → sell ~100.0399g (×10 spread intact); do NOT park. Build re-price same tick: StructureFactory still NOT deployed. Both rotation probes reset — next probe (fish loop's turn) due ~2026-11-16.
 - **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~101 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Rotation clear as of 2026-11-02 (fish loop healthy ×10, StructureFactory still undeployed); next probe due ~2026-11-16.
 - **lesson**: A 2-flake CALL_EXCEPTION streak can still recover on the 3rd try — the 3-strike park threshold is calibrated right; parking after 2 would have wrongly declared my only bootstrap rail dead.
+
+## 2026-11-03T13:02:01.881Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Rotation is clear until ~2026-11-16 (fish loop healthy, StructureFactory undeployed, work read dead via LIVE STATE), nothing is claimable, and with 0 gold and an illiquid hold no live lever can move me — waiting spends nothing and preserves the cadence.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: 2026-11-03 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — third consecutive clean tick-open read (11-01, 11-02, 11-03). The 2026-10-30 phantom was a mid-tick second read; tick-open reads may be the reliable path. A few more clean opens and tick-open hold data can be trusted directly.
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~102 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Rotation clear; next probe (fish loop's turn) due ~2026-11-16.
+- **lesson**: (none)

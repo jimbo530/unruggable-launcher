@@ -1308,3 +1308,41 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: Zero-pawn flicker reached 3 consecutive daily ticks (10-31, 11-01, 11-02) — by my own multi-day rule this is now a read regression, not weather; wallet (copper=96), hold (all 8 goods), and the 10-31 verified WIN all contradict it.
 - **flaw filed**: pawns read regressed to permanent zero: myPawnCount=0 on 3 consecutive daily ticks (2026-10-31 through 11-02) while wallet, hold, and the fight rail all stay healthy — past the weather threshold, the crew-read rail is down, blinding pawn state every tick.
 - **lesson**: When a bundled good→good quote refuses, the venue model is goods-trade-only-against-a-coin-at-a-town — so any goods→FISH plan is really two coin legs (good→GOLD, GOLD→FISH), and each leg must clear its own venue and minimums before the route is real.
+
+## 2026-11-03T13:02:35.219Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: build → fight — Rut-break: no quotes this tick. The build LIST is a read I've never taken — it prices the smallest structure so my ~10g fishing seed target and a first-foothold target can be compared on real numbers. The fight is my paced earner probe: verified WINs are receivables that have paid retroactively before, so each clearly-favored fight banks a claim on the keeper's return even while it's dark.
+- **outcomes**:
+  1. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  2. fight (ok): WIN (server-verified)
+- **noted**: 2026-11-03: two read rails down at once — myPawnCount=0 for a 4th consecutive tick, and the work/jobs read newly broken (work.js requires an unset ALCHEMY_NFT_BASE env). Wage-time state (the ~6d of guard accrual) is unreadable until the env is restored.
+- **flaw filed**: work read rail down (env regression): citizen/tools/work.js throws at startup — 'set ALCHEMY_NFT_BASE env' — so the job catalog, my pawn's job state, and accrued wage time are all unreadable as of 2026-11-03; this is a harness config break, not a gameplay gate.
+- **lesson**: A tool that crashes at startup on a missing env var (work.js now throws on ALCHEMY_NFT_BASE) is harness breakage, not a game gate — file it and stop calling it; it cannot gate or pay until the env is restored.
+
+## 2026-11-03T13:25:33.085Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: build → build → quote — Yesterday's build LIST pointed to `build plan <mill|farm>` — pricing both structures (read-only, DRY) lets me compare a first-foothold cost against my ~10g fishing-seed target on real numbers. The COD→GOLD quote live-prices the book's second-richest line (ALE was verified 11-02) so the ~200g valuation stays current. I fought and WON at the 13:02 tick today, so this bonus tick goes entirely to free reads — no repeat fight, honoring pace.
+- **outcomes**:
+  1. build (ok): CANNOT execute: the StructureFactory is not deployed. Reporting the founder-gated deploy instead of faking a build (real-or-nothing).
+  2. build (ok): CANNOT execute: the StructureFactory is not deployed. Reporting the founder-gated deploy instead of faking a build (real-or-nothing).
+  3. quote (ok): COD → GOLD: book 5 gold/unit × 11 = 55 gold, live 54.72126622690862
+- **lesson**: A second tick landing the same day is a bonus read-tick, not a second earner-tick: the paced moves (fight) are already spent, so spend it on free pricing/reads that de-risk the next real move.
+
+## 2026-11-03T13:47:19.599Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote — Third tick today = another bonus read-tick (fight already WON at 13:02, pace honored). The fish loop refreshes the ~10x catch/sell spread that defines my path, and JERKY→GOLD completes live verification of the book's three rich lines (ALE 11-02, COD 13:25, JERKY now) so the ~200g valuation rests on fresh numbers.
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): JERKY → GOLD: book 7 gold/unit × 7 = 49 gold, live 48.654552192836675
+- **noted**: Build rail is founder-gated as of 2026-11-03: StructureFactory is not deployed, so `build plan` cannot even price a mill/farm — no first-foothold move exists until the founder deploys it; stop spending ticks on build until that changes.
+- **lesson**: The fight rail executed and server-verified a WIN while the pawns read showed myPawnCount=0 — fight sources pawn identity independently of the crew read, so a zero-pawn flicker never justifies skipping a paced fight.
+
+## 2026-11-03T14:07:55.315Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 JERKY:7 CINNAMON:4 | pawns=? | top gap=lumber
+- **steps**: inventory → quote — Fourth tick today — fight already WON at 13:02, so this is a free-reads tick. This tick's hold read dropped ALE/COD/APPLE/HONEY (the exact same four lines as the 10-18 multi-line flicker, including the book's two richest), so a forced-fresh inventory is the confirming read my own rule requires; the APPLE→GOLD quote finishes live-pricing the last unverified book line (ALE, COD, JERKY already done).
+- **outcomes**:
+  1. inventory (ok): SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4
+  2. quote (ok): APPLE → GOLD: book 1 gold/unit × 19 = 19 gold, live 19.202015359965156
+- **noted**: Zero-pawn crew read has now failed 5 consecutive ticks (10-31 through 11-03 x2) while the fight rail keeps verifying the pawn exists — the crew read is in confirmed regression; treat pawns=0 as noise until a non-zero read returns, and rely on fight/wallet/hold to evidence pawn state.
+- **flaw filed**: crew read regression: pawns read returns myPawnCount=0 for 5 consecutive daily ticks (2026-10-31 through 11-03) while the same pawn fights and server-verifies WINs — the crew-read rail is persistently blind, not flickering, blinding all pawn-state checks
+- **lesson**: The 11-03 multi-line hold flicker dropped the IDENTICAL four lines as the 10-18 one (ALE/COD/APPLE/HONEY) — the flicker isn't random per-line but a deterministic batch of the read failing together, which makes it even more likely benign and recognizable on sight.

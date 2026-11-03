@@ -1352,3 +1352,21 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
 - **outcomes**:
   1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
 - **lesson**: (none)
+
+## 2026-11-03T13:01:24.595Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → fish — Fight is due today (last WIN 11-01, 2-3 tick cadence → 11-03/04): it's my only live earner and the standing loot-keeper probe (copper frozen at 98, flaw 10-05). The fish-loop read after keeps the ~10x first-GOLD projection fresh; this tick's hold read is already full (8 goods) and claimable is empty, so no other reads are needed.
+- **outcomes**:
+  1. fight (ok): DECLINE
+  2. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+- **flaw filed**: loot keeper still dead: copper frozen at 98 since 10-05 across repeated server-verified bilge-rats WINs — wins verify but bank nothing (flaw 10-05 standing)
+- **lesson**: (none)
+
+## 2026-11-03T13:24:55.968Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → quote — Fight is due (last WIN 11-01) and this morning's 13:01 attempt DECLINED — a decline banks nothing, so re-rolling on this afternoon tick is the right move and risk-free since the tool auto-declines unwinnable seeds. The ALE quote refresh keeps my first-sale number (71.35g) live for the moment the sell-execute rail (flaw 10-10) opens.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 11-01; 11-03 morning seed DECLINED, re-rolled same day; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Price map is COMPLETE — between fights just refresh the fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: A DECLINE does not satisfy the fight cadence — only a WIN is the loot-keeper probe. Since the fight tool auto-declines seeds it would lose, re-rolling a declined fight on the same day's next tick costs nothing and is always the correct follow-up.

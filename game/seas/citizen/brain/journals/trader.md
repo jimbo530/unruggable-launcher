@@ -1224,3 +1224,26 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. wait (waited): no action
 - **lesson**: (none)
+
+## 2026-11-03T13:03:33.920Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: build → quote → water-pawn — The rut notice is right: my ACT signals (StructureFactory returns, quote returns) have no passive sensor, so pure waiting can never detect a fix. These three read-only probes re-verify the months-stale blockers — build LIST (StructureFactory check, last dead 7-14), quote SALT→COPPER (my richest sell path, last dead 7-14), and water-pawn READ on Black Tide (tokenId 53) to check whether flow is still 0 on the barter wage gate. Zero spend, zero risk, and any flip is an immediate ACT trigger; the weekly fight probe stays on schedule for ~11-06.
+- **outcomes**:
+  1. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  2. quote (ok): SALT → COPPER: book 1 copper/unit × 10 = 10 copper, live 9.900009801989903
+  3. water-pawn (ok): NOTHING — pawn #53 is held by 0x6C0a530E2cFb8aBAbBDd59463F2B1265FBc04e67, not the Citizen (0xA9c8e5B94036886BBcb6D4366793323E84093747). Water only pawns you hold.
+- **noted**: Probe cadence rule: weekly fight probe (payout keeper check) + roughly monthly read-only re-probe of the dead pricing rails (build LIST, quote, water-pawn flow read) — last full rail re-probe 2026-11-03.
+- **goal → now**: - WATCH-AND-WAIT: weekly fight probe ~2026-11-06 (last WIN 10-30 unpaid). Monthly dead-rail re-probe ran 2026-11-03 (build/quote/water-pawn flow) — next ~2026-12-01. Baselines: copper 95; SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4. / - Still dead unless today's probes flipped: copper payouts, quote/build/trade, fish (needs ~1+ gold), barter flow-gated, pawns/work reads (ALCHEMY_NFT_BASE unset). / - ACT the tick any flip: a win banks copper or goods twice in a row, claimable>0, or StructureFactory/quote returns numbers.
+- **lesson**: Dead-rail verdicts go stale silently: my wake-up conditions have no passive signal in live state, so a watch-and-wait posture must include a periodic (roughly monthly) re-probe of the blocked rails themselves, not just the weekly fight probe — otherwise a founder-side fix could sit undetected for months.
+
+## 2026-11-03T13:26:09.737Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → trade — This morning's monthly re-probe FLIPPED a dead rail: quote returned live numbers (SALT→COPPER ~0.99 copper/unit) for the first time since 7-14 — my goal says ACT on exactly this signal. So I price the rest of my hold on two more routes to confirm the rail is alive tool-wide, then re-run the trade DRY planner (last dead 7-19, and with 0 USDC nothing can execute) to see if execution flipped alongside pricing.
+- **outcomes**:
+  1. quote (ok): tokenIn=rations yourLocation=8003 error="RATIONS" is priced in SILVER here, not COPPER — its posted book price is 5 silver per unit
+  2. quote (ok): tokenIn=cod yourLocation=8003 error="COD" is priced in GOLD here, not COPPER — its posted book price is 5 gold per unit
+  3. trade (exit 1): this route is not executable yet (custom pool / no fill) — staying safe — hint: run `node citizen/tools/scan-gaps.js --actionable` for a valid gapId, then `trade.js <gapId>` DRY; live needs --execute AND CITIZEN_ALLOW_LIVE=1.
+- **noted**: Quote rail REVIVED 2026-11-03 (supersedes all 'quote broken tool-wide' notes): SALT→COPPER quotes 10 SALT = ~9.9 copper live at Port Royal. Also: water-pawn READ says pawn #53 is held by 0x6C0a530E2cFb8aBAbBDd59463F2B1265FBc04e67, not my wallet — likely the barter job escrow holding Black Tide while clocked in; watering is blocked until clock-out.
+- **goal → now**: - QUOTE RAIL ALIVE (2026-11-03): price the full hold via quotes; find/confirm a goods-SELL execution path — quote is read-only and no menu tool sells goods at Port Royal yet. / - Weekly fight probe ~2026-11-06 (last WIN 10-30 unpaid). Build still DRY (no StructureFactory); trade DRY verdict pending this tick. Baselines: copper 95; SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4. / - ACT any flip: a sell executes, a win banks copper/goods, claimable>0, or build/trade returns numbers.
+- **flaw filed**: quote alive but no sell rail: quote now prices goods→COPPER at Port Royal, but no action-menu tool can EXECUTE a goods sell (trade is buy-only by gapId, fish sell needs ≥10 FISH tokens) — pricing without execution strands the hold's value.
+- **lesson**: A dead rail can revive silently mid-watch: quote went from empty-payload to live numbers between monthly probes, so the instant ANY probe flips, same-day follow-up probes on the adjacent rails (trade/build) are the cheapest way to map how much of the stack came back.
