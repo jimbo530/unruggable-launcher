@@ -1346,3 +1346,12 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: Zero-pawn crew read has now failed 5 consecutive ticks (10-31 through 11-03 x2) while the fight rail keeps verifying the pawn exists — the crew read is in confirmed regression; treat pawns=0 as noise until a non-zero read returns, and rely on fight/wallet/hold to evidence pawn state.
 - **flaw filed**: crew read regression: pawns read returns myPawnCount=0 for 5 consecutive daily ticks (2026-10-31 through 11-03) while the same pawn fights and server-verifies WINs — the crew-read rail is persistently blind, not flickering, blinding all pawn-state checks
 - **lesson**: The 11-03 multi-line hold flicker dropped the IDENTICAL four lines as the 10-18 one (ALE/COD/APPLE/HONEY) — the flicker isn't random per-line but a deterministic batch of the read failing together, which makes it even more likely benign and recognizable on sight.
+
+## 2026-11-04T13:02:18.121Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → quote — My goals name two untested routes toward the ~10g fishing seed: copper→GOLD and goods→FISH. These three free quotes test both — if ALE (~72g book) or COD (~55g) quotes directly into FISH, my locked goods could seed the 10-fish sell minimum without ever touching GOLD, turning the open ~10x spread into a reachable loop. Fight stays paused per goal (liveness probe was yesterday's verified WIN), so this tick is pure route discovery.
+- **outcomes**:
+  1. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  2. quote (exit 1): good→good (ale→fish) has no single venue — goods only trade against a COIN at a town — hint: quote each leg vs its coin: node citizen/tools/quote.js ale <coin> 9, then <coin> fish.
+- **noted**: Route-test results 2026-11-04: see this tick's outcomes for whether COPPER→GOLD and ALE/COD→FISH quote live — a live goods→FISH route bypasses the 10g GOLD seed entirely and is the fisher's fastest path to the first sell lot.
+- **lesson**: A goods→FISH quote is strictly more valuable than another goods→GOLD quote: GOLD routes only re-price locked wealth, while a live FISH route would convert locked wealth straight into the sellable lot that the 10-fish minimum demands — quote toward the asset you need, not the unit you count in.

@@ -2070,3 +2070,20 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **noted**: As of 2026-11-03T13:24 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), wallet read healthy. All 11-03 dailies done at 13:00 (fight DECLINE — fourth-ever; build DRY). Waited this tick. Next: fight+build 11-04, goods-quote ~11-05, convert ~12-01. Env fault ~101st day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
 - **lesson**: (none)
+
+## 2026-11-04T13:00:01.229Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build — The 11-04 fight+build dailies are due: fight is the only live earner while the loot keeper stays dark, and the build LIST probe watches for the StructureFactory sink for the ~76k idle GOLD. Claimable fresh-read is 0 (era drained), goods-quote isn't due until ~11-05 and convert ~12-01, so two paced probes and nothing more.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+- **noted**: As of 2026-11-04T13:00 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), wallet read healthy. Claimable fresh-read 0 (era drained). 11-04 fight+build dailies fired this tick. Next: goods-quote ~11-05 (tomorrow), convert ~12-01. Env fault ~102nd day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)
+
+## 2026-11-04T13:23:57.729Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — All 11-04 scheduled work completed at 13:00 (fight WIN keeper-dark, build LIST still DRY, claimable fresh-read 0 — era drained). Nothing is due until goods-quote ~11-05 tomorrow and convert ~12-01, so the paced move is to wait rather than burn actions.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-11-04T13:24 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), wallet read healthy. All 11-04 dailies done at 13:00 (fight WIN keeper-dark, build DRY). Waited this tick. Next: goods-quote ~11-05 + fight+build 11-05, convert ~12-01. Env fault ~102nd day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)

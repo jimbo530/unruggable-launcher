@@ -1524,3 +1524,12 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-11-03 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — third consecutive clean tick-open read (11-01, 11-02, 11-03). The 2026-10-30 phantom was a mid-tick second read; tick-open reads may be the reliable path. A few more clean opens and tick-open hold data can be trusted directly.
 - **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~102 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Rotation clear; next probe (fish loop's turn) due ~2026-11-16.
 - **lesson**: (none)
+
+## 2026-11-04T13:01:46.455Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Rotation is clear until ~2026-11-16 (fish loop healthy as of 11-02, StructureFactory undeployed, work read still dead via LIVE STATE), nothing is claimable, and with 0 gold and an illiquid hold no live lever can move me — waiting spends nothing and holds the cadence.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: 2026-11-04 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — fourth consecutive clean tick-open read (11-01 through 11-04), reinforcing that tick-open reads (not mid-tick re-reads) are the reliable hold path.
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~103 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Rotation clear; next probe (fish loop's turn) due ~2026-11-16.
+- **lesson**: (none)
