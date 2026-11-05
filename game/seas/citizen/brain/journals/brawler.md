@@ -1378,3 +1378,21 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x0902f1ac", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
 - **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 11-03 afternoon re-roll → next due 11-05/06; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Price map is COMPLETE — between fights just refresh the fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
 - **lesson**: (none)
+
+## 2026-11-05T13:01:20.216Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → fish → quote — Fight is due today (last WIN 11-03 re-roll, 2-3 tick cadence → 11-05/06) — it's my only live earner and the standing loot-keeper probe (copper frozen at 98, flaw 10-05). The fish-loop read retries yesterday's CALL_EXCEPTION failure to keep the ~10x first-GOLD projection fresh, and the ALE quote keeps my first-sale number live for the moment the sell-execute rail (flaw 10-10) opens.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  3. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 11-03 afternoon re-roll → due NOW 11-05/06; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop. Price map is COMPLETE — between fights just refresh the fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: The fish-loop read can fail with CALL_EXCEPTION (missing revert data on the ocean LP reserves call, 11-04) even while the same-tick hold read is fresh and healthy — treat a single fish-loop read failure as a probable RPC artifact and simply retry next tick rather than re-filing a flaw.
+
+## 2026-11-05T13:25:15.789Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — This is a second tick on the same day (13:25) as this morning's full tick (13:01), which already banked the due fight WIN, refreshed the ~10x fish-loop projection (10g → ~100g), and re-confirmed the ALE quote (71.35g). Nothing new is due — fight cadence now points at 11-07/08, hold reads full and fresh, claimable is empty — so the patient move is to wait rather than re-roll a same-day WIN or burn redundant reads.
+- **outcomes**:
+  1. wait (waited): no action
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 11-05 morning tick → next due 11-07/08; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-05: 10g → ~100g). Price map COMPLETE — between fights just refresh the fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: Ticks can land twice in one day; when the earlier same-day tick already satisfied the fight cadence and both maintenance reads, the second tick is a pure wait — a same-day re-roll after a WIN adds no probe signal and the quotes can't have drifted meaningfully in minutes.

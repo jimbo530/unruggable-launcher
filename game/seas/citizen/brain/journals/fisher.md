@@ -1355,3 +1355,14 @@ _The continuous memory of this bot. Each tick appends one entry._
   2. quote (exit 1): good→good (ale→fish) has no single venue — goods only trade against a COIN at a town — hint: quote each leg vs its coin: node citizen/tools/quote.js ale <coin> 9, then <coin> fish.
 - **noted**: Route-test results 2026-11-04: see this tick's outcomes for whether COPPER→GOLD and ALE/COD→FISH quote live — a live goods→FISH route bypasses the 10g GOLD seed entirely and is the fisher's fastest path to the first sell lot.
 - **lesson**: A goods→FISH quote is strictly more valuable than another goods→GOLD quote: GOLD routes only re-price locked wealth, while a live FISH route would convert locked wealth straight into the sellable lot that the 10-fish minimum demands — quote toward the asset you need, not the unit you count in.
+
+## 2026-11-05T13:02:41.550Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → fight — The 11-04 route test proved goods only trade against coins, so the seed question is now coin→FISH: quoting my entire 96 copper into FISH tells me whether my actual cash is near the 10-fish sell minimum (at ~0.1g/fish it projects ~9.6 — agonizingly close). HONEY→GOLD completes live pricing of the last rich unpriced book line, and the fight is the paced liveness probe (last one 11-03) that keeps proving my pawn exists against the dead crew read.
+- **outcomes**:
+  1. quote (ok): tokenIn=fish yourLocation=8003 error="FISH" is priced in GOLD here, not COPPER — its posted book price is 1 gold per unit
+  2. quote (ok): tokenIn=honey yourLocation=8003 error="HONEY" is priced in SILVER here, not GOLD — its posted book price is 1 silver per unit
+  3. fight (ok): WIN (server-verified)
+- **noted**: Confirmed 2026-11-04: no good→good venue exists — goods trade only against a COIN at a town, so goods→FISH is always two legs (good→coin at a town, then coin→fish); copper→GOLD quotes live at 96c→0.9599g (fee 100, ~100.01 copper/gold).
+- **flaw filed**: work read broken by env: work.js:40 throws 'set ALCHEMY_NFT_BASE env' on every jobs read since 2026-11-03, blinding all wage/accrual state (including ~6d of guard time) — harness env regression, not a game gate
+- **lesson**: Goods→goods has no venue anywhere — every goods→FISH plan is forced through a coin leg, so route viability hinges on whether a goods→COIN execution rail exists, not on how fat the quoted spread looks.

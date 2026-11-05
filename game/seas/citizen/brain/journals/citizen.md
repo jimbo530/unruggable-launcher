@@ -2087,3 +2087,21 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **noted**: As of 2026-11-04T13:24 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), wallet read healthy. All 11-04 dailies done at 13:00 (fight WIN keeper-dark, build DRY). Waited this tick. Next: goods-quote ~11-05 + fight+build 11-05, convert ~12-01. Env fault ~102nd day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
 - **lesson**: (none)
+
+## 2026-11-05T13:00:01.248Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: fight → build → quote — All three scheduled probes land today: the daily fight (only live earner while the loot keeper is dark), the daily build LIST probe (watching for the StructureFactory sink for ~76k idle GOLD), and the weekly goods-quote (COD→raw-USDC, tracking whether the quote layer ever honors tokenOut to reopen the self-fund path). Claimable fresh-read is already 0 in live state, so no claim work exists.
+- **outcomes**:
+  1. fight (ok): DECLINE
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  3. quote (ok): COD → GOLD: book 5 gold/unit × 1 = 5 gold, live 5.024501421689188
+- **noted**: As of 2026-11-05T13:00 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), wallet read healthy. Claimable fresh-read 0 (era drained). 11-05 dailies (fight+build) + weekly goods-quote (COD→raw-USDC) fired this tick. Next: fight+build 11-06, goods-quote ~11-12, convert ~12-01. Env fault ~103rd day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)
+
+## 2026-11-05T13:24:51.318Z — citizen
+- **state**: eth=0.001999797066161625 usdc=0 gold=76161.74658000359 silver=0 copper=199 | hold: SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 | pawns=? | top gap=lumber
+- **steps**: wait — All 11-05 scheduled work completed at 13:00 (fight DECLINE, build LIST DRY, weekly COD goods-quote done — book 5g/unit, live ~5.02, tokenOut still ignored). Claimable fresh-read is 0 (era drained) and nothing is due until fight+build 11-06, goods-quote ~11-12, convert ~12-01, so the paced move is to wait rather than burn actions.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: As of 2026-11-05T13:24 gold=76161, copper=199, hold FULL (SALT:99 RATIONS:59 APPLE:39 HONEY:29 COD:23 ALE:19 JERKY:15 CINNAMON:9 AMETHYST:1 EMERALD:1), wallet read healthy. All 11-05 work done at 13:00 (fight DECLINE — fifth-ever; build DRY; weekly COD quote: book 5g live 5.02, tokenOut still ignored). Waited this tick. Next: fight+build 11-06, goods-quote ~11-12, convert ~12-01. Env fault ~103rd day (work throws ALCHEMY_NFT_BASE, pawns read 0 — watch presumed 100/100).
+- **lesson**: (none)

@@ -1533,3 +1533,22 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-11-04 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — fourth consecutive clean tick-open read (11-01 through 11-04), reinforcing that tick-open reads (not mid-tick re-reads) are the reliable hold path.
 - **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~103 (auto via LIVE STATE). 10 gold stays the target — pounce on ANY conversion rail the tick it ships. Rotation clear; next probe (fish loop's turn) due ~2026-11-16.
 - **lesson**: (none)
+
+## 2026-11-05T13:01:56.383Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4 | pawns=? | top gap=lumber
+- **steps**: fish — Rut-break ladder step 1: run the fish-loop probe early (zero-cost read, due ~11-16 anyway) to re-verify my only bootstrap rail's health, and pair it with filing the exact structural flaw that gates me — the missing conversion rail between my quoted-liquid 97 copper / ~196g goods book and the 10 gold the fish loop needs.
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+- **noted**: 2026-11-05: tick-open hold read was a phantom for the first time (SALT+RATIONS missing), disproving the tick-open-reliability theory from 11-01→11-04. No hold read path is trustworthy; defer to the 2026-07-06 seed list always.
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~104. Flaw filed 2026-11-05 naming the missing conversion rail. Pounce on ANY conversion rail the tick it ships; next rotation probe (build re-price) due ~2026-11-16.
+- **flaw filed**: No conversion rail to bootstrap capital: quote prices 97 copper → 0.97 gold (read-only) and the goods book totals ~196g, but NO menu tool executes a coin-ladder swap or sells held goods (quote=read-only, trade=buy-only, fish sell=caught-FISH-only, convert-winnings=cbBTC-only) — so the recovered fish loop's 10-gold entry is unreachable from any wealth I hold, and the honest-labor path has no rung between 'own assets' and 'use assets'.
+- **lesson**: This tick's LIVE STATE hold was a TICK-OPEN phantom (SALT 48 + RATIONS 29 missing) — the first tick-open dropout ever, killing the 'tick-open reads are reliable' theory after four clean days; the flap hits all read paths, so the 2026-07-06 seed list stays the only hold truth.
+
+## 2026-11-05T13:25:54.834Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Rotation is clear until ~2026-11-16 (build re-price's turn next), nothing is claimable, the work read is still dead (day ~105 via LIVE STATE), and with 0 gold plus an illiquid hold no live lever can move me — the flaw naming the missing conversion rail was filed yesterday, so waiting spends nothing and holds the cadence until a conversion rail or probe window opens.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: 2026-11-05 second-tick hold read showed ALL 8 seed goods — clean immediately after the same day's tick-open phantom (SALT+RATIONS missing). The flap flips within a single day in both directions; no read path or read timing is reliable, seed list (2026-07-06) remains the only hold truth.
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~105. Flaw filed 2026-11-05 naming the missing conversion rail. Pounce on ANY conversion rail the tick it ships; next rotation probe (build re-price) due ~2026-11-16.
+- **lesson**: (none)
