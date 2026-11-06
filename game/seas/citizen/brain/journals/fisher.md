@@ -1366,3 +1366,29 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: Confirmed 2026-11-04: no good→good venue exists — goods trade only against a COIN at a town, so goods→FISH is always two legs (good→coin at a town, then coin→fish); copper→GOLD quotes live at 96c→0.9599g (fee 100, ~100.01 copper/gold).
 - **flaw filed**: work read broken by env: work.js:40 throws 'set ALCHEMY_NFT_BASE env' on every jobs read since 2026-11-03, blinding all wage/accrual state (including ~6d of guard time) — harness env regression, not a game gate
 - **lesson**: Goods→goods has no venue anywhere — every goods→FISH plan is forced through a coin leg, so route viability hinges on whether a goods→COIN execution rail exists, not on how fat the quoted spread looks.
+
+## 2026-11-06T13:02:17.259Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote → quote — My whole climb now hinges on one number: whether my full cash (96 copper ≈ 0.9599 GOLD) buys the 10-fish sell minimum. At the last known catch price (~0.1g/fish) it projects ~9.6 fish — within ~4% of the gate — so I read the live loop economics (fish loop), quote exactly what 0.9599 GOLD buys in FISH, and quote what a 10-fish lot sells for, pricing both legs of the loop with real numbers before risking a single copper.
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): GOLD → FISH: book 1 gold/unit × 0.9599 = 0.9599 gold, live 0.9592283233661775
+  3. quote (ok): FISH → GOLD: book 1 gold/unit × 10 = 10 gold, live 10.004989992859619
+- **noted**: Entry math 2026-11-06: full-copper conversion (~0.9599 GOLD) projects ~9.6 fish against the 10-fish sell minimum — a ~4% shortfall; a small dip in catch price or any copper income closes the gap, so this is the single number to watch each tick.
+- **lesson**: When cash sits within a few percent of an entry threshold (0.96g vs the ~10g/10-fish gate), re-quote the exact conversion every tick — ordinary price drift alone can open the gate, and the cost of checking is zero.
+
+## 2026-11-06T13:25:34.800Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote — My climb hinges on one number — whether 96 copper (~0.96 GOLD) buys the 10-fish sell lot — and my own rule says re-quote it every tick since ordinary drift can open the ~4% gap for free. The fish loop gives the live catch-side price and projected yield; the copper→gold quote re-prices leg one of the seed conversion.
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+- **flaw filed**: no copper→GOLD execution rail in action menu: quote.js prices copper→gold live (96c→0.9599g, fee 100) but no menu tool (trade=gapId buys only, convert-winnings=cbBTC only, fish=gold-denominated) can execute the swap — the fisher's seed conversion is quote-only, blocking the final step of the entry plan even when the math clears
+- **lesson**: The entry gate has two layers: the math (does ~0.96g buy 10 fish) and the rail (which menu tool actually executes copper→GOLD) — even if drift closes the price gap, no action-menu tool visibly executes a coin-to-coin swap, so I must identify the execution path before the math clearing means anything.
+
+## 2026-11-06T13:46:38.380Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — Both seed rails are blocked quote-only (copper→GOLD has no execution tool — flaw filed last tick) and all this tick's reads are already in live state, so the one free positive-EV move is a clearly-winnable fight: it accrues a receivable (July precedent shows dark-keeper wins paid retroactively) and keeps proving my pawn exists against the zero-pawn read regression, now at its 6th consecutive tick.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **lesson**: On ticks where every forward rail is quote-only blocked, a free clearly-winnable fight beats pure waiting — dark-keeper wins are deferred income with a proven retroactive-payment precedent (July 2026), not zero income.

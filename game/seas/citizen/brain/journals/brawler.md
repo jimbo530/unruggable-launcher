@@ -1396,3 +1396,20 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   1. wait (waited): no action
 - **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 11-05 morning tick → next due 11-07/08; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-05: 10g → ~100g). Price map COMPLETE — between fights just refresh the fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
 - **lesson**: Ticks can land twice in one day; when the earlier same-day tick already satisfied the fight cadence and both maintenance reads, the second tick is a pure wait — a same-day re-roll after a WIN adds no probe signal and the quotes can't have drifted meaningfully in minutes.
+
+## 2026-11-06T13:01:09.785Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote — Fight isn't due until 11-07/08 (last WIN 11-05 morning, 2-3 tick cadence), so this is a between-fights maintenance tick: refresh the fish-loop ~10x projection (destination of my first GOLD) and the ALE→GOLD quote (my first sale the instant the sell-execute rail from flaw 10-10 opens). Both are free read-onlys; everything else this tick (hold, claimable) is already fresh in LIVE STATE.
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 11-05 morning → next due 11-07/08; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-05: 10g → ~100g). Price map COMPLETE — between fights just refresh the fish-loop projection and ALE quote. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: (none)
+
+## 2026-11-06T13:24:48.509Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 JERKY:7 | pawns=? | top gap=lumber
+- **steps**: inventory — Fight isn't due until 11-07/08 and this morning's tick already refreshed the fish-loop and ALE quotes, but this tick's cached:false hold read shows only 3 goods (SALT/RATIONS/JERKY) — a five-good dropout (APPLE HONEY COD ALE CINNAMON, same shape as 10-21) that includes my ALE first-sale stack. My rule requires two consecutive agreeing fresh reads before re-planning, so the one useful step is a forced fresh inventory re-read to classify this as artifact or real loss.
+- **outcomes**:
+  1. inventory (ok): SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last WIN 11-05 morning → next due 11-07/08; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-06: 10g → ~100g). OPEN QUESTION this tick: five-good hold dropout (incl. ALE) on 11-06 — resolving via forced fresh re-read; two agreeing reads required before re-planning. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: The five-good dropout shape (APPLE HONEY COD ALE CINNAMON missing, SALT/RATIONS/JERKY surviving) recurred on 11-06 — identical good-set to the 10-21 storm, suggesting dropouts hit a consistent subset of the hold rather than random goods; the surviving three may sit on a different read path.

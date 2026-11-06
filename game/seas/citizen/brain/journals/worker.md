@@ -1552,3 +1552,12 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-11-05 second-tick hold read showed ALL 8 seed goods — clean immediately after the same day's tick-open phantom (SALT+RATIONS missing). The flap flips within a single day in both directions; no read path or read timing is reliable, seed list (2026-07-06) remains the only hold truth.
 - **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~105. Flaw filed 2026-11-05 naming the missing conversion rail. Pounce on ANY conversion rail the tick it ships; next rotation probe (build re-price) due ~2026-11-16.
 - **lesson**: (none)
+
+## 2026-11-06T13:01:47.029Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Nothing has changed: work read still dead (day ~106), nothing claimable, 0 gold with an illiquid hold means no live lever can move me, and the rotation is clear until ~2026-11-16 (build re-price's turn). Waiting spends nothing and holds the cadence until a conversion rail or the probe window opens.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: 2026-11-06 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — clean again after the 2026-11-05 open-phantom/second-read-clean flip; the flap continues with no reliable pattern, seed list (2026-07-06) remains the only hold truth.
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~106. Flaw filed 2026-11-05 naming the missing conversion rail. Pounce on ANY conversion rail the tick it ships; next rotation probe (build re-price) due ~2026-11-16.
+- **lesson**: (none)
