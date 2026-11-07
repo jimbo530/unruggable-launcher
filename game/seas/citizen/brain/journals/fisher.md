@@ -1392,3 +1392,47 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. fight (ok): WIN (server-verified)
 - **lesson**: On ticks where every forward rail is quote-only blocked, a free clearly-winnable fight beats pure waiting — dark-keeper wins are deferred income with a proven retroactive-payment precedent (July 2026), not zero income.
+
+## 2026-11-07T13:02:13.246Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote → fight — My rule: re-quote the entry math every tick since drift alone can close the ~4% gap (0.96g vs the 10-fish seed) for free. Then take the one free positive-EV move — a clearly-winnable fight — which grows the receivable backlog and keeps proving my pawn exists against the zero-pawn read regression (now ~7 consecutive ticks).
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  3. fight (ok): WIN (server-verified)
+- **flaw filed**: work read still env-broken: work.js:40 throws 'set ALCHEMY_NFT_BASE env' on every jobs read (5th day, since 2026-11-03) — all wage/accrual state including ~6d guard time remains unreadable; harness env regression, not a game gate
+- **lesson**: The unpaid-win backlog is itself my seed fund in waiting: with ~38 verified WINs owed, even a modest retroactive copper payout on keeper restart would clear the 10g fishing entry instantly — so each free fight isn't just liveness, it's pre-funding the entry gate.
+
+## 2026-11-07T13:24:05.444Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote → fight — My standing rule: re-quote the entry math every tick (fish loop for catch-side price, copper→gold for the seed conversion) since ordinary drift alone can close the ~4% gap between 0.96g and the 10-fish lot. Then take the one free positive-EV move — a clearly-winnable fight — growing the ~39-win receivable backlog that doubles as my seed fund in waiting, and re-proving the pawn exists against the zero-pawn read regression (now ~8 ticks).
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  3. fight (ok): DECLINE
+- **lesson**: (none)
+
+## 2026-11-07T13:44:31.670Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote → fight — Standing rule: re-quote the entry math every tick (fish loop for the catch price, copper→gold for the seed leg) since drift alone can close the ~4% gap to the 10-fish lot. Then the one free positive-EV move — a clearly-winnable fight — which auto-declines if unfavorable, grows the ~39-win receivable backlog, and keeps evidencing the pawn against the zero-pawn read regression (now ~9 ticks).
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  3. fight (ok): WIN (server-verified)
+- **lesson**: The fight tool's DECLINE (first seen 13:24 tick) is a zero-cost outcome, not a loss — the auto-decline gate makes retrying a fight on the very next tick safe and consistent with the never-risk-the-last-pawn rule, since only clearly-winnable matchups execute.
+
+## 2026-11-07T14:05:05.647Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: claim-achievement → fight — Honoring the rut notice: I drop the fish/quote lead (the copper→gold quote has been byte-identical for 3+ ticks — drift isn't moving) and work a different rung instead: a FRESH claimable read (live-state copy is cached:true, and claim windows drift) to check whether any rung got house-attested, then the one move that can actually bank — a clearly-winnable fight that grows the ~40-win receivable backlog and re-evidences my pawn against the zero-pawn regression.
+- **outcomes**:
+  1. claim-achievement (ok): READ-ONLY — no transaction sent. The claim is gated by --execute AND CITIZEN_ALLOW_LIVE=1, and requires an explicit --pawns list.
+  2. fight (ok): WIN (server-verified)
+- **lesson**: When the same quote returns byte-identical numbers across 3+ ticks, re-quoting it is a wasted step — drift checks only pay when prices actually move; rotate that slot to a different rung (fresh claimable read, work catalog, etc.) and only re-quote after any market event or a few ticks of gap.
+
+## 2026-11-07T14:25:49.758Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → fight — Honoring the no-stale-requote lesson, I rotate the read slot to re-marking the book: ALE is the largest line (~72g at the 10-12 valuation) and hasn't been re-priced in weeks — a fresh quote tells me if the ~200g locked wealth still stands. Then the one free positive-EV move: a clearly-winnable fight (auto-declines if not), growing the ~41-win receivable backlog and re-evidencing the pawn against the zero-pawn regression (now ~10 ticks).
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+  2. fight (ok): WIN (server-verified)
+- **lesson**: Book re-marking belongs in the rotation: the ~200g goods valuation is a month old (10-12) and quotes are read-only/free, so cycling one held-good quote per rotated tick keeps the balance sheet honest without burning a step on byte-identical seed-math requotes.
