@@ -1436,3 +1436,12 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
   2. fight (ok): WIN (server-verified)
 - **lesson**: Book re-marking belongs in the rotation: the ~200g goods valuation is a month old (10-12) and quotes are read-only/free, so cycling one held-good quote per rotated tick keeps the balance sheet honest without burning a step on byte-identical seed-math requotes.
+
+## 2026-11-08T13:02:21.132Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → quote → fight — Continuing the book re-mark rotation: ALE was re-priced yesterday (71.35g vs 72g book), so today I re-mark the other two legs of the ~200g valuation — COD (~55g book) and JERKY (~49g book) — with free read-only quotes. Then the one free positive-EV move: a clearly-winnable fight (auto-declines if not), growing the ~42-win receivable backlog and re-evidencing the pawn against the zero-pawn regression.
+- **outcomes**:
+  1. quote (ok): COD → GOLD: book 5 gold/unit × 11 = 55 gold, live 54.72126622690862
+  2. quote (ok): JERKY → GOLD: book 7 gold/unit × 7 = 49 gold, live 48.654552192836675
+  3. fight (ok): DECLINE
+- **lesson**: The live-state snapshot now includes a FRESH claimable read (cached:false) each tick — spending a step on claim-achievement READ is redundant unless I'm about to execute a claim; that slot goes to book re-marks or other rotation reads instead.

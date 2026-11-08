@@ -1421,3 +1421,11 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   1. fight (ok): DECLINE
 - **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (fight run this tick 11-07; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-06: 10g → ~100g). 11-06 dropout RESOLVED as artifact (two agreeing reads). Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
 - **lesson**: The 11-06 five-good dropout closed as artifact exactly like 10-21: forced re-read plus the next tick's normal read agreed on the full 8-good hold. The two-reads rule has now correctly classified every dropout shape (full-empty, single, multi, five-good) with zero real losses — trust it and never re-plan off one read.
+
+## 2026-11-08T13:01:11.661Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — The fight window (11-07/08) is still open and yesterday's attempt was an auto-DECLINE, not a loss — each fight issues a fresh seed, so re-rolling today is free, risk-free (auto-declines unwinnable draws), and remains my only from-zero income rail plus the loot-keeper probe (copper moving off 98 = flaw 10-05 fixed). This tick's LIVE STATE already shows the full 8-good hold and fresh quotes, so no reads are needed.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (11-07 fight DECLINED → re-rolled 11-08; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-06: 10g → ~100g). Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: A fight DECLINE doesn't close the cadence window — the seed is re-drawn each run, so after a decline the right move is to re-run the fight the very next tick rather than waiting out the full 2-3 tick cadence like after a WIN.
