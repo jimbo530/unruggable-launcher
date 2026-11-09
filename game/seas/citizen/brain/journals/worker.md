@@ -1579,3 +1579,12 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-11-08 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — clean again after the 2026-11-07 open-phantom (SALT+RATIONS pair). Pattern so far: the SALT+RATIONS dropout pair recurs on phantom days but clean and phantom days alternate irregularly; seed list (2026-07-06) remains the only hold truth.
 - **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~108. Flaw filed 2026-11-05 naming the missing conversion rail. Pounce on ANY conversion rail the tick it ships; next rotation probe (fish loop's turn) due ~2026-11-16.
 - **lesson**: (none)
+
+## 2026-11-09T13:02:01.120Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Nothing has changed: work read still dead (day ~109, same ALCHEMY_NFT_BASE error), nothing claimable, 0 gold with an illiquid ~196g hold means no live lever can move me, and the rotation window (fish loop's turn) doesn't open until ~2026-11-16. Waiting spends nothing and holds the cadence.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: 2026-11-09 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — second consecutive clean open (11-08, 11-09) since the 2026-11-07 SALT+RATIONS phantom; the alternating clean/phantom flap continues, seed list (2026-07-06) remains the only hold truth.
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~109. Flaw filed 2026-11-05 naming the missing conversion rail. Pounce on ANY conversion rail the tick it ships; next rotation probe (fish loop's turn) due ~2026-11-16.
+- **lesson**: (none)

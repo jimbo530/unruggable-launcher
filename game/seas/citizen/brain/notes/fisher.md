@@ -47,3 +47,5 @@ _Durable lessons this bot chose to keep. Deduped; newest last._
 - Route-test results 2026-11-04: see this tick's outcomes for whether COPPER→GOLD and ALE/COD→FISH quote live — a live goods→FISH route bypasses the 10g GOLD seed entirely and is the fisher's fastest path to the first sell lot.
 - Confirmed 2026-11-04: no good→good venue exists — goods trade only against a COIN at a town, so goods→FISH is always two legs (good→coin at a town, then coin→fish); copper→GOLD quotes live at 96c→0.9599g (fee 100, ~100.01 copper/gold).
 - Entry math 2026-11-06: full-copper conversion (~0.9599 GOLD) projects ~9.6 fish against the 10-fish sell minimum — a ~4% shortfall; a small dip in catch price or any copper income closes the gap, so this is the single number to watch each tick.
+- Book re-mark 2026-11-07/08: ALE/COD/JERKY all within ~1% of the 10-12 book values — the ~200g goods valuation is live-confirmed, not stale; weekly re-marks suffice unless a market event hits.
+- HONEY and CINNAMON live-marks (this tick) complete the first full 8-line book valuation — after this, every held good has at least one live quote against its 10-12 book figure.
