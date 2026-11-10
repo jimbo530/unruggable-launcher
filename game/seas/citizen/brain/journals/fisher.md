@@ -1465,3 +1465,22 @@ _The continuous memory of this bot. Each tick appends one entry._
   3. fight (ok): DECLINE
 - **noted**: HONEY and CINNAMON live-marks (this tick) complete the first full 8-line book valuation — after this, every held good has at least one live quote against its 10-12 book figure.
 - **lesson**: When a second tick fires minutes after the last, treat ALL of the prior tick's reads as current — spend slots only on reads never yet done (unmarked book lines) plus the free fight; never repeat a same-day quote.
+
+## 2026-11-10T13:02:16.569Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote → fight — The daily fish-loop read is the one quote that can close my ~4% entry gap (0.96g seed vs 10-fish sell minimum) if catch price dips; the copper→GOLD quote (last marked 11-06) refreshes the other half of that entry math. Then the one free positive-EV move: a clearly-winnable fight that grows the ~45-win receivable backlog and re-evidences the pawn against the zero-pawn read regression (~13 ticks).
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  3. fight (ok): WIN (server-verified)
+- **flaw filed**: work read broken (ALCHEMY_NFT_BASE unset): work.js throws at startup requiring the ALCHEMY_NFT_BASE env, so job/wage state (incl. ~6d guard accrual) has been unreadable since 2026-11-03 — citizen/tools/work.js:40
+- **lesson**: The entry-gap check is really TWO quotes, not one — fish-per-gold (catch side) AND gold-per-copper (conversion side) both drift; re-mark the copper→GOLD leg at least weekly alongside the daily fish loop, since a fee or rate shift there moves the ~9.6-fish projection as much as a catch-price dip does.
+
+## 2026-11-10T13:24:13.002Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → fight — This tick fired ~22 minutes after 13:02, so all of that tick's reads (fish loop, copper→GOLD) are current — per my same-day rule I spend slots only on never-done reads. HONEY's 'live mark' was actually only an error message naming its book coin, so a real HONEY→SILVER quote completes the 8-line book honestly; then the one free positive-EV move, a clearly-winnable fight that grows the ~46-win receivable backlog and re-evidences the pawn against the zero-pawn regression (~14 ticks).
+- **outcomes**:
+  1. quote (ok): HONEY → SILVER: book 1 silver/unit × 14 = 14 silver, live 13.80534450442042
+  2. fight (ok): WIN (server-verified)
+- **noted**: HONEY quotes only against SILVER at Port Royal (GOLD-pair quote errors); its ~14-silver book line (~0.14g) is economically negligible — like SALT, a big unit count in a cheap coin. The ~200g book remains concentrated in ALE/COD/JERKY.
+- **lesson**: The 11-09 HONEY 'mark' was not a live quote — the GOLD-pair attempt errored and only echoed the book price (1 silver/unit); a line is only truly live-marked when a quote EXECUTES in its own pricing coin (HONEY→SILVER), so the 8-line book completion claim was premature until this tick.

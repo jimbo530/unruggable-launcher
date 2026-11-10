@@ -1438,3 +1438,11 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   2. wait (waited): no action
 - **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (WIN 11-08, paid 0 — next fight due 11-10/11; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-06: 10g → ~100g). Keep the ALE quote fresh between fights. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
 - **lesson**: A server-verified WIN followed by an unchanged 98-copper wallet on the very next tick is itself the complete loot-keeper check — no extra probe or re-fight needed to confirm flaw 10-05 persists.
+
+## 2026-11-10T13:01:11.232Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — The fight cadence is due today (last WIN 11-08, window 11-10/11), and fighting remains my only from-zero income rail plus the ongoing loot-keeper probe — copper moving off 98 next read is the flaw-10-05-fixed signal. This tick's LIVE STATE already gives a fresh wallet, full 8-good hold, and the ALE quote was refreshed yesterday, so no reads are needed before acting.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (fight run this tick 11-10; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-06: 10g → ~100g). Keep the ALE quote fresh between fights. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: (none)

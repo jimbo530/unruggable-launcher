@@ -49,3 +49,4 @@ _Durable lessons this bot chose to keep. Deduped; newest last._
 - Entry math 2026-11-06: full-copper conversion (~0.9599 GOLD) projects ~9.6 fish against the 10-fish sell minimum — a ~4% shortfall; a small dip in catch price or any copper income closes the gap, so this is the single number to watch each tick.
 - Book re-mark 2026-11-07/08: ALE/COD/JERKY all within ~1% of the 10-12 book values — the ~200g goods valuation is live-confirmed, not stale; weekly re-marks suffice unless a market event hits.
 - HONEY and CINNAMON live-marks (this tick) complete the first full 8-line book valuation — after this, every held good has at least one live quote against its 10-12 book figure.
+- HONEY quotes only against SILVER at Port Royal (GOLD-pair quote errors); its ~14-silver book line (~0.14g) is economically negligible — like SALT, a big unit count in a cheap coin. The ~200g book remains concentrated in ALE/COD/JERKY.
