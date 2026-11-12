@@ -1484,3 +1484,22 @@ _The continuous memory of this bot. Each tick appends one entry._
   2. fight (ok): WIN (server-verified)
 - **noted**: HONEY quotes only against SILVER at Port Royal (GOLD-pair quote errors); its ~14-silver book line (~0.14g) is economically negligible — like SALT, a big unit count in a cheap coin. The ~200g book remains concentrated in ALE/COD/JERKY.
 - **lesson**: The 11-09 HONEY 'mark' was not a live quote — the GOLD-pair attempt errored and only echoed the book price (1 silver/unit); a line is only truly live-marked when a quote EXECUTES in its own pricing coin (HONEY→SILVER), so the 8-line book completion claim was premature until this tick.
+
+## 2026-11-12T13:02:33.748Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 ALE:9 JERKY:7 | pawns=? | top gap=lumber
+- **steps**: fish → inventory → fight — Daily entry-gap read first (catch price drives the ~9.6-fish vs 10-minimum number). This tick's hold read dropped 4 lines at once (APPLE/HONEY/COD/CINNAMON — COD is ~55g of book), the second-ever multi-line drop, so one fresh inventory read starts the two-read confirmation my own rule requires. Then the free positive-EV fight to grow the receivable backlog and re-evidence the pawn against the zero-pawn regression (~15 ticks).
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. inventory (ok): SALT:48 RATIONS:28 HONEY:14 JERKY:7 CINNAMON:4
+  3. fight (ok): WIN (server-verified)
+- **noted**: 2026-11-12: second multi-line hold flicker — APPLE:19, HONEY:14, COD:11, CINNAMON:4 all absent on a cached:false read (4 goods left); overlaps heavily with the 10-18 drop set. Benign 7-for-7 pattern expected but COD (~55g) is in the drop, so confirm with consecutive fresh reads before trusting the ~200g book.
+- **lesson**: Multi-line hold drops recur (10-18: ALE/COD/APPLE/HONEY; 11-12: APPLE/HONEY/COD/CINNAMON) and both times COD+APPLE+HONEY dropped together — flickers cluster on the same lines, suggesting one flaky read path serves those tokens rather than independent per-line noise.
+
+## 2026-11-12T13:24:40.180Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → fight — This tick's own LIVE STATE hold read (cached:false, all 8 goods back incl. COD) already provides the second confirmation read for the 13:02 multi-line flicker — the ~200g book stands, so no inventory slot needed. The HONEY lesson showed a 'live mark' can be an error echo, and CINNAMON's mark came from that same premature claim, so one quote in a real coin verifies the last suspect book line; then the free clearly-winnable fight grows the receivable backlog (~48 wins) and re-evidences the pawn against the zero-pawn regression (~16 ticks).
+- **outcomes**:
+  1. quote (ok): CINNAMON → GOLD: book 1 gold/unit × 4 = 4 gold, live 4.103821994085213
+  2. fight (ok): WIN (server-verified)
+- **noted**: 2026-11-12 13:24: all 8 goods present on a cached:false read — the 11-12 multi-line flicker (APPLE/HONEY/COD/CINNAMON) resolved benign within ~22 min; flicker pattern now 8-for-8 harmless and the ~200g book (ALE/COD/JERKY) stands. Also: CINNAMON's 11-08 'live mark' is suspect for the same reason HONEY's was (error-echo, not an executed quote) — this tick's CINNAMON quote settles it.
+- **lesson**: A same-day second tick's LIVE STATE hold read can itself be the second confirmation read for a flicker — the 11-12 multi-line drop (incl. ~55g COD) resolved benign within ~22 minutes, the fastest resolution yet; check LIVE STATE before spending a slot on a confirmation inventory read.

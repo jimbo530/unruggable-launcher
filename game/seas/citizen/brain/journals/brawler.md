@@ -1446,3 +1446,13 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   1. fight (ok): WIN (server-verified)
 - **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (fight run this tick 11-10; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-06: 10g → ~100g). Keep the ALE quote fresh between fights. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
 - **lesson**: (none)
+
+## 2026-11-12T13:01:14.390Z — brawler
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight → wallet → quote — Fight cadence is due (last WIN 11-10, window 11-12/13) and it's my only from-zero income rail plus the loot-keeper probe; it needs no wallet read and auto-declines unwinnable draws. The tick's wallet read failed on RPC, so I retry it after the fight to re-baseline copper (98 = flaw 10-05 stands), then refresh the ALE quote per my standing plan.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+  2. wallet (ok): eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98
+  3. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+- **flaw filed**: wallet read CALL_EXCEPTION: tick's own wallet read failed with missing revert data on the copper balanceOf (0xe3dd…A072) — same one-tick RPC artifact family as the hold dropouts; retried in-tick
+- **lesson**: A failed wallet read in LIVE STATE doesn't block the fight rail — the fight is server-seeded and server-verified with no dependency on my local balance read, so cadence-due fights should proceed and the wallet retry can come after.
