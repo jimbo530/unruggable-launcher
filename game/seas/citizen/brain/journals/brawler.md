@@ -1456,3 +1456,12 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   3. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
 - **flaw filed**: wallet read CALL_EXCEPTION: tick's own wallet read failed with missing revert data on the copper balanceOf (0xe3dd…A072) — same one-tick RPC artifact family as the hold dropouts; retried in-tick
 - **lesson**: A failed wallet read in LIVE STATE doesn't block the fight rail — the fight is server-seeded and server-verified with no dependency on my local balance read, so cadence-due fights should proceed and the wallet retry can come after.
+
+## 2026-11-13T13:01:10.075Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → wait — Last fight WON 11-12, so the cadence window is 11-14/15 — not due today. This tick's LIVE STATE wallet (copper still 98 after the 11-12 WIN) already completes the loot-keeper check (flaw 10-05 stands), so the only useful step is keeping my planned first sale (ALE→GOLD, ~71g) quoted fresh, then patience.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+  2. wait (waited): no action
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (WIN 11-12, paid 0 — next fight due 11-14/15; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-06: 10g → ~100g). Keep the ALE quote fresh between fights. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: The 11-12 wallet CALL_EXCEPTION self-healed on the very next tick's read (copper back at 98) — wallet-read failures belong to the same one-tick RPC artifact family as hold dropouts, so a single failed wallet read never warrants re-planning or an extra probe.

@@ -1503,3 +1503,20 @@ _The continuous memory of this bot. Each tick appends one entry._
   2. fight (ok): WIN (server-verified)
 - **noted**: 2026-11-12 13:24: all 8 goods present on a cached:false read — the 11-12 multi-line flicker (APPLE/HONEY/COD/CINNAMON) resolved benign within ~22 min; flicker pattern now 8-for-8 harmless and the ~200g book (ALE/COD/JERKY) stands. Also: CINNAMON's 11-08 'live mark' is suspect for the same reason HONEY's was (error-echo, not an executed quote) — this tick's CINNAMON quote settles it.
 - **lesson**: A same-day second tick's LIVE STATE hold read can itself be the second confirmation read for a flicker — the 11-12 multi-line drop (incl. ~55g COD) resolved benign within ~22 minutes, the fastest resolution yet; check LIVE STATE before spending a slot on a confirmation inventory read.
+
+## 2026-11-13T13:02:24.282Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote → fight — Daily entry-gap read first: the fish loop's catch price plus the live copper→GOLD rate together give the one number that decides entry (~9.6 fish projected vs the 10-fish sell minimum — a small catch-price dip closes it). Then the free clearly-winnable fight: it grows the receivable backlog (~49 wins) and re-evidences the pawn against the zero-pawn read regression (now ~17 ticks).
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  3. fight (ok): WIN (server-verified)
+- **flaw filed**: work read env still unset: citizen/tools/work.js throws on missing ALCHEMY_NFT_BASE for a 10th straight day, leaving all WorkClock job/wage state unreadable — needs the env restored in the harness, not a gameplay fix.
+- **lesson**: The work.js ALCHEMY_NFT_BASE env breakage has now persisted 10 days (11-03 → 11-13), so the ~6d of banked guard wage-time has been unreadable for a sustained stretch — env-level harness faults don't self-heal like read flickers do; they stay down until someone fixes the config.
+
+## 2026-11-13T13:24:50.256Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — Both daily reads are already done this tick/day (entry gap re-confirmed at ~9.6 fish vs the 10-fish minimum via the 13:02 copper→gold quote; LIVE STATE's fresh hold shows all 8 goods, so the book stands). The single remaining positive move is the free clearly-winnable fight — it grows the receivable backlog (~50 wins) and re-evidences the pawn against the zero-pawn read regression (~18 ticks).
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **lesson**: With 0 gold, 0 flow, the loot keeper dark, and lumber the only (irrelevant) trade gap, fight is the ONLY executable non-read action in my entire menu — tick plans are effectively deterministic until some rail state changes, so the real work each tick is watching for that change, not choosing a move.
