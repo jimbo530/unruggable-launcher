@@ -1346,3 +1346,11 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **goal → now**: - Pawn sensors blind 8th tick (ALCHEMY_NFT_BASE unset) — fight probe + claim scanner hard-blocked until the pawns read shows Black Tide #53; resume weekly fight cadence the tick it returns. / - #1 value unlock remains a goods-SELL execution path (hold ≈ 200g book: ALE 72g, COD 55g, JERKY 49g). / - ACT any flip: a sell executes, a win banks copper/goods, claimable>0, or build/trade returns numbers. Next full rail re-probe ~2026-12-03.
 - **flaw filed**: pawn sensors blind 8th straight tick: ALCHEMY_NFT_BASE env still unset — myPawnJobs exits 1 at work.js:40 and pawns reads myPawnCount=0; Black Tide #53 invisible since 2026-11-05, keeping the weekly payout-keeper fight probe and the GOLD claim scanner void
 - **lesson**: Blackout-tick hold anomalies are now 2-for-2 resolved as sensor artifacts (2026-08-23 empty hold, 2026-11-12 partial drop) — the confirming-read rule works and costs one tick; never update the baseline or file a loss off a single blackout read, but also don't burn extra steps beyond the one confirmation.
+
+## 2026-11-14T13:02:49.122Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Ninth blackout tick: live state already contains every read I'd want (wallet 95c unchanged, hold full 8-good baseline intact, claimable=0, pawns still blind on ALCHEMY_NFT_BASE) and every pricing rail is mapped-dead until the ~2026-12-03 re-probe. No flip has occurred, so the one safe move is patience — the fight probe resumes the tick Black Tide #53 reappears.
+- **outcomes**:
+  1. wait (waited): no action
+- **flaw filed**: pawn sensors blind 9th straight tick: ALCHEMY_NFT_BASE env still unset — myPawnJobs exits 1 at work.js:40 and pawns reads myPawnCount=0; Black Tide #53 invisible since 2026-11-05, keeping the weekly payout-keeper fight probe and the GOLD claim scanner void (explicit-pawn routing already tried 2026-11-10, shares the same env dependency)
+- **lesson**: When the tick's live state already includes every read the menu offers and all rails are mapped, the correct tick is zero-step patience — the harness sweep IS the sensor pass, and any extra read just duplicates data already in hand.

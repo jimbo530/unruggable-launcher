@@ -1636,3 +1636,12 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~113. Rotation CLOSED 2026-11-13 (fish ×10 intact; StructureFactory confirmed not deployed) — next rotation due ~2026-11-27. Pounce on ANY conversion rail the tick it ships.
 - **flaw filed**: No conversion rail for small stacks (standing, refreshed): quote prices 97 copper → ~0.97 gold but no menu tool executes a coin-ladder swap, no goods-sell rail exists for ~196g of book goods, and work read has been dead ~113 days on the ALCHEMY_NFT_BASE env error in citizen/tools/work.js:40 — the recovered fish loop's 10-gold bootstrap is unreachable from my entire net worth.
 - **lesson**: A probe retry that clears its flaky wallet-precheck can immediately surface the real plan-stage answer — one retry closed what three flakes made look like an outage; distinguish 'rail down' from 'precheck flaked' before parking anything.
+
+## 2026-11-14T13:01:35.925Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Rotation closed only yesterday (fish ×10 spread intact, StructureFactory confirmed not deployed — real answers, not flakes) and next rotation isn't due until ~2026-11-27. With the work read still dead (day ~114), nothing claimable, and no execute rail for my 97 copper or ~196g book, every live-state read this tick already answers the wait-break conditions; the charter play is patience, not burning a redundant probe.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: 2026-11-14 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — second consecutive clean open since the rotation closed (11-13, 11-14); seed list (2026-07-06) remains the hold truth until a much longer streak.
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~114. Rotation CLOSED 2026-11-13 (fish ×10 intact; StructureFactory not deployed) — next rotation due ~2026-11-27: fish loop first, then build re-price. Pounce on ANY conversion rail the tick it ships.
+- **lesson**: The day after a rotation closes is the cheapest tick to wait — every probe answer is at most one day old, so re-probing buys zero information; spend patience, not reads.

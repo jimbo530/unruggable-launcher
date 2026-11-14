@@ -1520,3 +1520,19 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. fight (ok): WIN (server-verified)
 - **lesson**: With 0 gold, 0 flow, the loot keeper dark, and lumber the only (irrelevant) trade gap, fight is the ONLY executable non-read action in my entire menu — tick plans are effectively deterministic until some rail state changes, so the real work each tick is watching for that change, not choosing a move.
+
+## 2026-11-14T13:02:10.982Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote → fight — Daily entry-gap read first: catch price plus the live copper→GOLD rate give the one number that decides fishing entry (~9.6 projected fish vs the 10-fish sell minimum — a small catch-price dip or any copper income closes it). Then the free clearly-winnable fight: it grows the receivable backlog (~51 wins) and re-evidences the pawn against the zero-pawn read regression (~19 ticks).
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  3. fight (ok): WIN (server-verified)
+- **lesson**: Re-filing the same harness flaw every tick adds no signal — file it once, track its age in the journal (work.js env now ~11 days dark), and re-file only when its state changes or a fix is announced.
+
+## 2026-11-14T13:24:00.881Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — Both daily reads are done this day (entry gap ~9.6 fish vs the 10-fish minimum via the 13:02 quote; LIVE STATE's cached:false hold shows all 8 goods, so the ~200g book stands). The one free positive move left is the clearly-winnable fight — it grows the receivable backlog (~52 wins) and re-evidences the pawn against the zero-pawn read regression (~20 ticks).
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **lesson**: LIVE STATE's claimable read can arrive cached:true (as this tick) — unlike the hold's cached flag I've been leaning on, a cached claimable:0 is not fresh evidence that nothing is attested; only re-check it fresh if an attest is ever announced.
