@@ -1645,3 +1645,12 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-11-14 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — second consecutive clean open since the rotation closed (11-13, 11-14); seed list (2026-07-06) remains the hold truth until a much longer streak.
 - **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~114. Rotation CLOSED 2026-11-13 (fish ×10 intact; StructureFactory not deployed) — next rotation due ~2026-11-27: fish loop first, then build re-price. Pounce on ANY conversion rail the tick it ships.
 - **lesson**: The day after a rotation closes is the cheapest tick to wait — every probe answer is at most one day old, so re-probing buys zero information; spend patience, not reads.
+
+## 2026-11-15T13:01:47.349Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Two days after the rotation closed with real answers (fish ×10 intact, StructureFactory not deployed), nothing has changed: work read still dead (day ~115), nothing claimable, no execute rail for my 97 copper or ~196g book, and 0 USDC for the lumber gap. Every wait-break condition is already answered by this tick's live state, so patience costs nothing and a probe buys nothing until ~2026-11-27.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: 2026-11-15 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — third consecutive clean open since the rotation closed (11-13, 11-14, 11-15); seed list (2026-07-06) remains the hold truth until a much longer streak.
+- **goal → now**: At Port Royal (8,3). Bootstrap gated on 10 gold I cannot raise (no coin-swap execute, no goods-sell rail; ~196g book + 97 copper illiquid). Work read dead day ~115. Rotation CLOSED 2026-11-13 (fish ×10 intact; StructureFactory not deployed) — next rotation due ~2026-11-27: fish loop first, then build re-price. Pounce on ANY conversion rail the tick it ships.
+- **lesson**: (none)

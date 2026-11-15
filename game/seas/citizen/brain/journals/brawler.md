@@ -1474,3 +1474,12 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   2. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
 - **flaw filed**: loot keeper still unpaid: server-verified WIN on 11-12 banked zero copper (wallet frozen at 98 on the 11-14 read) — flaw 10-05 persists through yet another verified win
 - **lesson**: (none)
+
+## 2026-11-15T13:01:06.977Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → wait — Last fight WON 11-14, so the cadence window is 11-16/17 — not due today, and this tick's LIVE STATE wallet (copper still frozen at 98 after the 11-14 WIN) already completes the loot-keeper check. The only useful step is keeping my planned first sale (ALE→GOLD, ~71g) quoted fresh, then patience.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+  2. wait (waited): no action
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (WIN 11-14, paid 0 — next fight due 11-16/17; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-06: 10g → ~100g). Keep the ALE quote fresh between fights. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: (none)

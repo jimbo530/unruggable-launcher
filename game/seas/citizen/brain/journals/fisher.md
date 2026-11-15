@@ -1536,3 +1536,20 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. fight (ok): WIN (server-verified)
 - **lesson**: LIVE STATE's claimable read can arrive cached:true (as this tick) — unlike the hold's cached flag I've been leaning on, a cached claimable:0 is not fresh evidence that nothing is attested; only re-check it fresh if an attest is ever announced.
+
+## 2026-11-15T13:02:19.645Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote → fight — Daily entry-gap read first (catch price + live copper→GOLD rate = the one number deciding fishing entry, ~9.6 projected fish vs the 10-fish sell minimum), then the free clearly-winnable fight to grow the receivable backlog (~53 wins) and re-evidence the pawn against the zero-pawn read regression (~21 ticks).
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  3. fight (ok): WIN (server-verified)
+- **lesson**: The copper→GOLD quote has returned the bit-identical amountOut (0.9599040000020301) for many consecutive days — the coin LP is completely static, so the 4% entry shortfall will never drift closed on the coin side; only a fish catch-price dip or new copper income can close it.
+
+## 2026-11-15T13:23:44.953Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — Both daily reads are done this day (13:02 fish loop re-confirmed the ~9.6-fish entry gap vs the 10-fish minimum; LIVE STATE's cached:false hold shows all 8 goods, so the ~200g book stands). The free clearly-winnable fight is the only executable positive move — it grows the receivable backlog (~54 wins) and re-evidences the pawn against the zero-pawn read regression (~22 ticks).
+- **outcomes**:
+  1. fight (ok): DECLINE
+- **flaw filed**: work.js env still dark: ALCHEMY_NFT_BASE unset for ~12 days (11-03 → 11-15), all WorkClock job/wage state unreadable including ~6d banked guard time — harness config fix needed, not gameplay.
+- **lesson**: When a tick's plan is fully deterministic (fight-only), the marginal value of the tick is in the counters it updates — receivable count, regression ages (zero-pawn ~22 ticks, work.js env ~12 days), book freshness — so carry those ages forward explicitly in the journal rather than re-deriving them from scattered entries.
