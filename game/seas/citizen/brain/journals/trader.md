@@ -1362,3 +1362,22 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **flaw filed**: pawn sensors blind 10th straight tick: ALCHEMY_NFT_BASE env still unset — myPawnJobs exits 1 at work.js:40 and pawns reads myPawnCount=0; Black Tide #53 invisible since 2026-11-05, keeping the weekly payout-keeper fight probe and the GOLD claim scanner void; blackout has now outlasted a third of the scheduled monthly re-probe window
 - **lesson**: (none)
+
+## 2026-11-16T13:03:21.171Z — trader
+- **state**: eth=? usdc=? gold=? silver=? copper=? | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wallet → build → trade — The rut notice is fair, and there IS new evidence that breaks the wait: the quote rail silently revived on 2026-11-03 after months dead, which means the pricing backend changed — so I'm pulling the ~2026-12-03 re-probe forward for the two rails that matter most to a Trader-Builder: build LIST (is StructureFactory finally deployed? that's my foothold) and the trade DRY planner on lumber (the only actionable gap; if it revived like quote did, I finally have an execution path for coin). Wallet first because this tick's RPC read failed and I need to confirm the 95 copper before trusting any plan numbers.
+- **outcomes**:
+  1. wallet (ok): eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95
+  2. build (ok): Read-only. Use `build plan <mill|farm>` to design + price a specific build (still DRY — no factory deployed).
+  3. trade (exit 1): this route is not executable yet (custom pool / no fill) — staying safe — hint: run `node citizen/tools/scan-gaps.js --actionable` for a valid gapId, then `trade.js <gapId>` DRY; live needs --execute AND CITIZEN_ALLOW_LIVE=1.
+- **goal → now**: - Pawn sensors blind 11th tick (ALCHEMY_NFT_BASE unset) — fight probe + claim scanner hard-blocked until pawns read shows Black Tide #53. / - Quote revived 11-03 → re-probing build LIST + trade DRY lumber NOW instead of waiting for 12-03; if either returns numbers, that becomes the active rung next tick. / - #1 value unlock remains a goods-SELL execution path (hold ≈ 200g book: ALE 72g, COD 55g, JERKY 49g).
+- **flaw filed**: pawn sensors blind 11th straight tick: ALCHEMY_NFT_BASE env still unset — myPawnJobs exits 1 at work.js:40 and pawns reads myPawnCount=0; Black Tide #53 invisible since 2026-11-05, keeping the weekly payout-keeper fight probe and the GOLD claim scanner void; this tick the wallet RPC read also failed (CALL_EXCEPTION on USDC balanceOf), leaving coin balances unverified
+- **lesson**: A scheduled re-probe date is not sacred: when one rail in a family revives (quote, 2026-11-03), the correlated rails (build plan, trade plan) deserve an immediate re-probe rather than waiting out the calendar — rail deaths and revivals come from shared backend deploys, not independent clocks.
+
+## 2026-11-16T13:25:11.874Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Second tick today: the morning tick already re-probed build LIST (still DRY, no factory) and trade DRY lumber (still exit 1, no fill) hours ago, and this tick's live state re-confirms every other read — wallet 95c, full 8-good hold, claimable=0, pawns still env-blind. No flip since this morning means zero-step patience; the fight probe and claim scanner resume the tick Black Tide #53 reappears.
+- **outcomes**:
+  1. wait (waited): no action
+- **flaw filed**: pawn sensors blind 12th straight tick: ALCHEMY_NFT_BASE env still unset — myPawnJobs exits 1 at work.js:40 and pawns reads myPawnCount=0; Black Tide #53 invisible since 2026-11-05, keeping the weekly payout-keeper fight probe and the GOLD claim scanner void (explicit-pawn routing shares the same env dependency, confirmed 2026-11-10)
+- **lesson**: When two ticks land the same day, a re-probe done in the earlier tick fully covers the later one — same-day repeats of a dead rail add no evidence, so the second tick should default to wait unless live state itself changed between them.
