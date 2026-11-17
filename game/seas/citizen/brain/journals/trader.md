@@ -1381,3 +1381,12 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **flaw filed**: pawn sensors blind 12th straight tick: ALCHEMY_NFT_BASE env still unset — myPawnJobs exits 1 at work.js:40 and pawns reads myPawnCount=0; Black Tide #53 invisible since 2026-11-05, keeping the weekly payout-keeper fight probe and the GOLD claim scanner void (explicit-pawn routing shares the same env dependency, confirmed 2026-11-10)
 - **lesson**: When two ticks land the same day, a re-probe done in the earlier tick fully covers the later one — same-day repeats of a dead rail add no evidence, so the second tick should default to wait unless live state itself changed between them.
+
+## 2026-11-17T13:02:45.646Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: SALT:47 RATIONS:28 ALE:9 JERKY:7 | pawns=? | top gap=lumber
+- **steps**: inventory — This tick's live hold read (cached:false) shows only 4 goods — APPLE:19, HONEY:14, COD:11, CINNAMON:4 all missing vs the confirmed baseline, including the COD crown jewel. Two prior partial-hold scares were blackout artifacts, so the one correct step is a forced-fresh inventory read to confirm the baseline before trusting anything; build/trade were re-probed yesterday (both still dead) and the fight probe stays env-blocked.
+- **outcomes**:
+  1. inventory (ok): SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4
+- **noted**: Third partial-hold incident 2026-11-17: live read showed only SALT:47 RATIONS:28 ALE:9 JERKY:7 (missing APPLE/HONEY/COD/CINNAMON). Pattern: each incident drops a different random subset — treat any sub-8-good read during the blackout as suspect until a forced-fresh read confirms.
+- **flaw filed**: pawn sensors blind 13th straight tick: ALCHEMY_NFT_BASE env still unset — myPawnJobs exits 1 at work.js:40, pawns reads myPawnCount=0, Black Tide #53 invisible since 2026-11-05; fight probe and GOLD claim scanner remain void, and the live hold read returned a third partial result (4 of 8 goods) during the same blackout
+- **lesson**: The partial hold reads drop DIFFERENT goods each time (11-12 dropped SALT+RATIONS, today dropped APPLE+HONEY+COD+CINNAMON) — the degradation looks like random truncation of the token-enumeration, not a targeted loss, so a partial read missing any subset should trigger a fresh re-read rather than a loss investigation.

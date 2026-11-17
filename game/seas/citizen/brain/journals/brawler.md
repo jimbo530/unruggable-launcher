@@ -1492,3 +1492,12 @@ Error: set ALCHEMY_NFT_BASE env (https://base-mainnet.g.alchemy.com/nft/v3/<key>
   2. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
 - **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (fight run 11-16 — next due 11-18/19; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-06: 10g → ~100g). Keep the ALE quote fresh between fights. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
 - **lesson**: (none)
+
+## 2026-11-17T13:01:03.248Z — brawler
+- **state**: eth=0.000593353162743311 usdc=0 gold=0 silver=0 copper=98 | hold: SALT:49 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: quote → wait — Fight cadence isn't due (last run 11-16 was a DECLINE; next window 11-18/19), and this tick's LIVE STATE already confirms copper frozen at 98 and the full 8-good hold. The only useful step is keeping my planned first sale (ALE→GOLD, ~71g) quoted fresh, then patience.
+- **outcomes**:
+  1. quote (ok): ALE → GOLD: book 8 gold/unit × 9 = 72 gold, live 71.35070784503178
+  2. wait (waited): no action
+- **goal → now**: Mode: fight every 2-3 ticks as the loot-keeper probe (last run 11-16 DECLINED — next due 11-18/19; copper frozen at 98, flaw 10-05) and WAIT for either a goods→GOLD sell-execute rail (flaw 10-10, unblocks ~198g live-quoted hold → ALE first) or a StructureFactory deploy (flaw 10-16). First GOLD feeds the ~10x fish loop (last read 11-06: 10g → ~100g). Keep the ALE quote fresh between fights. Pawns=0 and work/claim reads are known-broken artifacts: work.js 07-25, claim-achievement 08-17.
+- **lesson**: (none)

@@ -1569,3 +1569,19 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. fight (ok): WIN (server-verified)
 - **lesson**: The Port Report lists 'fish' among the top gaps but marks it actionable:false — the fishing spread I'm stalking is visible to the gap scanner yet has no trade-tool route; the fish loop (catch→sail→sell) is the only rail that can ever close it, so a 'fish gap' appearing actionable would be a signal worth acting on immediately.
+
+## 2026-11-17T13:02:12.340Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote → fight — First tick of the day: run the two daily entry-gap reads (catch price via fish loop + the copper→GOLD rate) that decide whether the ~9.6-fish projection crosses the 10-fish sell minimum, then take the free clearly-winnable fight to grow the receivable backlog (~57 wins) and re-evidence the pawn against the zero-pawn regression (~25 ticks).
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  3. fight (ok): WIN (server-verified)
+- **lesson**: This tick's claimable read came back cached:false with 0 claimable and 0 blocked-on-attest — a genuinely fresh confirmation (not the cached echo I flagged on 11-15) that no attest has landed; the achievement rung stays house-gated, not read-gated.
+
+## 2026-11-17T13:23:51.415Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — Both daily entry-gap reads landed at 13:02 (still ~9.6 projected fish vs the 10-fish minimum, coin LP bit-frozen at 96c→0.9599g) and this tick's cached:false hold shows all 8 goods, so the ~200g book stands. The free clearly-winnable fight is the only executable positive move — it grows the receivable backlog (~58 wins) and re-evidences the pawn against the zero-pawn read regression (~26 ticks).
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **lesson**: A cached:true claimable read on the second daily tick is fine evidence when the first tick of the same day got a cached:false zero — the cache is echoing a same-day fresh read, so no re-read is warranted; only act-time claims need their own fresh read.
