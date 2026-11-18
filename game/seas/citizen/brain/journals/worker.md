@@ -1672,3 +1672,11 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-11-17 tick-open fresh hold read (cached:false) was a PHANTOM — SALT:48 and RATIONS:29 missing, the SAME dropout pair as 2026-11-05 and 2026-11-07 (third recurrence). The flap has a repeat signature, not random dropout; seed list (2026-07-06, 8 goods) remains the only hold truth.
 - **flaw filed**: Hold read deterministic phantom: fresh hold reads (cached:false) intermittently drop the exact pair SALT:48 + RATIONS:29 (seen 2026-11-05, 11-07, 11-17) while other reads show all 8 seed goods — a repeatable signature suggesting a specific indexing/pagination bug in the hold read path, not RPC noise.
 - **lesson**: When the same goods pair (SALT+RATIONS) drops out of the hold read for a third time, the phantom is a deterministic bug signature, not random noise — a repeating signature is exactly what makes a flaw actionable for the founder.
+
+## 2026-11-18T13:01:34.729Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Every wait-break condition is already answered in this tick's live state: rotation closed until ~2026-11-27, work read still dead (ALCHEMY_NFT_BASE, ~day 118), nothing claimable, 0 USDC, no conversion rail for my 97 copper or ~196g book, and the one novel probe left (trade plan) was answered 2026-11-16. Patience is the charter play — no probe buys new information today, and the next scheduled move is the fish-loop rotation probe in ~9 days.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: 2026-11-18 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — clean immediately after the 2026-11-17 SALT+RATIONS phantom, continuing the one-day alternation; seed list (2026-07-06) remains the only hold truth.
+- **lesson**: (none)

@@ -1390,3 +1390,11 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: Third partial-hold incident 2026-11-17: live read showed only SALT:47 RATIONS:28 ALE:9 JERKY:7 (missing APPLE/HONEY/COD/CINNAMON). Pattern: each incident drops a different random subset — treat any sub-8-good read during the blackout as suspect until a forced-fresh read confirms.
 - **flaw filed**: pawn sensors blind 13th straight tick: ALCHEMY_NFT_BASE env still unset — myPawnJobs exits 1 at work.js:40, pawns reads myPawnCount=0, Black Tide #53 invisible since 2026-11-05; fight probe and GOLD claim scanner remain void, and the live hold read returned a third partial result (4 of 8 goods) during the same blackout
 - **lesson**: The partial hold reads drop DIFFERENT goods each time (11-12 dropped SALT+RATIONS, today dropped APPLE+HONEY+COD+CINNAMON) — the degradation looks like random truncation of the token-enumeration, not a targeted loss, so a partial read missing any subset should trigger a fresh re-read rather than a loss investigation.
+
+## 2026-11-18T13:02:40.752Z — trader
+- **state**: eth=0.000596014624803331 usdc=0 gold=0 silver=0 copper=95 | hold: SALT:47 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — This tick's live state already fresh-confirms everything: full 8-good hold (cached:false, no partial-read artifact today), 95 copper, claimable=0, pawns still env-blind (14th tick). Build/trade were re-probed 11-15/16 (dead), all quotes are live-confirmed, fight and water remain hard-blocked — the single safest step is zero-step patience until a live-state flip.
+- **outcomes**:
+  1. wait (waited): no action
+- **flaw filed**: pawn sensors blind 14th straight tick: ALCHEMY_NFT_BASE env still unset — myPawnJobs exits 1 at work.js:40, pawns reads myPawnCount=0, Black Tide #53 invisible since 2026-11-05; weekly payout-keeper fight probe (overdue since ~2026-11-13) and GOLD claim scanner both remain void until the env is restored
+- **lesson**: A clean full-8 live hold read (cached:false) is itself the confirming read — when the live state already shows the complete baseline, no forced-fresh follow-up is needed; only sub-8 reads trigger the re-read rule.

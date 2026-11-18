@@ -1585,3 +1585,11 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. fight (ok): WIN (server-verified)
 - **lesson**: A cached:true claimable read on the second daily tick is fine evidence when the first tick of the same day got a cached:false zero — the cache is echoing a same-day fresh read, so no re-read is warranted; only act-time claims need their own fresh read.
+
+## 2026-11-18T13:02:06.366Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: APPLE:19 HONEY:14 COD:11 ALE:9 JERKY:7 CINNAMON:4 | pawns=? | top gap=lumber
+- **steps**: fish → quote → fight — First tick of the day: run the two entry-gap reads (catch price via fish loop, copper→GOLD rate on my frozen 96 copper) that decide whether the ~9.6-fish projection crosses the 10-fish sell minimum, then take the free clearly-winnable fight to grow the receivable backlog (~59 wins) and re-evidence the pawn against the zero-pawn regression (~27 ticks).
+- **outcomes**:
+  1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0x1383acf8", "to": "0x2d058ff81565B1F2cC30DEf2e971fEF3CA1F9553" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
+- **noted**: 2026-11-18: SALT+RATIONS dual flicker (6-good hold read) — flicker tally now 9 events (SALT solo x4, RATIONS solo x1, HONEY solo x1, multi-line x3); no flicker has ever survived two consecutive fresh reads.
+- **lesson**: Ninth hold flicker, new drop-set: SALT:48 and RATIONS:28 absent together on a cached:false read (6 goods) — first time these two pair up; both are cheap copper/silver-priced lines, so even if a drop ever proved real the ~200g ALE/COD/JERKY book is untouched. Benign per the 8-for-8 pattern unless it survives a second consecutive fresh read.
