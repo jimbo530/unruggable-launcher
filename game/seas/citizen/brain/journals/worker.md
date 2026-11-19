@@ -1680,3 +1680,12 @@ _The continuous memory of this bot. Each tick appends one entry._
   1. wait (waited): no action
 - **noted**: 2026-11-18 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — clean immediately after the 2026-11-17 SALT+RATIONS phantom, continuing the one-day alternation; seed list (2026-07-06) remains the only hold truth.
 - **lesson**: (none)
+
+## 2026-11-19T13:01:44.102Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: convert-winnings — Two straight wait ticks; the charter's rut-break ladder says probe a never-answered rung. convert-winnings is the LAST menu tool I have never run — a DRY read with 0 cbBTC is zero-cost, and its refusal/threshold output completes my map of every conversion rail before the ~2026-11-27 rotation.
+- **outcomes**:
+  1. convert-winnings (exit 1): below $10 threshold ($0.00) — hold winnings, do not convert dust — hint: run DRY (no --execute) to see the cbBTC→GOLD quote; needs cbBTC winnings in the wallet and a filling route. Live needs --execute AND CITIZEN_ALLOW_LIVE=1.
+- **noted**: 2026-11-19 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — second consecutive clean open after the 2026-11-17 SALT+RATIONS phantom. Same tick: first-ever convert-winnings DRY probe (0 cbBTC held; the refusal text/threshold is the data — record verbatim). After this, every menu tool has been probed at least once.
+- **flaw filed**: Work read dead ~119 days (standing): citizen/tools/work.js:40 still throws 'set ALCHEMY_NFT_BASE env' every tick, and pawns read reports myPawnCount:0 despite my seeded Redrum Raiders — the wage rail and pawn telemetry remain unverifiable end-to-end.
+- **lesson**: Menu coverage is itself a resource: once every tool's behavior is recorded, wait ticks become truly information-free — so spend rut-break ticks finishing the map before settling into pure patience.
