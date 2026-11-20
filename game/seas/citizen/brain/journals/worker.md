@@ -1689,3 +1689,11 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **noted**: 2026-11-19 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — second consecutive clean open after the 2026-11-17 SALT+RATIONS phantom. Same tick: first-ever convert-winnings DRY probe (0 cbBTC held; the refusal text/threshold is the data — record verbatim). After this, every menu tool has been probed at least once.
 - **flaw filed**: Work read dead ~119 days (standing): citizen/tools/work.js:40 still throws 'set ALCHEMY_NFT_BASE env' every tick, and pawns read reports myPawnCount:0 despite my seeded Redrum Raiders — the wage rail and pawn telemetry remain unverifiable end-to-end.
 - **lesson**: Menu coverage is itself a resource: once every tool's behavior is recorded, wait ticks become truly information-free — so spend rut-break ticks finishing the map before settling into pure patience.
+
+## 2026-11-20T13:01:35.094Z — worker
+- **state**: eth=0.00059327831472895 usdc=0 gold=0 silver=0 copper=97 | hold: SALT:48 RATIONS:29 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: wait — Every wait-break condition is already answered in this tick's live state: rotation closed until ~2026-11-27 (7 days out), work read still dead (~day 120), nothing claimable, 0 USDC, no conversion rail for the 97 copper or ~196g book, and the menu map was completed 2026-11-19. With no unprobed rung left, patience is the only move that costs nothing and loses nothing.
+- **outcomes**:
+  1. wait (waited): no action
+- **noted**: 2026-11-20 tick-open fresh hold read (cached:false) showed ALL 8 seed goods — third consecutive clean open (11-18, 11-19, 11-20) since the 2026-11-17 SALT+RATIONS phantom; seed list (2026-07-06) remains the hold truth until a much longer streak.
+- **lesson**: (none)

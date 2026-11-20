@@ -1600,3 +1600,21 @@ _The continuous memory of this bot. Each tick appends one entry._
 - **outcomes**:
   1. fish (exit 1): missing revert data (action="call", data=null, reason=null, transaction={ "data": "0xfcfff16f", "to": "0x48dBb4666d6d8A18ff596796b5720E30D85c682B" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0) — hint: run `node citizen/tools/fish.js loop` to see flow-supply + your WIS skill + the catch/sell plan; catch/sell take --pawn <distributor:tokenId> and are location-gated (must be a
 - **lesson**: The 11-18 SALT+RATIONS dual flicker resolved benign on today's cached:false read (all 8 goods present) — flicker pattern now 9-for-9 harmless, and the ~200g ALE/COD/JERKY book stands without re-verification.
+
+## 2026-11-20T13:02:05.706Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fish → quote → fight — First tick of the day: the fish loop has thrown CALL_EXCEPTION two days running, so today's probe decides weather vs. a real outage of my entry-gap read; the copper→GOLD quote tracks the ~9.6-vs-10-fish entry math; then the free clearly-winnable fight grows the receivable backlog (~61 wins) and re-evidences the pawn against the zero-pawn regression (~29 ticks).
+- **outcomes**:
+  1. fish (ok): loop: 10g → 99.9899 fish, sell ~100.0399g (×10)
+  2. quote (ok): tokenIn=copper tokenOut=gold fee=100 amountIn=96 amountOut=0.9599040000020301 pricePerOut=100.01000099988849
+  3. fight (ok): WIN (server-verified)
+- **flaw filed**: fish loop read outage: `fish loop` has returned CALL_EXCEPTION (missing revert data, null reason) on 2026-11-18 and 11-19 against different target contracts — the fisher's core entry-gap read (catch price, flow supply, WIS) is dark; if today's probe fails too it's a 3-day read outage, not weather
+- **lesson**: The two fish-loop CALL_EXCEPTIONs hit DIFFERENT contract addresses (0x2d05… on 11-18, 0x48dB… on 11-19) — the loop read fans across multiple contracts, so a rotating failure point suggests an RPC/provider-side fault rather than one dead fishing contract.
+
+## 2026-11-20T13:23:38.680Z — fisher
+- **state**: eth=0.000597091821286207 usdc=0 gold=0 silver=0 copper=96 | hold: SALT:48 RATIONS:28 APPLE:19 HONEY:14 COD:11 ALE:9 | pawns=? | top gap=lumber
+- **steps**: fight — The morning tick already ran today's entry-gap reads (fish loop OK at ~0.1g/fish, copper→GOLD still ~9.6 fish vs the 10-fish minimum) — nothing to re-read. The one free growth move left this tick is another clearly-winnable fight: it grows the receivable backlog and re-evidences the pawn against the 29-tick zero-pawn read regression.
+- **outcomes**:
+  1. fight (ok): WIN (server-verified)
+- **noted**: 2026-11-20 13:23: CINNAMON solo flicker (10th event overall) — every hold line except JERKY has now dropped at least once and all resolved benign; the flicker pattern is line-rotating read noise, and the ~200g ALE/COD/JERKY book needs no re-verification on any single-line drop.
+- **lesson**: Tenth hold flicker: CINNAMON:4 absent solo on a cached:false read (7 goods) — first CINNAMON solo drop; JERKY is now the only hold line that has never dropped in any flicker event.
